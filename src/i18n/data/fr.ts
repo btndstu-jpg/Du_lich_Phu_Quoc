@@ -359,6 +359,20 @@ export const FR_DATA: LocalizedDataBundle = {
         'Écosystème emblématique de l’île des Perles',
       ],
     },
+    dest_cua_can: {
+      name: 'Village de pêcheurs de Cua Can',
+      short_summary: 'Paisible village à l’embouchure du fleuve Cua Can, réputé pour le kayak et la vie côtière authentique.',
+      description: 'À environ 14 km au nord de Duong Dong, le village de Cua Can conserve un charme préservé avec ses maisons en bois sur pilotis, ses pontons rustiques et ses barques ancrées le long du banc de sable. Les visiteurs peuvent pagayer en kayak ou en bateau-panier sur la rivière calme, pêcher avec les habitants, se baigner et admirer le coucher de soleil dans un grand silence.',
+      address: 'Commune de Cua Can, Phu Quoc, province de Kien Giang',
+      opening_hours: 'Accès libre 24h/24 (idéal à l’aube ou entre 15h30 et 17h30)',
+      ticket_price: 'Entrée gratuite (kayak, bateau-panier et fruits de mer en supplément)',
+      visit_duration: '1 h 30 à 2 h 30',
+      highlights: [
+        'Balade en kayak ou en bateau-panier sur l’estuaire de Cua Can',
+        'Découverte des pontons en bois et du quotidien des pêcheurs',
+        'Baignade paisible et coucher de soleil sauvage sur le littoral',
+      ],
+    },
   },
   tours: {
     tour_south_island_day: {
@@ -532,6 +546,146 @@ export const FR_DATA: LocalizedDataBundle = {
             'Baignade à Bai Sao avant l’aéroport ou Bai Vong',
           ],
           transport_note: 'Voiture privée ou taxi le long de la côte Est.',
+        },
+      ],
+    },
+    tour_5d4n_highlights: {
+      name: 'Téléphérique de Hon Thom – Plongée sur corail – Grand World – Trésors locaux',
+      duration_label: '5 jours 4 nuits',
+      experience_types: ['Séjour', 'Îles', 'Culture', 'Loisirs'],
+      overview: 'Un circuit complet de 5 jours et 4 nuits associant sortie en hors-bord à An Thoi et téléphérique maritime de Hon Thom, patrimoine culturel et historique du Sud (pagode Ho Phap, prison de Phu Quoc, poivrière, cave à vin de sim), atmosphère fluviale paisible à Cua Can et Rach Vem et effervescence nocturne à Grand World.',
+      highlights: [
+        'Archipel d’An Thoi en hors-bord, snorkeling à Hon Gam Ghi et téléphérique de Hon Thom au coucher du soleil',
+        'Visite de la pagode Ho Phap, de la prison de Phu Quoc, d’une poivrière traditionnelle et d’une cave à vin de sim',
+        'Découverte du village de pêcheurs de Cua Can, de Rach Vem préservé et de la « ville qui ne dort jamais » Grand World',
+      ],
+      price_note: 'Tarifs mis à jour selon la saison et la catégorie d’hébergement',
+      transport_modes: ['Autocar touristique', 'Hors-bord', 'Téléphérique de Hon Thom', 'Voiture privée'],
+      itinerary: [
+        {
+          day: 1,
+          title: 'Arrivée sur l’île de Phu Quoc',
+          activities: [
+            'Arrivée à Phu Quoc et installation à l’hôtel',
+            'Fin d’après-midi libre pour se détendre et admirer le coucher de soleil',
+            'Soirée libre pour découvrir les environs',
+          ],
+          transport_note: 'Navette aéroport ou lignes VinBus 17/19 directement vers les hôtels.',
+        },
+        {
+          day: 2,
+          title: 'Excursion dans l’archipel d’An Thoi – Hon Thom',
+          activities: [
+            'Départ en hors-bord depuis le port d’An Thoi',
+            'Plongée libre sur les récifs coralliens à Hon Gam Ghi et détente à Hon May Rut / Hon Mong Tay',
+            'Retour par le téléphérique maritime de Hon Thom au coucher du soleil sur Sunset Town',
+            'Soirée libre et nuit à Phu Quoc',
+          ],
+          transport_note: 'Transfert routier combiné au hors-bord depuis An Thoi et au téléphérique de Hon Thom.',
+        },
+        {
+          day: 3,
+          title: 'Pagode Ho Phap – Prison de Phu Quoc – Poivrière – Vin de sim – Plage',
+          activities: [
+            'Exploration paisible du sud de Phu Quoc à la découverte de ses hauts lieux culturels et historiques',
+            'Visite de la pagode Ho Phap et du site historique de la prison de Phu Quoc',
+            'Découverte d’une poivrière traditionnelle et d’une cave à vin de sim pour mieux connaître la vie locale',
+            'Après-midi détente et baignade à la plage',
+          ],
+          transport_note: 'Autocar touristique ou voiture privée/taxi sur l’axe du Sud.',
+        },
+        {
+          day: 4,
+          title: 'Village de pêcheurs de Cua Can – Rach Vem – Grand World',
+          activities: [
+            'Après le petit-déjeuner, visite du village de pêcheurs de Cua Can, réputé pour ses paysages fluviaux apaisants et son mode de vie authentique',
+            'Continuation vers Rach Vem, charmant littoral aux eaux calmes et à la nature sauvage',
+            'L’après-midi, découverte de Grand World Phu Quoc, la dynamique « ville qui ne dort jamais » aux façades colorées, boutiques, cafés, restaurants et animations',
+            'Soirée libre',
+          ],
+          transport_note: 'Autocar touristique ou voiture privée reliant Cua Can – Rach Vem – Grand World.',
+        },
+        {
+          day: 5,
+          title: 'Temps libre et départ de Phu Quoc',
+          activities: [
+            'Matinée libre pour profiter de la plage et se reposer à l’hôtel',
+            'Transfert vers l’aéroport, au revoir Phu Quoc',
+          ],
+          transport_note: 'Navette, VinBus ou taxi jusqu’à l’aéroport international de Phu Quoc.',
+        },
+      ],
+    },
+    tour_2d1n_south_east: {
+      name: 'Phu Quoc 2 jours 1 nuit : Sud – Est / Duong Dong',
+      duration_label: '2 jours 1 nuit',
+      experience_types: ['Îles', 'Culture', 'Gastronomie'],
+      overview: 'Une escapade fluide de 2 jours et 1 nuit mêlant plages, îlots et sites historiques du Sud le jour 1, puis la côte Est paisible et l’ambiance gourmande de Duong Dong le jour 2.',
+      highlights: [
+        'Jour 1 dans le Sud : archipel d’An Thoi, prison de Phu Quoc, Bai Sao et coucher de soleil à Sunset Town',
+        'Jour 2 sur la côte Est (village de Ham Ninh, Suoi Tranh) et à Duong Dong (Dinh Cau, marché nocturne)',
+        'Itinéraire compact idéal pour un week-end',
+      ],
+      price_note: 'Tarifs mis à jour selon la saison et l’hébergement',
+      transport_modes: ['Autocar touristique', 'Hors-bord', 'Taxi / Voiture privée'],
+      itinerary: [
+        {
+          day: 1,
+          title: 'Découverte du Sud (plages, îles, sites historiques)',
+          activities: [
+            'Matin : Hors-bord dans l’archipel d’An Thoi et snorkeling sur les coraux',
+            'Début d’après-midi : Visite du site historique de la prison de Phu Quoc',
+            'Après-midi : Baignade et détente sur le sable blanc de Bai Sao',
+            'Coucher de soleil et soirée : Promenade à Sunset Town et pont du Baiser ; nuit à Phu Quoc',
+          ],
+          transport_note: 'Transfert routier jusqu’au port d’An Thoi puis excursion en hors-bord.',
+        },
+        {
+          day: 2,
+          title: 'Côte Est & Duong Dong',
+          activities: [
+            'Matin : Balade sur le ponton du village de Ham Ninh et déjeuner de fruits de mer',
+            'Midi : Halte nature au ruisseau et dans la forêt de Suoi Tranh',
+            'Fin d’après-midi : Sanctuaire de Dinh Cau face au coucher de soleil',
+            'Soir : Flânerie au marché nocturne de Phu Quoc avant le transfert vers l’aéroport',
+          ],
+          transport_note: 'Voiture privée ou taxi sur l’axe Est – Duong Dong ; VinBus 17/19 relie Duong Dong à l’aéroport.',
+        },
+      ],
+    },
+    tour_2d1n_south_north: {
+      name: 'Phu Quoc 2 jours 1 nuit : Sud – Nord',
+      duration_label: '2 jours 1 nuit',
+      experience_types: ['Îles', 'Culture', 'Loisirs'],
+      overview: 'Deux visages complémentaires de Phu Quoc en 2 jours et 1 nuit : le jour 1 consacré aux plages, îles et sites historiques du Sud ; le jour 2 dédié au Nord entre safari, Rach Vem et Grand World.',
+      highlights: [
+        'Jour 1 dans le Sud : archipel d’An Thoi, prison de Phu Quoc, Bai Sao et Sunset Town',
+        'Jour 2 dans le Nord : Vinpearl Safari, village de Rach Vem et Grand World',
+        'L’essentiel des deux extrémités de l’île en un seul week-end',
+      ],
+      price_note: 'Tarifs mis à jour selon les billets Safari et la catégorie d’hôtel',
+      transport_modes: ['Autocar touristique', 'Hors-bord', 'VinBus 17/19/20'],
+      itinerary: [
+        {
+          day: 1,
+          title: 'Découverte du Sud (plages, îles, sites historiques)',
+          activities: [
+            'Matin : Sortie en hors-bord autour d’An Thoi avec plongée libre',
+            'Début d’après-midi : Visite de la prison historique de Phu Quoc',
+            'Après-midi : Baignade et farniente à Bai Sao',
+            'Coucher de soleil et soirée : Sunset Town – pont du Baiser et nuit à Phu Quoc',
+          ],
+          transport_note: 'Transfert routier combiné au hors-bord depuis le port d’An Thoi.',
+        },
+        {
+          day: 2,
+          title: 'Découverte du Nord',
+          activities: [
+            'Matin : Découverte du parc semi-sauvage Vinpearl Safari',
+            'Midi : Halte dans le village authentique de Rach Vem pour un déjeuner sur l’eau',
+            'Après-midi – soir : Canaux illuminés et animations à Grand World avant le retour',
+          ],
+          transport_note: 'Autocar touristique ou lignes VinBus 17/19/20 reliant directement Grand World à l’aéroport.',
         },
       ],
     },

@@ -359,6 +359,20 @@ export const EN_DATA: LocalizedDataBundle = {
         'Rich biodiversity showcase of Pearl Island',
       ],
     },
+    dest_cua_can: {
+      name: 'Cua Can Fishing Village',
+      short_summary: 'A quiet riverside fishing village where the Cua Can River meets the northwest sea, known for kayaking and rustic coastal life.',
+      description: 'Located roughly 14 km north of Duong Dong center, Cua Can Fishing Village preserves an unhurried rhythm of wooden stilt houses, rustic timber jetties, and fishing boats anchored along the estuary sandbar. Visitors can paddle a kayak or basket boat along the calm river, fish beside local anglers, swim off the gentle sandy beach, and take in quiet late-afternoon sunsets. Guests are encouraged to keep the area clean and respect residents’ daily life.',
+      address: 'Cua Can Commune, Phu Quoc, Kien Giang Province',
+      opening_hours: 'Open 24/7 (best at sunrise or sunset, 15:30–17:30)',
+      ticket_price: 'Free entry (kayak, basket boat rentals, and seafood paid separately)',
+      visit_duration: '1.5–2.5 hrs',
+      highlights: [
+        'Kayak or ride a basket boat along the calm Cua Can estuary',
+        'Experience rustic timber jetties and daily fishing village life',
+        'Relax on the unspoiled beach and watch quiet coastal sunsets',
+      ],
+    },
   },
   tours: {
     tour_south_island_day: {
@@ -532,6 +546,146 @@ export const EN_DATA: LocalizedDataBundle = {
             'Relax at Bai Sao before airport or Bai Vong Port transfer',
           ],
           transport_note: 'Private car or taxi along the east coast links smoothly to the airport.',
+        },
+      ],
+    },
+    tour_5d4n_highlights: {
+      name: 'Hon Thom Cable Car – Coral Snorkeling – Grand World – Local Highlights',
+      duration_label: '5 days 4 nights',
+      experience_types: ['Resort', 'Islands', 'Culture', 'Entertainment'],
+      overview: 'A well-rounded 5-day, 4-night journey pairing An Thoi island hopping and the Hon Thom sea-crossing cable car with South Phu Quoc heritage sites (Ho Phap Pagoda, Phu Quoc Prison, pepper farm, sim wine house), peaceful river life at Cua Can and Rach Vem, and the vibrant atmosphere of Grand World.',
+      highlights: [
+        'Speedboat trip around An Thoi, coral snorkeling at Hon Gam Ghi, and sunset ride on Hon Thom Cable Car',
+        'Visit Ho Phap Pagoda, Phu Quoc Prison, a traditional pepper farm, and a sim wine house',
+        'Experience Cua Can Fishing Village, unspoiled Rach Vem, and the sleepless city of Grand World',
+      ],
+      price_note: 'Package prices updated seasonally by hotel tier & travel dates',
+      transport_modes: ['Tour bus / Transfer', 'Speedboat', 'Hon Thom Cable Car', 'Private car'],
+      itinerary: [
+        {
+          day: 1,
+          title: 'Arrive on Phu Quoc Island',
+          activities: [
+            'Arrive on Phu Quoc Island and transfer to your hotel to check in',
+            'Enjoy free time in the late afternoon to relax and watch the island sunset',
+            'Free evening to explore at your own pace',
+          ],
+          transport_note: 'Airport shuttle or VinBus routes 17/19 connect directly to the hotel area.',
+        },
+        {
+          day: 2,
+          title: 'An Thoi Islands – Hon Thom Tour',
+          activities: [
+            'Set sail by speedboat from An Thoi Port',
+            'Snorkel over coral reefs at Hon Gam Ghi and unwind at Hon May Rut / Hon Mong Tay',
+            'Return to the mainland via the Hon Thom sea-crossing cable car at sunset over Sunset Town',
+            'Free evening to explore; overnight in Phu Quoc',
+          ],
+          transport_note: 'Combined road transfer + speedboat from An Thoi Port + Hon Thom sea-crossing cable car.',
+        },
+        {
+          day: 3,
+          title: 'Ho Phap Pagoda – Phu Quoc Prison – Pepper Farm – Sim Wine House – Beach',
+          activities: [
+            'Explore South Phu Quoc at a relaxed pace focusing on cultural and historical landmarks',
+            'Visit Ho Phap Pagoda and Phu Quoc Prison Historical Site',
+            'Tour a traditional pepper farm and a sim wine house to learn about local life and heritage',
+            'Relax and swim at the beach in the afternoon',
+          ],
+          transport_note: 'Tour vehicle or private car/taxi along the South Island route.',
+        },
+        {
+          day: 4,
+          title: 'Cua Can Fishing Village – Rach Vem – Grand World',
+          activities: [
+            'After breakfast, visit Cua Can Fishing Village, known for its tranquil riverside scenery and authentic island lifestyle',
+            'Continue to Rach Vem, a charming coastal stretch with calm waters and unspoiled natural beauty',
+            'In the afternoon, explore Grand World Phu Quoc — the island’s lively "sleepless city" with colorful architecture, shops, cafés, restaurants, and entertainment',
+            'Free evening',
+          ],
+          transport_note: 'Tour vehicle or private car linking Cua Can – Rach Vem – Grand World.',
+        },
+        {
+          day: 5,
+          title: 'Leisure & Farewell to Phu Quoc',
+          activities: [
+            'Free time to swim and unwind at the hotel',
+            'Transfer to the airport and bid farewell to Phu Quoc',
+          ],
+          transport_note: 'Airport shuttle, VinBus, or taxi to Phu Quoc International Airport.',
+        },
+      ],
+    },
+    tour_2d1n_south_east: {
+      name: 'Phu Quoc 2 Days 1 Night: South Island – East Coast & Duong Dong',
+      duration_label: '2 days 1 night',
+      experience_types: ['Islands', 'Culture', 'Dining'],
+      overview: 'A compact 2-day, 1-night escape pairing South Island beaches, islets, and historical landmarks on Day 1 with the peaceful East Coast and Duong Dong night dining on Day 2.',
+      highlights: [
+        'Full Day 1 in the South: An Thoi islands, Phu Quoc Prison, Bai Sao, and Sunset Town dusk',
+        'Day 2 across the East Coast (Ham Ninh Fishing Village, Suoi Tranh) and Duong Dong (Dinh Cau, Night Market)',
+        'Smart routing ideal for a weekend getaway',
+      ],
+      price_note: 'Tour rates updated by hotel tier & season',
+      transport_modes: ['Tour bus / Transfer', 'Speedboat', 'Taxi / Private car'],
+      itinerary: [
+        {
+          day: 1,
+          title: 'South Island (Beaches, Islands & Heritage)',
+          activities: [
+            'Morning: Speedboat trip around An Thoi islets with coral snorkeling',
+            'Early afternoon: Visit Phu Quoc Prison Historical Site',
+            'Afternoon: Swim and unwind on the white sands of Bai Sao',
+            'Sunset & evening: Stroll Sunset Town and Kiss Bridge; overnight in Phu Quoc',
+          ],
+          transport_note: 'Road transfer from the town center to An Thoi Port, paired with speedboat island hopping.',
+        },
+        {
+          day: 2,
+          title: 'East Coast & Duong Dong',
+          activities: [
+            'Morning: Walk the pier at Ham Ninh Fishing Village and enjoy fresh seafood',
+            'Midday: Cool off among streams and forest trails at Suoi Tranh',
+            'Late afternoon: Visit Dinh Cau Shrine for sunset views over the harbor',
+            'Evening: Browse Phu Quoc Night Market for local dishes before airport transfer',
+          ],
+          transport_note: 'Private car or taxi along the East Coast – Duong Dong loop; VinBus 17/19 links Duong Dong directly to the airport.',
+        },
+      ],
+    },
+    tour_2d1n_south_north: {
+      name: 'Phu Quoc 2 Days 1 Night: South Island – North Island',
+      duration_label: '2 days 1 night',
+      experience_types: ['Islands', 'Culture', 'Entertainment'],
+      overview: 'Two contrasting sides of Phu Quoc in 2 days and 1 night: Day 1 covers South Island beaches, islets, and heritage sites; Day 2 heads North for wildlife safari, Rach Vem Fishing Village, and Grand World.',
+      highlights: [
+        'Day 1 in South Phu Quoc: An Thoi islands, Phu Quoc Prison, Bai Sao, and Sunset Town',
+        'Day 2 in North Phu Quoc: Vinpearl Safari, Rach Vem Fishing Village, and Grand World',
+        'See both flagship ends of Pearl Island in a single weekend trip',
+      ],
+      price_note: 'Tour rates updated by Safari ticket options & hotel tier',
+      transport_modes: ['Tour bus / Transfer', 'Speedboat', 'VinBus 17/19/20'],
+      itinerary: [
+        {
+          day: 1,
+          title: 'South Island (Beaches, Islands & Heritage)',
+          activities: [
+            'Morning: Speedboat excursion across the An Thoi archipelago with snorkeling',
+            'Early afternoon: Tour Phu Quoc Prison Historical Site',
+            'Afternoon: Relax and swim at Bai Sao Beach',
+            'Sunset & evening: Explore Sunset Town and Kiss Bridge; overnight in Phu Quoc',
+          ],
+          transport_note: 'Combined road transfer and speedboat departure from An Thoi Port.',
+        },
+        {
+          day: 2,
+          title: 'North Island Exploration',
+          activities: [
+            'Morning: Visit the semi-wild habitats at Vinpearl Safari',
+            'Midday: Stop by rustic Rach Vem Fishing Village for a floating-house seafood lunch',
+            'Afternoon – evening: Discover canals and vibrant shows at Grand World before departure',
+          ],
+          transport_note: 'Tour vehicle throughout, or VinBus routes 17/19/20 connecting Grand World straight to the airport.',
         },
       ],
     },

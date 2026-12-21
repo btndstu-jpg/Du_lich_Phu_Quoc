@@ -194,7 +194,7 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
   onClearExternalTour,
 }) => {
   const { lang, t } = useI18n();
-  const [durationFilter, setDurationFilter] = useState<'all' | '1' | '2' | '3' | '4'>('all');
+  const [durationFilter, setDurationFilter] = useState<'all' | '1' | '2' | '3' | '4' | '5'>('all');
   const [regionFilter, setRegionFilter] = useState<string>('all');
   const [experienceFilter, setExperienceFilter] = useState<string>('all');
   const [activeTour, setActiveTour] = useState<Tour | null>(null);
@@ -305,7 +305,7 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
           <select
             value={durationFilter}
             onChange={(e) =>
-              setDurationFilter(e.target.value as 'all' | '1' | '2' | '3' | '4')
+              setDurationFilter(e.target.value as 'all' | '1' | '2' | '3' | '4' | '5')
             }
             aria-label={t.tours.filterDurationAria}
             className="bg-transparent border-b border-slate-300 py-1.5 pr-3 text-xs font-medium text-slate-800 focus:outline-none focus:border-slate-900 cursor-pointer"
@@ -315,6 +315,7 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
             <option value="2">{t.tours.duration2d1n}</option>
             <option value="3">{t.tours.duration3d2n}</option>
             <option value="4">{t.tours.duration4d3n}</option>
+            <option value="5">{t.tours.duration5d4n}</option>
           </select>
         </div>
       </header>

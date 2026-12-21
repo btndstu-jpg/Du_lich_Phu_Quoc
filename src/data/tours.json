@@ -355,5 +355,261 @@
     ],
     "updated_at": "2026-12-01",
     "status": "published"
+  },
+  {
+    "id": "tour_5d4n_highlights",
+    "name": "Cáp treo Hòn Thơm – Lặn biển ngắm san hô – Grand World – Những điểm nổi bật địa phương",
+    "name_en": "Hon Thom Cable Car – Coral Snorkeling – Grand World – Local Highlights (5D4N)",
+    "slug": "phu-quoc-5-ngay-4-dem",
+    "category": "5d4n",
+    "duration_days": 5,
+    "duration_label": "5 ngày 4 đêm",
+    "regions": ["north", "duong_dong", "south", "an_thoi"],
+    "experience_types": ["Nghỉ dưỡng", "Biển đảo", "Văn hóa", "Giải trí"],
+    "image": "/assets/phuquoc/ttxvn-nam-dao.jpg",
+    "overview": "Hành trình 5 ngày 4 đêm trọn vẹn kết hợp giữa tour đảo An Thới lặn biển ngắm san hô, cáp treo vượt biển Hòn Thơm, chiều sâu văn hóa – lịch sử Nam Phú Quốc (Chùa Hộ Pháp, Nhà tù Phú Quốc, vườn tiêu, nhà thùng rượu sim), nét sông nước yên bình tại Làng Chài Cửa Cạn – Rạch Vẹm và không khí sôi động của Grand World.",
+    "highlights": [
+      "Tour đảo An Thới bằng cano, lặn ngắm san hô Hòn Gầm Ghì và cáp treo Hòn Thơm giờ hoàng hôn",
+      "Khám phá Chùa Hộ Pháp, Nhà tù Phú Quốc, vườn tiêu truyền thống và nhà thùng rượu sim",
+      "Trải nghiệm Làng Chài Cửa Cạn, Rạch Vẹm hoang sơ và thành phố không ngủ Grand World"
+    ],
+    "price_note": "Thông tin giá tour trọn gói đang cập nhật theo hạng lưu trú & mùa du lịch",
+    "transport_modes": ["Xe du lịch đưa đón", "Cano cao tốc", "Cáp treo Hòn Thơm", "Ô-tô riêng"],
+    "destination_ids": [
+      "dest_bai_truong",
+      "dest_an_thoi_islands",
+      "dest_hon_thom",
+      "dest_sunset_town",
+      "dest_prison",
+      "dest_vuon_tieu",
+      "dest_bai_sao",
+      "dest_cua_can",
+      "dest_rach_vem",
+      "dest_grand_world"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Đến đảo Phú Quốc",
+        "stops": ["dest_bai_truong"],
+        "activities": [
+          "Đến đảo Phú Quốc, về khách sạn để nhận phòng",
+          "Chiều muộn tận hưởng thời gian tự do để thư giãn và ngắm hoàng hôn tuyệt đẹp của Phú Quốc",
+          "Buổi tối tự do khám phá"
+        ],
+        "transport_note": "Xe đưa đón sân bay hoặc tuyến VinBus 17/19 kết nối trực tiếp về khu vực khách sạn."
+      },
+      {
+        "day": 2,
+        "title": "Tour đảo An Thới – Hòn Thơm",
+        "stops": ["dest_an_thoi_islands", "dest_hon_thom", "dest_sunset_town"],
+        "activities": [
+          "Ra khơi bằng cano từ cảng An Thới",
+          "Lặn ngắm san hô tại Hòn Gầm Ghì và nghỉ ngơi tại Hòn Mây Rút / Hòn Móng Tay",
+          "Quay về đất liền bằng cáp treo vượt biển Hòn Thơm đúng giờ hoàng hôn Sunset Town",
+          "Buổi tối tự do khám phá và nghỉ đêm tại Phú Quốc"
+        ],
+        "transport_note": "Kết hợp xe trung chuyển đường bộ + cano cao tốc từ cảng An Thới + cáp treo vượt biển Hòn Thơm."
+      },
+      {
+        "day": 3,
+        "title": "Chùa Hộ Pháp – Nhà tù Phú Quốc – Vườn tiêu – Nhà thùng rượu sim – Tắm biển",
+        "stops": ["dest_prison", "dest_vuon_tieu", "dest_bai_sao"],
+        "activities": [
+          "Khám phá Nam Phú Quốc với nhịp độ thư thả và các điểm nhấn văn hóa, lịch sử",
+          "Ghé thăm Chùa Hộ Pháp và Di tích Nhà tù Phú Quốc",
+          "Tham quan một vườn tiêu truyền thống và một nhà thùng rượu sim để hiểu sâu hơn về đời sống và di sản địa phương",
+          "Buổi chiều nghỉ ngơi, tắm biển"
+        ],
+        "transport_note": "Xe du lịch hoặc ô-tô/taxi riêng theo tuyến Nam đảo."
+      },
+      {
+        "day": 4,
+        "title": "Làng Chài Cửa Cạn – Rạch Vẹm – Grand World",
+        "stops": ["dest_cua_can", "dest_rach_vem", "dest_grand_world"],
+        "activities": [
+          "Sau bữa sáng, khám phá Làng Chài Cửa Cạn nổi tiếng với khung cảnh sông nước yên bình và lối sống chân chất của người dân đảo",
+          "Tiếp tục hành trình đến Rạch Vẹm – khu vực ven biển quyến rũ với làn nước êm ả và vẻ đẹp thiên nhiên hoang sơ",
+          "Buổi chiều ghé thăm Grand World Phú Quốc – \"thành phố không ngủ\" với kiến trúc đầy màu sắc, cửa hàng, quán cà phê, nhà hàng và hoạt động giải trí náo nhiệt",
+          "Buổi tối tự do"
+        ],
+        "transport_note": "Di chuyển bằng xe du lịch hoặc ô-tô riêng kết nối tuyến Cửa Cạn – Rạch Vẹm – Grand World."
+      },
+      {
+        "day": 5,
+        "title": "Tự do nghỉ ngơi & Tạm biệt Phú Quốc",
+        "stops": ["dest_bai_truong"],
+        "activities": [
+          "Tự do tắm biển, nghỉ ngơi tại khách sạn",
+          "Di chuyển ra sân bay, tạm biệt Phú Quốc"
+        ],
+        "transport_note": "Xe đưa đón sân bay hoặc VinBus/taxi ra Sân bay Quốc tế Phú Quốc."
+      }
+    ],
+    "organized_vs_self": {
+      "organized_pros": [
+        "Lịch trình 5 ngày cân bằng giữa biển đảo, di sản văn hóa, làng chài và giải trí đêm",
+        "Trọn gói xe đưa đón, cano An Thới và vé cáp treo Hòn Thơm đúng giờ hoàng hôn"
+      ],
+      "organized_cons": [
+        "Một số khung giờ tham quan cố định theo đoàn ghép"
+      ],
+      "self_guided_pros": [
+        "Tự do điều chỉnh thời gian nghỉ dưỡng tại bãi biển ngày 1 và ngày 5",
+        "Chủ động dừng chân lâu hơn tại Làng Chài Cửa Cạn, Rạch Vẹm và Grand World"
+      ],
+      "self_guided_cons": [
+        "Đường vào Rạch Vẹm chưa có xe buýt công cộng, cần đặt taxi hoặc xe riêng"
+      ]
+    },
+    "source_urls": [],
+    "updated_at": "2026-12-21",
+    "status": "published"
+  },
+  {
+    "id": "tour_2d1n_south_east",
+    "name": "Phú Quốc 2 Ngày 1 Đêm: Nam đảo – Đông đảo / Dương Đông",
+    "name_en": "Phu Quoc 2 Days 1 Night: South Island – East Coast & Duong Dong",
+    "slug": "phu-quoc-2-ngay-1-dem-nam-dong-duong-dong",
+    "category": "2d1n",
+    "duration_days": 2,
+    "duration_label": "2 ngày 1 đêm",
+    "regions": ["south", "an_thoi", "east", "duong_dong"],
+    "experience_types": ["Biển đảo", "Văn hóa", "Ẩm thực"],
+    "image": "/assets/phuquoc/vin-bai-sao.jpg",
+    "overview": "Hành trình gọn nhẹ 2 ngày 1 đêm kết nối biển, đảo và di tích lịch sử Nam đảo trong Ngày 1 với nét bình yên của Đông đảo và nhịp sống ẩm thực bản địa Dương Đông trong Ngày 2.",
+    "highlights": [
+      "Ngày 1 trọn vẹn Nam đảo: quần đảo An Thới, Nhà tù Phú Quốc, Bãi Sao và hoàng hôn Sunset Town",
+      "Ngày 2 khám phá Đông đảo (Làng chài Hàm Ninh, Suối Tranh) và trung tâm Dương Đông (Dinh Cậu, Chợ đêm)",
+      "Quãng đường di chuyển hợp lý, phù hợp chuyến đi cuối tuần"
+    ],
+    "price_note": "Thông tin giá tour đang cập nhật theo hạng lưu trú & mùa du lịch",
+    "transport_modes": ["Xe du lịch đưa đón", "Cano cao tốc", "Taxi / Ô-tô riêng"],
+    "destination_ids": [
+      "dest_an_thoi_islands",
+      "dest_prison",
+      "dest_bai_sao",
+      "dest_sunset_town",
+      "dest_ham_ninh",
+      "dest_suoi_tranh",
+      "dest_dinh_cau",
+      "dest_night_market"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Khám phá Nam đảo (biển, đảo, di tích)",
+        "stops": ["dest_an_thoi_islands", "dest_prison", "dest_bai_sao", "dest_sunset_town"],
+        "activities": [
+          "Sáng: Đi cano khám phá cụm đảo An Thới và lặn ngắm san hô",
+          "Đầu giờ chiều: Tham quan Di tích lịch sử Nhà tù Phú Quốc",
+          "Chiều: Tắm biển, thư giãn trên bãi cát trắng Bãi Sao",
+          "Hoàng hôn & tối: Dạo Sunset Town – Cầu Hôn và nghỉ đêm tại Phú Quốc"
+        ],
+        "transport_note": "Xe trung chuyển từ trung tâm xuống cảng An Thới, kết hợp cano cao tốc tham quan biển đảo."
+      },
+      {
+        "day": 2,
+        "title": "Đông đảo & Dương Đông",
+        "stops": ["dest_ham_ninh", "dest_suoi_tranh", "dest_dinh_cau", "dest_night_market"],
+        "activities": [
+          "Sáng: Ghé Làng chài Hàm Ninh dạo cầu gỗ và thưởng thức hải sản",
+          "Trưa: Tham quan không gian suối rừng xanh mát tại Suối Tranh",
+          "Chiều muộn: Viếng Dinh Cậu ngắm hoàng hôn cửa biển Dương Đông",
+          "Tối: Dạo Chợ đêm Phú Quốc thưởng thức đặc sản địa phương trước giờ ra sân bay"
+        ],
+        "transport_note": "Thuê ô-tô riêng hoặc taxi theo tuyến Đông đảo – Dương Đông; có thể dùng VinBus 17/19 từ Dương Đông ra sân bay."
+      }
+    ],
+    "organized_vs_self": {
+      "organized_pros": [
+        "Gom gọn biển đảo, di tích lịch sử và ẩm thực đêm trong đúng 2 ngày cuối tuần",
+        "Không mất thời gian tự đặt lẻ cano An Thới và xe di chuyển giữa các vùng"
+      ],
+      "organized_cons": [
+        "Lịch Ngày 1 khá dày nếu kết hợp cả đi đảo lẫn Bãi Sao và Nhà tù"
+      ],
+      "self_guided_pros": [
+        "Dễ dàng linh hoạt chọn giờ dạo Dương Đông và ăn trưa hải sản ở Hàm Ninh"
+      ],
+      "self_guided_cons": [
+        "Tuyến Đông đảo chưa có xe buýt công cộng chạy dọc, cần đi taxi hoặc xe máy"
+      ]
+    },
+    "source_urls": [],
+    "updated_at": "2026-12-21",
+    "status": "published"
+  },
+  {
+    "id": "tour_2d1n_south_north",
+    "name": "Phú Quốc 2 Ngày 1 Đêm: Nam đảo – Bắc đảo",
+    "name_en": "Phu Quoc 2 Days 1 Night: South Island – North Island",
+    "slug": "phu-quoc-2-ngay-1-dem-nam-bac-dao",
+    "category": "2d1n",
+    "duration_days": 2,
+    "duration_label": "2 ngày 1 đêm",
+    "regions": ["south", "an_thoi", "north"],
+    "experience_types": ["Biển đảo", "Văn hóa", "Giải trí"],
+    "image": "/assets/phuquoc/vin-an-thoi.jpg",
+    "overview": "Tuyến khám phá đối lập đầy hứng khởi trong 2 ngày 1 đêm: Ngày 1 dành trọn cho biển, đảo và di tích lịch sử Nam đảo; Ngày 2 lên Bắc đảo trải nghiệm thế giới động vật bán hoang dã, làng chài Rạch Vẹm và thành phố không ngủ Grand World.",
+    "highlights": [
+      "Ngày 1 chinh phục Nam đảo: quần đảo An Thới, Nhà tù Phú Quốc, Bãi Sao và Sunset Town",
+      "Ngày 2 bùng nổ tại Bắc đảo: Vinpearl Safari, làng chài Rạch Vẹm và Grand World",
+      "Trải nghiệm trọn vẹn cả hai cực nổi bật nhất của Đảo Ngọc chỉ trong 2 ngày"
+    ],
+    "price_note": "Thông tin giá tour đang cập nhật tùy gói vé Safari & hạng lưu trú",
+    "transport_modes": ["Xe du lịch đưa đón", "Cano cao tốc", "VinBus 17/19/20"],
+    "destination_ids": [
+      "dest_an_thoi_islands",
+      "dest_prison",
+      "dest_bai_sao",
+      "dest_sunset_town",
+      "dest_safari",
+      "dest_rach_vem",
+      "dest_grand_world"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Khám phá Nam đảo (biển, đảo, di tích)",
+        "stops": ["dest_an_thoi_islands", "dest_prison", "dest_bai_sao", "dest_sunset_town"],
+        "activities": [
+          "Sáng: Ra khơi bằng cano tham quan cụm đảo An Thới và lặn ngắm san hô",
+          "Đầu giờ chiều: Tìm hiểu Di tích lịch sử Nhà tù Phú Quốc",
+          "Chiều: Tắm biển và nghỉ ngơi tại Bãi Sao",
+          "Hoàng hôn & tối: Check-in Sunset Town – Cầu Hôn và nghỉ đêm tại Phú Quốc"
+        ],
+        "transport_note": "Kết hợp xe trung chuyển đường bộ và cano cao tốc từ cảng An Thới."
+      },
+      {
+        "day": 2,
+        "title": "Khám phá Bắc đảo",
+        "stops": ["dest_safari", "dest_rach_vem", "dest_grand_world"],
+        "activities": [
+          "Sáng: Tham quan khu bảo tồn động vật bán hoang dã Vinpearl Safari",
+          "Trưa: Ghé Làng chài Rạch Vẹm hoang sơ và dùng bữa trưa hải sản nhà bè",
+          "Chiều – tối: Khám phá kênh đào và không khí sôi động tại Grand World trước khi kết thúc hành trình"
+        ],
+        "transport_note": "Có thể di chuyển bằng xe du lịch trọn gói hoặc VinBus tuyến 17/19/20 kết nối trực tiếp Grand World – Sân bay."
+      }
+    ],
+    "organized_vs_self": {
+      "organized_pros": [
+        "Tối ưu thời gian khi đi liền cả Nam đảo và Bắc đảo trong quỹ 2 ngày ngắn",
+        "Có xe đưa đón xuyên suốt từ cảng An Thới lên khu vực Bắc đảo"
+      ],
+      "organized_cons": [
+        "Quãng đường di chuyển giữa Nam và Bắc đảo khá dài nên cần xuất phát sớm"
+      ],
+      "self_guided_pros": [
+        "Tuyến Bắc đảo hỗ trợ tốt bằng VinBus miễn phí nội khu giữa Safari và Grand World"
+      ],
+      "self_guided_cons": [
+        "Đường vào Rạch Vẹm chưa có xe buýt công cộng, cần đặt thêm taxi hoặc xe riêng"
+      ]
+    },
+    "source_urls": [],
+    "updated_at": "2026-12-21",
+    "status": "published"
   }
 ]

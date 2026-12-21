@@ -60,7 +60,7 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
   onSelectTour,
 }) => {
   const { lang, t } = useI18n();
-  const [tourTab, setTourTab] = useState<'all' | '1' | '2n3d' | '3' | '4'>('all');
+  const [tourTab, setTourTab] = useState<'all' | '1' | '2' | '3' | '4' | '5'>('all');
   const [mapRegionFilter, setMapRegionFilter] = useState<RegionId | 'all'>('all');
   const mapSectionRef = useRef<HTMLElement | null>(null);
 
@@ -96,11 +96,6 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
 
   const filteredTours = useMemo(() => {
     if (tourTab === 'all') return tours.slice(0, 4);
-    if (tourTab === '2n3d') {
-      return tours.filter(
-        (tr) => tr.duration_label.toUpperCase().includes('2N3') || tr.duration_days === 2
-      );
-    }
     return tours.filter((tr) => tr.duration_days === Number(tourTab));
   }, [tours, tourTab]);
 
@@ -221,14 +216,15 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
             {[
               { id: 'all', label: t.home.tabFeatured },
               { id: '1', label: t.home.tabDay },
-              { id: '2n3d', label: t.home.tab2n3d },
+              { id: '2', label: t.home.tab2d1n },
               { id: '3', label: t.home.tab3d2n },
               { id: '4', label: t.home.tab4d3n },
+              { id: '5', label: t.home.tab5d4n },
             ].map((tab) => (
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setTourTab(tab.id as 'all' | '1' | '2n3d' | '3' | '4')}
+                onClick={() => setTourTab(tab.id as 'all' | '1' | '2' | '3' | '4' | '5')}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${
                   tourTab === tab.id ? 'bg-[#E1674C] text-white shadow-xs' : 'text-slate-600'
                 }`}
@@ -238,27 +234,6 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
             ))}
           </div>
         </div>
-
-        {filteredTours.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-6 py-12 text-center space-y-2.5">
-            <h3 className="font-editorial text-xl text-slate-900">
-              {t.home.emptyTourTitle(tourTab === '2n3d' ? t.home.tab2n3d : '')}
-            </h3>
-            <p className="text-sm text-slate-600 max-w-md mx-auto">
-              {t.home.emptyTourDesc}
-            </p>
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => setTourTab('all')}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#E1674C] text-white hover:bg-[#c9543a] transition-colors cursor-pointer"
-              >
-                <span>{t.home.viewFeaturedTours}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredTours.map((tour) => {

@@ -36,9 +36,10 @@ export interface UiStrings {
     sec03Title: string;
     tabFeatured: string;
     tabDay: string;
-    tab2n3d: string;
+    tab2d1n: string;
     tab3d2n: string;
     tab4d3n: string;
+    tab5d4n: string;
     emptyTourTitle: (label: string) => string;
     emptyTourDesc: string;
     viewFeaturedTours: string;
@@ -146,6 +147,7 @@ export interface UiStrings {
     duration2d1n: string;
     duration3d2n: string;
     duration4d3n: string;
+    duration5d4n: string;
     empty2d1nTitle: string;
     empty2d1nDesc: string;
     emptyGenericTitle: string;
@@ -369,9 +371,10 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       sec03Title: 'Lịch trình tham khảo',
       tabFeatured: 'Nổi bật',
       tabDay: 'Trong ngày',
-      tab2n3d: '2N3Đ',
+      tab2d1n: '2N1Đ',
       tab3d2n: '3N2Đ',
       tab4d3n: '4N3Đ',
+      tab5d4n: '5N4Đ',
       emptyTourTitle: (label) => `Lịch trình ${label} đang được bổ sung`,
       emptyTourDesc:
         'Dữ liệu cho gói tour này sẽ sớm được cập nhật. Bạn có thể tham khảo trước các lịch trình Trong ngày, 3N2Đ hoặc 4N3Đ.',
@@ -485,6 +488,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       duration2d1n: '2 ngày 1 đêm',
       duration3d2n: '3 ngày 2 đêm',
       duration4d3n: '4 ngày 3 đêm',
+      duration5d4n: '5 ngày 4 đêm',
       empty2d1nTitle: 'Lịch trình 2 ngày 1 đêm đang được bổ sung',
       empty2d1nDesc:
         'Dữ liệu cho gói tour 2 ngày 1 đêm sẽ sớm được cập nhật. Bạn có thể tham khảo trước các tour Trong ngày, 3 ngày 2 đêm hoặc 4 ngày 3 đêm.',
@@ -742,9 +746,10 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       sec03Title: 'Sample Itineraries',
       tabFeatured: 'Featured',
       tabDay: 'Day Trips',
-      tab2n3d: '2N3D',
+      tab2d1n: '2D1N',
       tab3d2n: '3D2N',
       tab4d3n: '4D3N',
+      tab5d4n: '5D4N',
       emptyTourTitle: (label) => `${label} itinerary coming soon`,
       emptyTourDesc:
         'Data for this itinerary is being updated. Please explore our Day Trips, 3D2N, or 4D3N routes in the meantime.',
@@ -857,6 +862,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       duration2d1n: '2 Days 1 Night',
       duration3d2n: '3 Days 2 Nights',
       duration4d3n: '4 Days 3 Nights',
+      duration5d4n: '5 Days 4 Nights',
       empty2d1nTitle: '2 Days 1 Night itinerary coming soon',
       empty2d1nDesc:
         'Data for this 2D1N package will be added shortly. Feel free to browse our Day Trips, 3D2N, or 4D3N itineraries.',
@@ -1113,9 +1119,10 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       sec03Title: '精选参考行程',
       tabFeatured: '精选',
       tabDay: '一日游',
-      tab2n3d: '2晚3天',
+      tab2d1n: '2天1晚',
       tab3d2n: '3天2晚',
       tab4d3n: '4天3晚',
+      tab5d4n: '5天4晚',
       emptyTourTitle: (label) => `${label}行程正在整理中`,
       emptyTourDesc: '该方案数据即将上线，您可先浏览一日游、3天2晚或4天3晚路线。',
       viewFeaturedTours: '查看精选行程',
@@ -1223,6 +1230,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       duration2d1n: '2天1晚',
       duration3d2n: '3天2晚',
       duration4d3n: '4天3晚',
+      duration5d4n: '5天4晚',
       empty2d1nTitle: '2天1晚行程正在补充中',
       empty2d1nDesc: '该行程数据即将更新，您可先浏览一日游、3天2晚或4天3晚方案。',
       emptyGenericTitle: '未找到符合筛选条件的行程',
@@ -1472,9 +1480,10 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       sec03Title: 'Itinéraires conseillés',
       tabFeatured: 'À la une',
       tabDay: '1 jour',
-      tab2n3d: '2N3J',
+      tab2d1n: '2J1N',
       tab3d2n: '3J2N',
       tab4d3n: '4J3N',
+      tab5d4n: '5J4N',
       emptyTourTitle: (label) => `Itinéraire ${label} bientôt disponible`,
       emptyTourDesc:
         'Les données de ce programme seront ajoutées prochainement. Découvrez nos circuits à la journée, 3J2N ou 4J3N.',
@@ -1587,6 +1596,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       duration2d1n: '2 jours 1 nuit',
       duration3d2n: '3 jours 2 nuits',
       duration4d3n: '4 jours 3 nuits',
+      duration5d4n: '5 jours 4 nuits',
       empty2d1nTitle: 'Itinéraire 2 jours 1 nuit bientôt disponible',
       empty2d1nDesc:
         'Ce programme sera complété prochainement. Parcourez nos circuits à la journée, 3J2N ou 4J3N.',
@@ -1842,9 +1852,10 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       sec03Title: 'Готовые маршруты',
       tabFeatured: 'Лучшие',
       tabDay: '1 день',
-      tab2n3d: '2Н3Д',
+      tab2d1n: '2Д1Н',
       tab3d2n: '3Д2Н',
       tab4d3n: '4Д3Н',
+      tab5d4n: '5Д4Н',
       emptyTourTitle: (label) => `Маршрут ${label} скоро появится`,
       emptyTourDesc: 'Данные по этому пакету готовятся. Пока изучите туры на 1 день, 3Д2Н или 4Д3Н.',
       viewFeaturedTours: 'К лучшим маршрутам',
@@ -1952,6 +1963,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       duration2d1n: '2 дня 1 ночь',
       duration3d2n: '3 дня 2 ночи',
       duration4d3n: '4 дня 3 ночи',
+      duration5d4n: '5 дней 4 ночи',
       empty2d1nTitle: 'Программа «2 дня 1 ночь» дополняется',
       empty2d1nDesc: 'Данные появятся в ближайшее время. Пока изучите туры на 1 день, 3 дня или 4 дня.',
       emptyGenericTitle: 'Подходящих туров не найдено',
@@ -2201,9 +2213,10 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       sec03Title: 'Itinerarios sugeridos',
       tabFeatured: 'Destacados',
       tabDay: '1 día',
-      tab2n3d: '2N3D',
+      tab2d1n: '2D1N',
       tab3d2n: '3D2N',
       tab4d3n: '4D3N',
+      tab5d4n: '5D4N',
       emptyTourTitle: (label) => `Itinerario ${label} próximamente`,
       emptyTourDesc:
         'Los datos de este recorrido se añadirán pronto. Mientras tanto explora las opciones de 1 día, 3D2N o 4D3N.',
@@ -2316,6 +2329,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       duration2d1n: '2 días 1 noche',
       duration3d2n: '3 días 2 noches',
       duration4d3n: '4 días 3 noches',
+      duration5d4n: '5 días 4 noches',
       empty2d1nTitle: 'Itinerario 2 días 1 noche próximamente',
       empty2d1nDesc:
         'Este paquete se actualizará pronto. Explora mientras tanto las rutas de 1 día, 3D2N o 4D3N.',
@@ -2571,9 +2585,10 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       sec03Title: '추천 여행 일정',
       tabFeatured: '추천',
       tabDay: '당일치기',
-      tab2n3d: '2박3일',
+      tab2d1n: '1박2일',
       tab3d2n: '3일 2박',
       tab4d3n: '4일 3박',
+      tab5d4n: '5일 4박',
       emptyTourTitle: (label) => `${label} 일정은 준비 중입니다`,
       emptyTourDesc: '해당 일정 정보는 곧 업데이트됩니다. 당일치기, 3일 2박, 4일 3박 코스를 먼저 살펴보세요.',
       viewFeaturedTours: '추천 일정 보기',
@@ -2681,6 +2696,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       duration2d1n: '2일 1박',
       duration3d2n: '3일 2박',
       duration4d3n: '4일 3박',
+      duration5d4n: '5일 4박',
       empty2d1nTitle: '2일 1박 코스는 준비 중입니다',
       empty2d1nDesc: '해당 코스는 곧 업데이트됩니다. 당일치기, 3일 2박, 4일 3박 코스를 먼저 살펴보세요.',
       emptyGenericTitle: '선택한 조건에 맞는 코스가 없습니다',

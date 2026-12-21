@@ -740,5 +740,39 @@
     ],
     "updated_at": "2026-12-18",
     "status": "published"
+  },
+  {
+    "id": "dest_cua_can",
+    "name": "Làng chài Cửa Cạn",
+    "name_en": "Cua Can Fishing Village",
+    "slug": "lang-chai-cua-can",
+    "category": "fishing_village",
+    "region": "north",
+    "popularity": "hidden_gem",
+    "short_summary": "Làng chài mộc mạc nơi dòng sông Cửa Cạn đổ ra biển Tây Bắc, nổi bật với trải nghiệm chèo kayak và nhịp sống ngư dân bình dị.",
+    "description": "Cách trung tâm Dương Đông khoảng 14 km về phía Bắc, làng chài Cửa Cạn giữ nguyên vẻ hoang sơ yên ả với những nếp nhà gỗ ven sông, cầu gỗ mộc mạc và thuyền đánh cá neo đậu dọc bãi cát cửa biển. Du khách có thể chèo thuyền kayak hoặc thuyền thúng len lỏi theo dòng sông Cửa Cạn, câu cá cùng ngư dân địa phương, tắm biển ở bãi cát trắng thoai thoải và đón hoàng hôn tĩnh lặng. Xin lưu ý giữ gìn vệ sinh môi trường và tôn trọng không gian sinh hoạt của cư dân bản địa.",
+    "images": ["/assets/phuquoc/cua-can.jpg"],
+    "video_url": null,
+    "address": "Xã Cửa Cạn, TP. Phú Quốc, tỉnh Kiên Giang",
+    "latitude": 10.2952,
+    "longitude": 103.9125,
+    "opening_hours": "Mở cửa tự do 24/7 (thời điểm lý tưởng: sáng sớm hoặc hoàng hôn 15:30 – 17:30)",
+    "ticket_price": "Miễn phí tham quan (tự túc chi phí thuê kayak, thuyền thúng và hải sản địa phương)",
+    "visit_duration": "1.5 – 2.5 giờ",
+    "visit_duration_hours": 2,
+    "highlights": [
+      "Chèo thuyền kayak hoặc thuyền thúng dọc sông Cửa Cạn ra cửa biển",
+      "Khám phá nhịp sống bình dị, cầu gỗ và những chiếc thuyền câu của ngư dân",
+      "Tắm biển hoang sơ và ngắm hoàng hôn yên bình trên bãi cát cửa sông"
+    ],
+    "transport_options": ["trans_motorbike", "trans_taxi", "trans_self_drive_car", "trans_vinbus"],
+    "nearby_destinations": ["dest_ong_lang", "dest_grand_world", "dest_rach_vem", "dest_dinh_cau"],
+    "related_tours": [],
+    "source_urls": [
+      "https://www.vietnamairlines.com/no/vi/plan-book/travel/travel-guide/phu-quoc-attractions",
+      "https://vinpearl.com/vi/lang-chai-cua-can-phu-quoc"
+    ],
+    "updated_at": "2026-12-21",
+    "status": "published"
   }
 ]
