@@ -1,0 +1,79 @@
+[
+  {
+    "id": "sample_itinerary_3d2n",
+    "title": "Lịch trình mẫu 3N2Đ tối ưu theo vùng (Bắc – Trung tâm – Nam)",
+    "daysCount": 3,
+    "startDate": "2026-12-24",
+    "originStopId": "stop_airport",
+    "group": "couple",
+    "budget": "moderate",
+    "styles": ["island", "food", "relax"],
+    "stops": [
+      {
+        "uid": "sample_1",
+        "destinationId": "dest_ong_lang",
+        "day": 1,
+        "startTime": "13:00",
+        "durationHours": 2,
+        "transportFromPrev": "VinBus 17 / Taxi",
+        "notes": "Thư giãn nhẹ nhàng buổi chiều đầu tiên"
+      },
+      {
+        "uid": "sample_2",
+        "destinationId": "dest_dinh_cau",
+        "day": 1,
+        "startTime": "15:30",
+        "durationHours": 1.5,
+        "transportFromPrev": "Taxi / Xe máy",
+        "notes": "Tham quan Dinh Cậu cửa biển Dương Đông (trước 17:00)"
+      },
+      {
+        "uid": "sample_3",
+        "destinationId": "dest_night_market",
+        "day": 1,
+        "startTime": "17:30",
+        "durationHours": 2,
+        "transportFromPrev": "Đi bộ từ Dinh Cậu",
+        "notes": "Ăn tối hải sản và dạo chợ đêm"
+      },
+      {
+        "uid": "sample_4",
+        "destinationId": "dest_an_thoi_islands",
+        "day": 2,
+        "startTime": "08:30",
+        "durationHours": 5,
+        "transportFromPrev": "Taxi xuống Cảng An Thới + Cano",
+        "notes": "Lặn ngắm san hô cụm đảo An Thới"
+      },
+      {
+        "uid": "sample_5",
+        "destinationId": "dest_sunset_town",
+        "day": 2,
+        "startTime": "16:00",
+        "durationHours": 3,
+        "transportFromPrev": "Xe điện / Đi bộ từ cảng",
+        "notes": "Dạo Cầu Hôn và ăn tối Nam đảo"
+      },
+      {
+        "uid": "sample_6",
+        "destinationId": "dest_safari",
+        "day": 3,
+        "startTime": "09:00",
+        "durationHours": 3,
+        "transportFromPrev": "Taxi hoặc VinBus 17 lên Grand World + Shuttle",
+        "notes": "Tham quan khu bán hoang dã buổi sáng"
+      },
+      {
+        "uid": "sample_7",
+        "destinationId": "dest_grand_world",
+        "day": 3,
+        "startTime": "13:00",
+        "durationHours": 3,
+        "transportFromPrev": "Shuttle nội khu miễn phí",
+        "notes": "Tham quan kênh đào trước khi bắt VinBus 17 ra sân bay"
+      }
+    ],
+    "createdAt": "2026-12-01T08:00:00Z",
+    "updatedAt": "2026-12-01T08:00:00Z"
+  }
+]

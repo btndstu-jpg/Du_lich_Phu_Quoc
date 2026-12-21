@@ -1,0 +1,286 @@
+[
+  {
+    "id": "trans_vinbus",
+    "group": "bus",
+    "name": "Xe buýt điện VinBus Phú Quốc",
+    "name_en": "VinBus Electric Public Bus",
+    "operational_status": "operating",
+    "summary": "Hệ thống xe buýt điện sạch kết nối Sân bay, Cảng Bãi Vòng, Bãi Trường, Dương Đông và Grand World.",
+    "description": "VinBus hiện vận hành 3 tuyến ngoại khu chính tại Phú Quốc gồm Tuyến 17 (Sân bay – Grand World), Tuyến 19 (InterContinental – Grand World) và Tuyến 20 (Cảng Bãi Vòng – Grand World), cùng các tuyến nội khu miễn phí kết nối Grand World – VinWonders – Safari.",
+    "coverage_area": "Từ Nam Bãi Trường / Sân bay / Cảng Bãi Vòng qua Dương Đông, Ông Lang, Cửa Cạn tới Bắc đảo (Grand World)",
+    "routes_or_areas": [
+      "Tuyến 17: Sân bay Phú Quốc ↔ Dương Đông ↔ Ông Lang ↔ Grand World",
+      "Tuyến 19: InterContinental (Bãi Trường) ↔ Sân bay ↔ Dương Đông ↔ Grand World",
+      "Tuyến 20: Cảng Bãi Vòng ↔ Suối Tranh ↔ Dương Đông ↔ Grand World",
+      "Tuyến nội khu Vinpearl: Grand World ↔ VinWonders ↔ Safari (Miễn phí)"
+    ],
+    "pickup_dropoff": "Đón trả đúng điểm dừng quy định dọc đường Trần Hưng Đạo, Hùng Vương, Ngã 3 Ông Lang, Sân bay, Bãi Vòng và Bãi đỗ xe T2 Grand World.",
+    "fare_reference": "50.000 VNĐ/lượt cho các tuyến ngoại khu (17, 19, 20); miễn phí cho tuyến nội khu Vinpearl.",
+    "operating_hours": "Tuyến 19: ~06:15 – 23:00; Tuyến 20: ~05:40 – 16:10; Tuyến 17 linh hoạt theo chuyến bay.",
+    "pros": [
+      "Chi phí tiết kiệm và minh bạch giá vé",
+      "Xe điện sạch sẽ, điều hòa mát, phù hợp đi tuyến Bắc đảo – Dương Đông – Sân bay"
+    ],
+    "cons": [
+      "Chưa phủ sóng khu vực Nam đảo (An Thới, Bãi Sao, Sunset Town) và Làng chài Hàm Ninh",
+      "Cần đi bộ hoặc bắt xe trung chuyển ngắn từ trạm dừng vào một số bãi biển"
+    ],
+    "suitable_for": ["Khách đi tự túc tiết kiệm", "Cặp đôi", "Nhóm bạn di chuyển trục Sân bay – Dương Đông – Bắc đảo"],
+    "usage_guide": [
+      "Tải ứng dụng VinBus trên điện thoại và chọn khu vực Phú Quốc để xem vị trí xe theo thời gian thực",
+      "Có mặt tại trạm dừng trước giờ dự kiến 5–10 phút"
+    ],
+    "color": "#42AE85",
+    "source_urls": [
+      "https://vinpearl.com/vi/review-tho-dia-tong-hop-cac-phuong-tien-di-phu-quoc-thuan-tien-nhat",
+      "https://vinbus.vn"
+    ],
+    "updated_at": "2026-12-01",
+    "status": "published"
+  },
+  {
+    "id": "trans_taxi",
+    "group": "taxi",
+    "name": "Taxi (Xanh SM, Mai Linh, Vinasun, Taxi địa phương)",
+    "name_en": "Electric & Metered Taxis",
+    "operational_status": "operating",
+    "summary": "Phương tiện linh hoạt nhất trên toàn đảo, đặc biệt thuận tiện cho gia đình và chặng Cảng Bãi Vòng – Nam đảo.",
+    "description": "Taxi là phương tiện phổ biến kết nối mọi khu vực của Phú Quốc kể cả những nơi chưa có xe buýt công cộng như Bãi Sao, Sunset Town, Hàm Ninh hay Rạch Vẹm. Nổi bật có taxi điện Xanh SM với bảng giá công khai trên ứng dụng.",
+    "coverage_area": "Toàn đảo Phú Quốc (Sân bay, Bãi Vòng, Dương Đông, Bắc đảo, Nam đảo)",
+    "routes_or_areas": [
+      "Đón trực tiếp tại Sân bay Quốc tế Phú Quốc và Cảng Bãi Vòng",
+      "Đặt xe qua ứng dụng Xanh SM, Grab/Be hoặc tổng đài taxi truyền thống"
+    ],
+    "pickup_dropoff": "Đón trả tận nơi tại khách sạn, bến tàu, sân bay và các điểm tham quan.",
+    "fare_reference": "Xanh SM VF 5 Plus tham khảo: mở cửa 10.000 VNĐ (0,6 km đầu), ~15.000 VNĐ/km tiếp theo (đến km 25); chặng Bãi Vòng ↔ An Thới/Sunset Town khoảng 350.000 – 500.000 VNĐ/chuyến.",
+    "operating_hours": "24/7",
+    "pros": [
+      "Chủ động thời gian, đón trả tận cửa phù hợp mang hành lý",
+      "Đặt qua ứng dụng giúp biết trước cước phí dự kiến"
+    ],
+    "cons": [
+      "Chi phí cao nếu đi một mình quãng đường dài Bắc – Nam đảo (40–50 km)"
+    ],
+    "suitable_for": ["Gia đình có trẻ nhỏ/người cao tuổi", "Nhóm 3–7 người đi chung", "Di chuyển từ sân bay hoặc cảng về Nam đảo"],
+    "usage_guide": [
+      "Ưu tiên đặt qua app Xanh SM hoặc các hãng uy tín để minh bạch giá cước",
+      "Với lộ trình đi nhiều điểm ở Đông/Nam đảo trong ngày, có thể hỏi gói thuê xe trọn ngày"
+    ],
+    "color": "#24A4D3",
+    "source_urls": [
+      "https://phuquocxanh.com/vi/co-nhung-loai-phuong-tien-nao-de-di-lai-tai-phu-quoc/",
+      "https://vinpearl.com/vi/review-tho-dia-tong-hop-cac-phuong-tien-di-phu-quoc-thuan-tien-nhat"
+    ],
+    "updated_at": "2026-12-01",
+    "status": "published"
+  },
+  {
+    "id": "trans_electric_car",
+    "group": "electric_car",
+    "name": "Xe điện du lịch & Shuttle nội khu",
+    "name_en": "Tourist Electric Shuttle",
+    "operational_status": "operating",
+    "summary": "Di chuyển nhẹ nhàng, thoáng mát bên trong các quần thể lớn như Grand World, Sunset Town và khu vực trung tâm.",
+    "description": "Xe điện du lịch (buggy/shuttle) hoạt động chủ yếu trong phạm vi ngắn tại Grand World, VinWonders – Safari, khu vực chợ đêm Dương Đông và Thị trấn Hoàng Hôn Sunset Town.",
+    "coverage_area": "Nội khu Grand World, quần thể Bãi Dài, trung tâm Dương Đông và khu vực Sunset Town",
+    "routes_or_areas": [
+      "Nội khu Grand World – VinWonders – Safari",
+      "Khu vực phố đi bộ Sunset Town (An Thới)",
+      "Dịch vụ xe điện chở khách ngắn trong nội ô Dương Đông"
+    ],
+    "pickup_dropoff": "Các bến đỗ xe điện cố định tại cổng khu vui chơi, quảng trường và trục phố du lịch.",
+    "fare_reference": "Xe buýt/shuttle nội khu Vinpearl miễn phí; xe điện du lịch theo tuyến riêng có giá đang cập nhật theo chặng.",
+    "operating_hours": "Theo giờ hoạt động của từng khu du lịch (thường sáng đến tối muộn)",
+    "pros": [
+      "Thân thiện môi trường, không tiếng ồn, dễ ngắm cảnh dọc đường phố",
+      "Phù hợp di chuyển chặng ngắn giữa các điểm check-in liền kề"
+    ],
+    "cons": [
+      "Phạm vi phục vụ giới hạn theo cụm khu vực, không đi xuyên đảo"
+    ],
+    "suitable_for": ["Gia đình", "Du khách dạo chơi tại Grand World và Sunset Town"],
+    "usage_guide": [
+      "Kiểm tra biển chỉ dẫn trạm đón nội khu tại Grand World hoặc Sunset Town",
+      "Hỏi rõ mức giá theo lượt/theo xe trước khi lên xe điện dịch vụ tự do"
+    ],
+    "color": "#98C44C",
+    "source_urls": [
+      "https://phuquocxanh.com/vi/co-nhung-loai-phuong-tien-nao-de-di-lai-tai-phu-quoc/"
+    ],
+    "updated_at": "2026-12-01",
+    "status": "published"
+  },
+  {
+    "id": "trans_lrt",
+    "group": "lrt",
+    "name": "Đường sắt đô thị nhẹ LRT Phú Quốc (Đoạn 1)",
+    "name_en": "Phu Quoc Light Rail Transit (Under Construction)",
+    "operational_status": "under_construction",
+    "summary": "Tuyến đường sắt đô thị nhẹ đang thi công dọc trục ĐT.975 nối Sân bay Phú Quốc với Đại lộ APEC Nam đảo (dự kiến vận hành 2027).",
+    "description": "Theo thông tin từ Báo Nhân Dân, dự án LRT Phú Quốc (đoạn 1) có chiều dài khoảng 17,59 – 18 km đường đôi chạy dọc dải phân cách đường ĐT.975, gồm khoảng 6–7 nhà ga và 1 depot. Tốc độ thiết kế 70–100 km/h giúp rút ngắn thời gian từ Sân bay đến khu vực APEC còn khoảng 20 phút. Hiện tuyến đang trong giai đoạn thi công (chưa khai thác thương mại).",
+    "coverage_area": "Đang xây dựng dọc trục ĐT.975: Cảng Hàng không Quốc tế Phú Quốc ↔ Khu vực Đại lộ APEC & Trung tâm Hội nghị APEC (Nam đảo)",
+    "routes_or_areas": [
+      "LRT Đoạn 1 (Đang thi công): Sân bay Phú Quốc – Trục ĐT.975 – Khu vực Đại lộ APEC (An Thới)"
+    ],
+    "pickup_dropoff": "Dự kiến khoảng 6–7 nhà ga dọc tuyến ĐT.975 (vị trí chi tiết các ga trung gian đang cập nhật theo tiến độ dự án).",
+    "fare_reference": "Chưa công bố giá vé (tuyến đang xây dựng, dự kiến chạy thử từ 10/2027 phục vụ APEC 2027).",
+    "operating_hours": "Chưa vận hành thương mại — Đang thi công",
+    "pros": [
+      "Tốc độ thiết kế 70–100 km/h, dự kiến chỉ mất ~20 phút từ Sân bay tới Nam đảo",
+      "Công nghệ thanh toán không chạm và cảnh quan phủ xanh dọc tuyến ĐT.975"
+    ],
+    "cons": [
+      "Hiện chưa đưa vào khai thác phục vụ hành khách (dự kiến hoàn thành cuối năm 2027)"
+    ],
+    "suitable_for": ["Thông tin quy hoạch & hạ tầng tương lai phục vụ du khách từ cuối 2027"],
+    "usage_guide": [
+      "Lưu ý: Tuyến LRT hiện đang thi công, chưa thể sử dụng cho chuyến đi hiện tại",
+      "Hiện nay để đi từ Sân bay về Nam đảo, du khách vui lòng sử dụng Taxi hoặc xe đưa đón"
+    ],
+    "color": "#AB69CE",
+    "source_urls": [
+      "https://nhandan.vn/special/LRT-Phu-Quoc/index.html",
+      "https://nhandan.vn/special/san-bay-phu-quoc-dien-mao-moi-chuan-bi-don-APEC/index.html"
+    ],
+    "updated_at": "2026-12-12",
+    "status": "published"
+  },
+  {
+    "id": "trans_coach",
+    "group": "coach",
+    "name": "Xe khách & Xe trung chuyển bến tàu – tour",
+    "name_en": "Coach & Port Shuttle",
+    "operational_status": "operating",
+    "summary": "Xe khách và xe 16–45 chỗ phục vụ đoàn, tuyến trung chuyển từ Bến tàu Bãi Vòng về trung tâm Dương Đông.",
+    "description": "Phù hợp cho khách đi theo đoàn hoặc hành khách đi tàu cao tốc từ Rạch Giá/Hà Tiên cập cảng Bãi Vòng cần xe trung chuyển về trung tâm Dương Đông.",
+    "coverage_area": "Cảng Bãi Vòng ↔ Dương Đông và các tuyến tour trọn gói",
+    "routes_or_areas": [
+      "Xe trung chuyển của các hãng tàu cao tốc từ Bãi Vòng về Dương Đông",
+      "Xe hợp đồng 16–45 chỗ cho đoàn khách"
+    ],
+    "pickup_dropoff": "Bãi xe Cảng Bãi Vòng hoặc điểm hẹn của đơn vị vận tải.",
+    "fare_reference": "Thông tin giá vé trung chuyển đang cập nhật theo từng hãng tàu/nhà xe",
+    "operating_hours": "Theo lịch tàu cập cảng Bãi Vòng hoặc lịch đặt đoàn",
+    "pros": [
+      "Phù hợp đoàn đông người, chi phí chia đầu người hợp lý"
+    ],
+    "cons": [
+      "Phụ thuộc khung giờ tàu cập bến hoặc lịch hẹn cố định"
+    ],
+    "suitable_for": ["Đoàn gia đình lớn", "Khách đi tàu cao tốc từ đất liền"],
+    "usage_guide": [
+      "Hỏi nhân viên hãng tàu cao tốc ngay khi đặt vé tàu để đăng ký xe trung chuyển về Dương Đông"
+    ],
+    "color": "#FFCC00",
+    "source_urls": [
+      "https://phuquocxanh.com/vi/co-nhung-loai-phuong-tien-nao-de-di-lai-tai-phu-quoc/"
+    ],
+    "updated_at": "2026-12-01",
+    "status": "published"
+  },
+  {
+    "id": "trans_motorbike",
+    "group": "motorbike",
+    "name": "Thuê xe máy tự lái",
+    "name_en": "Motorbike Rental",
+    "operational_status": "operating",
+    "summary": "Lựa chọn cơ động nhất cho du khách tự túc muốn len lỏi vào Rạch Vẹm, Hàm Ninh, Suối Tranh và các bãi biển ẩn.",
+    "description": "Hệ thống đường chính tại Phú Quốc như Trần Hưng Đạo, ĐT.975, trục Đông đảo đã trải nhựa khang trang, rất thuận lợi để chạy xe máy khám phá theo nhịp riêng. Riêng một số đoạn vào Rạch Vẹm hoặc Mũi Hàm Rồng còn đường đất cần chạy chậm cẩn thận.",
+    "coverage_area": "Toàn đảo Phú Quốc (trừ các đảo nhỏ ngoài khơi)",
+    "routes_or_areas": [
+      "Dịch vụ giao nhận xe tại Dương Đông, Sân bay, Bãi Trường và An Thới"
+    ],
+    "pickup_dropoff": "Giao xe tận khách sạn hoặc nhận tại cửa hàng cho thuê ở trung tâm.",
+    "fare_reference": "Thông tin giá thuê theo ngày đang cập nhật tùy dòng xe số/xe ga & cửa hàng",
+    "operating_hours": "Tự do 24/7 theo thời gian thuê",
+    "pros": [
+      "Linh hoạt tối đa, dễ dừng check-in dọc bờ biển và ghé các quán ăn địa phương",
+      "Tiết kiệm chi phí cho khách đi 1–2 người"
+    ],
+    "cons": [
+      "Quãng đường từ Nam đảo lên Bắc đảo dài khoảng 45–50 km dễ mệt nếu di chuyển liên tục giữa trưa nắng hoặc trời mưa"
+    ],
+    "suitable_for": ["Du khách đi một mình", "Cặp đôi", "Nhóm bạn trẻ đi tự túc"],
+    "usage_guide": [
+      "Mang theo bằng lái hợp lệ và kiểm tra phanh, đèn, lốp xe trước khi nhận",
+      "Đội mũ bảo hiểm đạt chuẩn và hạn chế chạy nhanh trên các đoạn đường ven rừng Bắc đảo"
+    ],
+    "color": "#E1674C",
+    "source_urls": [
+      "https://vinpearl.com/vi/review-tho-dia-tong-hop-cac-phuong-tien-di-phu-quoc-thuan-tien-nhat",
+      "https://phuquocxanh.com/vi/co-nhung-loai-phuong-tien-nao-de-di-lai-tai-phu-quoc/"
+    ],
+    "updated_at": "2026-12-01",
+    "status": "published"
+  },
+  {
+    "id": "trans_self_drive_car",
+    "group": "self_drive_car",
+    "name": "Ô-tô tự lái / Xe có tài xế riêng",
+    "name_en": "Self-Drive Car & Private Driver",
+    "operational_status": "operating",
+    "summary": "Thoải mái, che nắng mưa tốt cho gia đình và nhóm bạn muốn đi xuyên đảo theo lịch trình cá nhân.",
+    "description": "Thuê ô-tô tự lái hoặc xe 4–7 chỗ có tài xế địa phương giúp hành trình từ Dương Đông đi Đông đảo (Hàm Ninh, Suối Tranh) hoặc Nam đảo (Bãi Sao, Sunset Town) nhẹ nhàng hơn hẳn vào mùa nắng nóng hay mùa mưa.",
+    "coverage_area": "Toàn đảo Phú Quốc trên các trục đường nhựa chính",
+    "routes_or_areas": [
+      "Các trục ĐT.973 (lên Bắc đảo), ĐT.975 (Dương Đông – Sân bay – An Thới), ĐT.47 (qua Bãi Vòng – Hàm Ninh)"
+    ],
+    "pickup_dropoff": "Giao nhận xe tại Sân bay hoặc khách sạn.",
+    "fare_reference": "Thông tin giá thuê theo ngày đang cập nhật tùy dòng xe & hình thức có tài xế/tự lái",
+    "operating_hours": "Linh hoạt theo hợp đồng thuê",
+    "pros": [
+      "Chống nắng mưa tốt, chứa nhiều hành lý và đồ đi biển",
+      "Rất phù hợp khi ghép lịch trình Đông – Nam đảo trong một ngày"
+    ],
+    "cons": [
+      "Cần bằng lái B1/B2 hợp lệ và tiền đặt cọc nếu tự lái; một số đường nhỏ vào làng chài hẹp"
+    ],
+    "suitable_for": ["Gia đình có trẻ nhỏ", "Nhóm bạn 4–7 người"],
+    "usage_guide": [
+      "Chụp ảnh kiểm tra tình trạng xe khi nhận bàn giao",
+      "Nếu chưa quen đường đảo, cân nhắc thuê xe có tài xế kiêm hướng dẫn điểm ăn uống địa phương"
+    ],
+    "color": "#24A4D3",
+    "source_urls": [
+      "https://phuquocxanh.com/vi/co-nhung-loai-phuong-tien-nao-de-di-lai-tai-phu-quoc/"
+    ],
+    "updated_at": "2026-12-01",
+    "status": "published"
+  },
+  {
+    "id": "trans_boat_ferry",
+    "group": "boat_ferry",
+    "name": "Tàu cao tốc, Cano & Cáp treo ra đảo",
+    "name_en": "Speedboats, Ferries & Cable Car",
+    "operational_status": "operating",
+    "summary": "Phương tiện đường thủy và đường không kết nối đất liền (Bãi Vòng) và quần đảo An Thới – Hòn Thơm.",
+    "description": "Gồm hai nhóm chính: (1) Phà & tàu cao tốc cập cảng Bãi Vòng kết nối Phú Quốc với Rạch Giá, Hà Tiên; (2) Cano du lịch xuất phát từ Cảng An Thới và tuyến cáp treo Hòn Thơm phục vụ hành trình tham quan cụm đảo phía Nam.",
+    "coverage_area": "Cảng Bãi Vòng (bờ Đông) và Quần đảo An Thới – Hòn Thơm (cực Nam)",
+    "routes_or_areas": [
+      "Cảng An Thới ↔ Hòn Móng Tay / Hòn Gầm Ghì / Hòn Mây Rút (Cano)",
+      "Ga Ánh Dương (Sunset Town) ↔ Đảo Hòn Thơm (Cáp treo vượt biển)",
+      "Cảng Bãi Vòng ↔ Đất liền Rạch Giá / Hà Tiên (Tàu cao tốc)"
+    ],
+    "pickup_dropoff": "Cảng Bãi Vòng, Cảng An Thới và Ga Ánh Dương (Sunset Town).",
+    "fare_reference": "Thông tin giá vé theo từng hãng tàu, gói cano hoặc vé cáp treo đang cập nhật theo mùa",
+    "operating_hours": "Tùy lịch tàu chạy & điều kiện thời tiết biển (thường ban ngày 07:30 – 17:30)",
+    "pros": [
+      "Phương tiện bắt buộc và giàu trải nghiệm nhất để khám phá các hòn đảo san hô An Thới"
+    ],
+    "cons": [
+      "Phụ thuộc thời tiết biển (mùa gió Tây Nam từ tháng 6–9 cần theo dõi dự báo sóng gió)"
+    ],
+    "suitable_for": ["Mọi du khách yêu biển đảo và muốn ra quần đảo An Thới – Hòn Thơm"],
+    "usage_guide": [
+      "Luôn mặc áo phao khi di chuyển bằng cano và kiểm tra dự báo thời tiết biển trước ngày đi",
+      "Tại Cảng Bãi Vòng có tuyến VinBus 20 và taxi kết nối về Dương Đông"
+    ],
+    "color": "#42AE85",
+    "source_urls": [
+      "https://vinpearl.com/vi/review-tho-dia-tong-hop-cac-phuong-tien-di-phu-quoc-thuan-tien-nhat",
+      "https://phuquoctrip.com/vi/tour-phu-quoc-trong-ngay"
+    ],
+    "updated_at": "2026-12-01",
+    "status": "published"
+  }
+]

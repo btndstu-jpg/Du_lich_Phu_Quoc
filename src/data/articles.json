@@ -1,0 +1,55 @@
+[
+  {
+    "id": "art_season_guide",
+    "title": "Chọn mùa nào đi Phú Quốc để biển êm, nắng đẹp và đi cano thuận lợi?",
+    "kicker": "Kinh nghiệm & Thời tiết",
+    "read_time": "4 phút đọc",
+    "published_at": "2026-12-05",
+    "image": "/assets/phuquoc/ttxvn-bai-kem.jpg",
+    "excerpt": "Khí hậu nhiệt đới gió mùa chia Đảo Ngọc thành hai sắc thái rõ rệt giữa bờ Tây và bờ Đông qua từng tháng trong năm.",
+    "content": [
+      "Từ khoảng tháng 11 đến tháng 4 năm sau là mùa khô tại Phú Quốc: trời nắng ráo, sóng êm ở cả bờ Tây (Dương Đông, Ông Lang, Bãi Dài) lẫn cụm đảo An Thới phía Nam. Đây cũng là thời điểm nước biển Rạch Vẹm trong nhất để quan sát sao biển tự nhiên.",
+      "Từ tháng 5 đến tháng 10 là mùa mưa và gió Tây Nam. Khi bờ Tây có thể có sóng lớn hơn, các bãi biển bờ Đông như Bãi Sao, Bãi Khem hay Làng chài Hàm Ninh lại thường kín gió và êm ả hơn. Suối Tranh vào mùa này cũng nhiều nước và xanh mát.",
+      "Lời khuyên cho người đi tự túc: luôn xem dự báo gió biển trước 1–2 ngày nếu có kế hoạch đi cano ra Hòn Móng Tay, Hòn Gầm Ghì hoặc Hòn Mây Rút."
+    ],
+    "related_destination_ids": ["dest_bai_sao", "dest_an_thoi_islands", "dest_rach_vem", "dest_suoi_tranh"],
+    "source_urls": ["https://www.vietnamairlines.com/no/vi/plan-book/travel/travel-guide/phu-quoc-attractions"],
+    "status": "published"
+  },
+  {
+    "id": "art_transit_guide",
+    "title": "Cách kết hợp VinBus, Taxi và Cano đi khắp Phú Quốc không bị chạy ngược tuyến",
+    "kicker": "Cẩm nang Di chuyển",
+    "read_time": "5 phút đọc",
+    "published_at": "2026-12-08",
+    "image": "/assets/phuquoc/nhandan-dem-pq.webp",
+    "excerpt": "Hiểu trục Bắc – Nam dài gần 50 km của Phú Quốc giúp bạn tiết kiệm đáng kể chi phí và thời gian di chuyển mỗi ngày.",
+    "content": [
+      "Phú Quốc trải dài theo trục Bắc – Nam khoảng 50 km, với Sân bay và Dương Đông nằm ở khoảng giữa. Sai lầm phổ biến nhất của du khách lần đầu là xếp Grand World (Bắc đảo) và Bãi Sao hoặc Sunset Town (Nam đảo) vào cùng một ngày.",
+      "Nếu đi từ Sân bay hoặc Dương Đông lên Bắc đảo (Ông Lang, Grand World, VinWonders, Safari), bạn có thể tận dụng VinBus tuyến 17 hoặc 19 với giá tham khảo 50.000 VNĐ/lượt, sau đó dùng xe buýt nội khu Vinpearl miễn phí.",
+      "Ngược lại, khu vực Nam đảo (Bãi Sao, Bãi Khem, Sunset Town, Cảng An Thới) và bờ Đông (Hàm Ninh) hiện chưa có xe buýt công cộng chạy thẳng từ Bãi Vòng hay sân bay, nên Taxi điện Xanh SM, ô-tô thuê theo ngày hoặc xe máy sẽ phù hợp hơn. Tuyến đường sắt đô thị nhẹ LRT nối Sân bay với Đại lộ APEC hiện đang trong giai đoạn thi công phục vụ APEC 2027."
+    ],
+    "related_destination_ids": ["dest_grand_world", "dest_sunset_town", "dest_ham_ninh"],
+    "source_urls": [
+      "https://vinpearl.com/vi/review-tho-dia-tong-hop-cac-phuong-tien-di-phu-quoc-thuan-tien-nhat",
+      "https://nhandan.vn/special/LRT-Phu-Quoc/index.html"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "art_responsible_travel",
+    "title": "Du lịch có trách nhiệm: Bảo vệ sao biển Rạch Vẹm và rạn san hô An Thới",
+    "kicker": "Du lịch Bền vững",
+    "read_time": "3 phút đọc",
+    "published_at": "2026-12-10",
+    "image": "/assets/phuquoc/vin-an-thoi.jpg",
+    "excerpt": "Những nguyên tắc nhỏ nhưng quan trọng giúp giữ trọn vẻ đẹp tự nhiên của hệ sinh thái biển Đảo Ngọc.",
+    "content": [
+      "Tại Làng chài Rạch Vẹm, sao biển đỏ chỉ có thể hô hấp bình thường khi ở dưới mặt nước. Việc nhấc sao biển lên bờ hoặc xếp hình trên cát để chụp ảnh sẽ khiến chúng suy yếu rất nhanh.",
+      "Khi lặn ngắm san hô tại cụm đảo An Thới (Hòn Gầm Ghì, Hòn Mây Rút), hãy giữ khoảng cách an toàn, không giẫm đạp lên rạn san hô và ưu tiên sử dụng kem chống nắng thân thiện với sinh vật biển."
+    ],
+    "related_destination_ids": ["dest_rach_vem", "dest_an_thoi_islands"],
+    "source_urls": ["https://www.klook.com/vi/blog/dia-diem-du-lich-phu-quoc/"],
+    "status": "published"
+  }
+]

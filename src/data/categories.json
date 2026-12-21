@@ -1,0 +1,75 @@
+{
+  "regions": [
+    {
+      "id": "north",
+      "name": "Bắc đảo",
+      "name_en": "North Island",
+      "subtitle": "Tổ hợp giải trí, rừng nguyên sinh & làng chài hoang sơ",
+      "color": "#42AE85",
+      "center": [10.342, 103.882],
+      "summary": "Khu vực Gành Dầu, Cửa Cạn và Rạch Vẹm nổi bật với quần thể Grand World, VinWonders, Vinpearl Safari cùng những bãi biển nguyên sơ phía Bắc."
+    },
+    {
+      "id": "duong_dong",
+      "name": "Trung tâm Dương Đông",
+      "name_en": "Duong Dong Center",
+      "subtitle": "Nhịp sống bản địa, ẩm thực đêm & biểu tượng tâm linh",
+      "color": "#E1674C",
+      "center": [10.216, 103.961],
+      "summary": "Trung tâm hành chính và du lịch sầm uất nhất đảo, nơi giao thoa giữa Dinh Cậu cổ kính, chợ đêm Dương Đông và các tuyến xe buýt trung tâm."
+    },
+    {
+      "id": "south",
+      "name": "Nam đảo",
+      "name_en": "South Island",
+      "subtitle": "Bãi cát trắng, di tích lịch sử & kiến trúc Địa Trung Hải",
+      "color": "#24A4D3",
+      "center": [10.036, 104.018],
+      "summary": "Vùng đất của Bãi Sao, Bãi Khem, Thị trấn Hoàng Hôn (Sunset Town), Di tích Nhà tù Phú Quốc và cửa ngõ hạ tầng kết nối APEC 2027."
+    },
+    {
+      "id": "east",
+      "name": "Đông đảo",
+      "name_en": "East Coast",
+      "subtitle": "Bình minh trên cầu gỗ, suối rừng & cảng biển chính",
+      "color": "#98C44C",
+      "center": [10.165, 104.035],
+      "summary": "Nơi đón ánh nắng đầu tiên tại Làng chài Hàm Ninh, dãy núi Hàm Ninh xanh thẳm, Suối Tranh và cảng tàu cao tốc Bãi Vòng."
+    },
+    {
+      "id": "an_thoi",
+      "name": "Quần đảo An Thới",
+      "name_en": "An Thoi Archipelago",
+      "subtitle": "Cáp treo vượt biển & các hòn đảo san hô phía Nam",
+      "color": "#AB69CE",
+      "center": [9.935, 104.018],
+      "summary": "Gồm Hòn Thơm và hơn 15 hòn đảo lớn nhỏ phía Nam như Hòn Móng Tay, Hòn Gầm Ghì, Hòn Mây Rút — điểm đến hàng đầu cho trải nghiệm biển đảo."
+    }
+  ],
+  "destination_categories": [
+    { "id": "nature", "name": "Thiên nhiên & Biển đảo", "name_en": "Nature & Marine", "color": "#42AE85", "icon": "Trees" },
+    { "id": "beach_island", "name": "Bãi biển & Đảo", "name_en": "Beaches & Islands", "color": "#24A4D3", "icon": "Waves" },
+    { "id": "entertainment", "name": "Khu vui chơi, Giải trí", "name_en": "Entertainment Parks", "color": "#AB69CE", "icon": "FerrisWheel" },
+    { "id": "architecture_checkin", "name": "Kiến trúc & Check-in", "name_en": "Architecture & Landmarks", "color": "#FFCC00", "icon": "Landmark" },
+    { "id": "heritage_culture", "name": "Di tích Lịch sử, Văn hóa", "name_en": "History & Culture", "color": "#E1674C", "icon": "ScrollText" },
+    { "id": "fishing_village", "name": "Làng chài & Bản địa", "name_en": "Fishing Villages", "color": "#98C44C", "icon": "Anchor" },
+    { "id": "food_shopping", "name": "Ẩm thực & Chợ đêm", "name_en": "Dining & Night Markets", "color": "#E1674C", "icon": "Utensils" }
+  ],
+  "tour_categories": [
+    { "id": "day_tour", "name": "Tour trong ngày", "name_en": "Day Tours" },
+    { "id": "3d2n", "name": "Tour 3 ngày 2 đêm", "name_en": "3D2N Tours" },
+    { "id": "4d3n", "name": "Tour 4 ngày 3 đêm", "name_en": "4D3N Tours" },
+    { "id": "north_island", "name": "Tour Bắc đảo", "name_en": "North Island Tours" },
+    { "id": "island_hopping", "name": "Tour biển đảo An Thới", "name_en": "An Thoi Island Hopping" }
+  ],
+  "transport_groups": [
+    { "id": "bus", "name": "Xe buýt (Bus)", "name_en": "Public Bus", "color": "#42AE85" },
+    { "id": "taxi", "name": "Taxi", "name_en": "Taxi", "color": "#24A4D3" },
+    { "id": "electric_car", "name": "Xe điện", "name_en": "Electric Shuttle", "color": "#98C44C" },
+    { "id": "lrt", "name": "LRT - Đường sắt đô thị", "name_en": "Urban Light Rail (LRT)", "color": "#AB69CE" },
+    { "id": "coach", "name": "Xe khách & Trung chuyển", "name_en": "Coach & Transfer", "color": "#FFCC00" },
+    { "id": "motorbike", "name": "Xe máy", "name_en": "Motorbike", "color": "#E1674C" },
+    { "id": "self_drive_car", "name": "Ô-tô tự lái", "name_en": "Self-Drive Car", "color": "#24A4D3" },
+    { "id": "boat_ferry", "name": "Tàu, Cano & Ra đảo", "name_en": "Ferry & Speedboat", "color": "#42AE85" }
+  ]
+}

@@ -1,0 +1,213 @@
+[
+  {
+    "id": "route_vinbus_17",
+    "code": "VinBus 17",
+    "name": "Tuyến 17: Sân bay Phú Quốc – Grand World",
+    "type": "bus",
+    "operational_status": "operating",
+    "color": "#42AE85",
+    "fare": "50.000 VNĐ/lượt",
+    "operating_hours": "Linh hoạt theo khung giờ bay (sáng sớm đến tối muộn)",
+    "frequency": "10 – 20 phút/chuyến ban ngày (thưa hơn ban đêm)",
+    "description": "Tuyến xe buýt điện trọng yếu kết nối Cảng Hàng không Quốc tế Phú Quốc với chuỗi khách sạn đường Trần Hưng Đạo, trung tâm Dương Đông, khu vực Ông Lang – Cửa Cạn và điểm cuối Grand World.",
+    "stop_ids": [
+      "stop_airport",
+      "stop_tran_hung_dao",
+      "stop_cho_dem_duong_dong",
+      "stop_ong_lang",
+      "stop_grand_world"
+    ],
+    "coordinates": [
+      [10.1716, 103.9912],
+      [10.1935, 103.9682],
+      [10.2145, 103.9606],
+      [10.2285, 103.9592],
+      [10.2738, 103.9382],
+      [10.3055, 103.9022],
+      [10.3304, 103.8562]
+    ],
+    "source_urls": [
+      "https://vinbus.vn",
+      "https://vinpearl.com/vi/review-tho-dia-tong-hop-cac-phuong-tien-di-phu-quoc-thuan-tien-nhat"
+    ],
+    "updated_at": "2026-12-01",
+    "status": "published"
+  },
+  {
+    "id": "route_vinbus_19",
+    "code": "VinBus 19",
+    "name": "Tuyến 19: InterContinental Bãi Trường – Sân bay – Grand World",
+    "type": "bus",
+    "operational_status": "operating",
+    "color": "#24A4D3",
+    "fare": "50.000 VNĐ/lượt",
+    "operating_hours": "06:15 – 23:00 hằng ngày",
+    "frequency": "Theo biểu đồ giờ cố định trên ứng dụng VinBus",
+    "description": "Kết nối cụm khu nghỉ dưỡng dọc Bãi Trường (InterContinental, Pullman, Novotel, Sunset Sanato) qua Sân bay Phú Quốc, trung tâm Dương Đông lên Grand World.",
+    "stop_ids": [
+      "stop_intercontinental",
+      "stop_airport",
+      "stop_tran_hung_dao",
+      "stop_cho_dem_duong_dong",
+      "stop_ong_lang",
+      "stop_grand_world"
+    ],
+    "coordinates": [
+      [10.1235, 103.9795],
+      [10.1422, 103.9752],
+      [10.1565, 103.9735],
+      [10.1716, 103.9912],
+      [10.1935, 103.9682],
+      [10.2145, 103.9606],
+      [10.2738, 103.9382],
+      [10.3055, 103.9022],
+      [10.3304, 103.8562]
+    ],
+    "source_urls": [
+      "https://vinbus.vn"
+    ],
+    "updated_at": "2026-12-01",
+    "status": "published"
+  },
+  {
+    "id": "route_vinbus_20",
+    "code": "VinBus 20",
+    "name": "Tuyến 20: Cảng Bãi Vòng – Suối Tranh – Grand World",
+    "type": "bus",
+    "operational_status": "operating",
+    "color": "#98C44C",
+    "fare": "50.000 VNĐ/lượt",
+    "operating_hours": "05:40 – 16:10 hằng ngày",
+    "frequency": "Theo lịch trình cập nhật trên ứng dụng VinBus",
+    "description": "Tuyến kết nối cảng tàu cao tốc Bãi Vòng (nơi cập bến tàu từ Rạch Giá, Hà Tiên) đi qua Suối Tranh, trung tâm Dương Đông lên Bắc đảo. Lưu ý: Tuyến 20 không chạy về khu vực Nam đảo (Bãi Khem / Sunset Town).",
+    "stop_ids": [
+      "stop_bai_vong",
+      "stop_suoi_tranh",
+      "stop_cho_dem_duong_dong",
+      "stop_ong_lang",
+      "stop_grand_world"
+    ],
+    "coordinates": [
+      [10.1658, 104.0491],
+      [10.1735, 104.0275],
+      [10.1806, 104.0067],
+      [10.2165, 103.9655],
+      [10.2738, 103.9382],
+      [10.3055, 103.9022],
+      [10.3304, 103.8562]
+    ],
+    "source_urls": [
+      "https://vinbus.vn"
+    ],
+    "updated_at": "2026-12-01",
+    "status": "published"
+  },
+  {
+    "id": "route_vinpearl_internal",
+    "code": "Shuttle Bắc Đảo",
+    "name": "Tuyến nội khu: Grand World – VinWonders – Vinpearl Safari",
+    "type": "bus",
+    "operational_status": "operating",
+    "color": "#FFCC00",
+    "fare": "Miễn phí",
+    "operating_hours": "Theo giờ hoạt động của VinWonders & Safari",
+    "frequency": "Liên tục trong khung giờ tham quan",
+    "description": "Xe buýt điện nội khu miễn phí trung chuyển du khách giữa Bãi đỗ xe T2 Grand World, công viên chủ đề VinWonders và Vinpearl Safari.",
+    "stop_ids": [
+      "stop_grand_world",
+      "stop_vinwonders",
+      "stop_safari"
+    ],
+    "coordinates": [
+      [10.3304, 103.8562],
+      [10.3366, 103.8617],
+      [10.3356, 103.8897]
+    ],
+    "source_urls": [
+      "https://vinpearl.com/vi/review-tho-dia-tong-hop-cac-phuong-tien-di-phu-quoc-thuan-tien-nhat"
+    ],
+    "updated_at": "2026-12-01",
+    "status": "published"
+  },
+  {
+    "id": "route_cable_hon_thom",
+    "code": "Cáp treo Hòn Thơm",
+    "name": "Cáp treo vượt biển: Ga Ánh Dương (Sunset Town) – Hòn Thơm",
+    "type": "cable_car",
+    "operational_status": "operating",
+    "color": "#E1674C",
+    "fare": "Thông tin giá vé đang cập nhật theo mùa",
+    "operating_hours": "Ban ngày theo lịch vận hành Sun World",
+    "frequency": "Vận hành liên tục theo khung giờ",
+    "description": "Tuyến cáp treo 3 dây vượt biển kết nối đất liền phường An Thới với đảo Hòn Thơm ở quần đảo An Thới.",
+    "stop_ids": [
+      "stop_sunset_town",
+      "stop_hon_thom"
+    ],
+    "coordinates": [
+      [10.0084, 104.0041],
+      [9.9815, 104.0115],
+      [9.9539, 104.0191]
+    ],
+    "source_urls": [
+      "https://www.klook.com/vi/blog/dia-diem-du-lich-phu-quoc/"
+    ],
+    "updated_at": "2026-12-01",
+    "status": "published"
+  },
+  {
+    "id": "route_lrt_phase1",
+    "code": "LRT Đoạn 1",
+    "name": "Đường sắt đô thị nhẹ LRT Phú Quốc (Đoạn 1: Sân bay – Đại lộ APEC)",
+    "type": "lrt",
+    "operational_status": "under_construction",
+    "color": "#AB69CE",
+    "fare": "Chưa vận hành (Dự kiến 10/2027)",
+    "operating_hours": "Đang thi công — chưa khai thác thương mại",
+    "frequency": "Tốc độ thiết kế 70–100 km/h (~20 phút toàn tuyến khi hoàn thành)",
+    "description": "Tuyến tàu điện nhẹ dài ~17,59–18 km chạy dọc dải phân cách ĐT.975 kết nối Cảng Hàng không Quốc tế Phú Quốc với Đại lộ APEC và Trung tâm Hội nghị APEC. Hiện đang thi công lắp đặt ray phục vụ APEC 2027.",
+    "stop_ids": [
+      "stop_lrt_airport",
+      "stop_lrt_apec"
+    ],
+    "coordinates": [
+      [10.1716, 103.9912],
+      [10.1355, 103.9935],
+      [10.0955, 103.9992],
+      [10.0552, 104.0058],
+      [10.0155, 104.0082]
+    ],
+    "source_urls": [
+      "https://nhandan.vn/special/LRT-Phu-Quoc/index.html"
+    ],
+    "updated_at": "2026-12-12",
+    "status": "published"
+  },
+  {
+    "id": "route_planned_south_bus",
+    "code": "Tuyến Nam Đảo (Quy hoạch)",
+    "name": "Định hướng kết nối công cộng trục Nam đảo (Bãi Trường – Bãi Sao – An Thới)",
+    "type": "bus",
+    "operational_status": "planned",
+    "color": "#64748B",
+    "fare": "Đang quy hoạch",
+    "operating_hours": "Chưa vận hành",
+    "frequency": "Đang nghiên cứu mở rộng mạng lưới",
+    "description": "Hành lang định hướng kết nối giao thông công cộng từ khu vực Sân bay xuống Bãi Sao và An Thới trong tương lai. Hiện tại du khách đi chặng này bằng Taxi, Ô-tô hoặc Xe máy.",
+    "stop_ids": [
+      "stop_airport",
+      "stop_sunset_town"
+    ],
+    "coordinates": [
+      [10.1716, 103.9912],
+      [10.105, 104.018],
+      [10.0566, 104.0355],
+      [10.0084, 104.0041]
+    ],
+    "source_urls": [
+      "https://nhandan.vn/special/LRT-Phu-Quoc/index.html"
+    ],
+    "updated_at": "2026-12-01",
+    "status": "published"
+  }
+]

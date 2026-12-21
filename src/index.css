@@ -1,0 +1,514 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'PS Anton', 'Anton', 'Noto Sans', sans-serif;
+    --font-sans: 'Noto Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Noto Sans', system-ui, -apple-system, sans-serif;
+    --pq-primary: #E1674C;
+    --pq-turq: #42AE85;
+    --pq-lime: #98C44C;
+    --pq-yellow: #FFCC00;
+    --pq-orange: #E1674C;
+    --pq-purple: #AB69CE;
+    --pq-sky: #24A4D3;
+  }
+
+  html, body {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.015em;
+  }
+
+  .font-mono-data {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Anton / PS Anton only ships weight 400 (already ultra-bold). Prevent faux-bold & faux-italic from utility classes. */
+h1, h2, h3, h4, .font-editorial {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.015em;
+}
+
+/* Subtle topographic map contour background pattern */
+.topo-pattern {
+  background-image: radial-gradient(circle at 20% 25%, rgba(225, 103, 76, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(255, 204, 0, 0.06) 0%, transparent 50%),
+    repeating-radial-gradient(circle at 50% 45%, transparent 0, transparent 28px, rgba(15, 23, 42, 0.025) 29px, transparent 30px);
+}
+
+@keyframes regionSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-region-slide-up {
+  animation: regionSlideUp 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* === Airport Arrival & Island Exploration Animated Scene (10s master cycle) === */
+@keyframes pqDashFlow {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes pqCloudSlow {
+  0%, 100% { transform: translateX(0px); opacity: 0.45; }
+  50% { transform: translateX(14px); opacity: 0.65; }
+}
+
+/* Smooth glide down -> touch & settle -> wait for disembark -> take off up-right */
+@keyframes pqPlaneFlight {
+  0% {
+    opacity: 0;
+    transform: translate(-18px, 34px) rotate(21deg) scale(0.84);
+  }
+  7% {
+    opacity: 1;
+    transform: translate(24px, 50px) rotate(19deg) scale(0.9);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(86px, 86px) rotate(15deg) scale(0.95);
+  }
+  27% {
+    opacity: 1;
+    transform: translate(136px, 134px) rotate(7deg) scale(0.99);
+  }
+  32% {
+    opacity: 1;
+    transform: translate(168px, 162px) rotate(1.5deg) scale(1);
+  }
+  34.5% {
+    opacity: 1;
+    transform: translate(184px, 166.5px) rotate(-0.8deg) scale(1);
+  }
+  37%, 70% {
+    opacity: 1;
+    transform: translate(186px, 165px) rotate(0deg) scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(236px, 160px) rotate(-8deg) scale(1);
+  }
+  88% {
+    opacity: 1;
+    transform: translate(356px, 98px) rotate(-17deg) scale(0.94);
+  }
+  96% {
+    opacity: 0;
+    transform: translate(495px, 28px) rotate(-20deg) scale(0.86);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-18px, 34px) rotate(21deg) scale(0.84);
+  }
+}
+
+/* Ground shadow tracks plane X & tightens sharply on touchdown */
+@keyframes pqPlaneShadow {
+  0%, 5% {
+    opacity: 0;
+    transform: translate(12px, 193px) scaleX(0.35);
+  }
+  18% {
+    opacity: 0.08;
+    transform: translate(86px, 193px) scaleX(0.55);
+  }
+  28% {
+    opacity: 0.14;
+    transform: translate(140px, 193px) scaleX(0.82);
+  }
+  34%, 70% {
+    opacity: 0.24;
+    transform: translate(186px, 193px) scaleX(1);
+  }
+  80% {
+    opacity: 0.1;
+    transform: translate(244px, 193px) scaleX(0.65);
+  }
+  90%, 100% {
+    opacity: 0;
+    transform: translate(340px, 193px) scaleX(0.25);
+  }
+}
+
+/* Landing gear extends right before touchdown, tucks up after takeoff */
+@keyframes pqGearDeploy {
+  0%, 22% { opacity: 0; transform: translateY(-4px); }
+  29%, 75% { opacity: 1; transform: translateY(0px); }
+  82%, 100% { opacity: 0; transform: translateY(-4px); }
+}
+
+/* Contrail path draws as jet descends and gently fades once parked */
+@keyframes pqContrailDraw {
+  0% { stroke-dashoffset: 240; opacity: 0; }
+  8% { opacity: 0.55; }
+  32% { stroke-dashoffset: 0; opacity: 0.5; }
+  48% { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 240; opacity: 0; }
+}
+
+/* Portable boarding stair unfolds from fuselage door */
+@keyframes pqStairsReveal {
+  0%, 36% { opacity: 0; transform: translateY(-8px) scaleY(0.25); }
+  40%, 66% { opacity: 1; transform: translateY(0px) scaleY(1); }
+  70%, 100% { opacity: 0; transform: translateY(-8px) scaleY(0.25); }
+}
+
+/* Cabin door warm glow while passengers exit */
+@keyframes pqDoorGlow {
+  0%, 37% { opacity: 0; }
+  41%, 65% { opacity: 1; }
+  69%, 100% { opacity: 0; }
+}
+
+/* Traveler 1: emerges 39%, descends stairs, walks furthest to Phu Quoc signpost */
+@keyframes pqTraveler1 {
+  0%, 38% { opacity: 0; transform: translate(216px, 169px) scale(0.9); }
+  41% { opacity: 1; transform: translate(217px, 170px) scale(1); }
+  48% { opacity: 1; transform: translate(236px, 191px) scale(1); }
+  66% { opacity: 1; transform: translate(324px, 191px) scale(1); }
+  82% { opacity: 1; transform: translate(406px, 191px) scale(1); }
+  90% { opacity: 1; transform: translate(424px, 191px) scale(1); }
+  96%, 100% { opacity: 0; transform: translate(434px, 191px) scale(0.95); }
+}
+
+/* Traveler 2: emerges 45% with rolling suitcase, walks right behind T1 */
+@keyframes pqTraveler2 {
+  0%, 44% { opacity: 0; transform: translate(216px, 169px) scale(0.9); }
+  47% { opacity: 1; transform: translate(217px, 170px) scale(1); }
+  54% { opacity: 1; transform: translate(236px, 191px) scale(1); }
+  72% { opacity: 1; transform: translate(310px, 191px) scale(1); }
+  87% { opacity: 1; transform: translate(378px, 191px) scale(1); }
+  94% { opacity: 1; transform: translate(394px, 191px) scale(1); }
+  99%, 100% { opacity: 0; transform: translate(404px, 191px) scale(0.95); }
+}
+
+/* Traveler 3: emerges 51% with emerald backpack & camera */
+@keyframes pqTraveler3 {
+  0%, 50% { opacity: 0; transform: translate(216px, 169px) scale(0.9); }
+  53% { opacity: 1; transform: translate(217px, 170px) scale(1); }
+  60% { opacity: 1; transform: translate(236px, 191px) scale(1); }
+  78% { opacity: 1; transform: translate(296px, 191px) scale(1); }
+  91% { opacity: 1; transform: translate(346px, 191px) scale(1); }
+  96% { opacity: 1; transform: translate(360px, 191px) scale(1); }
+  100% { opacity: 0; transform: translate(368px, 191px) scale(0.95); }
+}
+
+@keyframes pqWalkBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.4px); }
+}
+
+@keyframes pqLegSwingA {
+  0%, 100% { transform: rotate(-22deg); }
+  50% { transform: rotate(22deg); }
+}
+
+@keyframes pqLegSwingB {
+  0%, 100% { transform: rotate(22deg); }
+  50% { transform: rotate(-22deg); }
+}
+
+@keyframes pqPinPulse {
+  0% { r: 5; opacity: 0.7; }
+  100% { r: 16; opacity: 0; }
+}
+
+@keyframes pqSeaBreathe {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.06, 1.04); opacity: 1; }
+}
+
+@keyframes pqWaveDrift {
+  0%, 100% { transform: translateX(-3px); }
+  50% { transform: translateX(4px); }
+}
+
+.animate-pq-dash {
+  animation: pqDashFlow 2s linear infinite;
+}
+
+.animate-pq-cloud-a {
+  animation: pqCloudSlow 9s ease-in-out infinite;
+}
+
+.animate-pq-cloud-b {
+  animation: pqCloudSlow 12s ease-in-out infinite reverse;
+}
+
+.animate-pq-sea-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pqSeaBreathe 6.5s ease-in-out infinite;
+}
+
+.animate-pq-wave-drift {
+  animation: pqWaveDrift 4.8s ease-in-out infinite;
+}
+
+.animate-pq-plane {
+  animation: pqPlaneFlight 10s cubic-bezier(0.32, 0.08, 0.28, 1) infinite;
+}
+
+.animate-pq-plane-shadow {
+  animation: pqPlaneShadow 10s cubic-bezier(0.32, 0.08, 0.28, 1) infinite;
+}
+
+.animate-pq-gear {
+  animation: pqGearDeploy 10s ease-in-out infinite;
+}
+
+.animate-pq-contrail {
+  stroke-dasharray: 240;
+  animation: pqContrailDraw 10s cubic-bezier(0.32, 0.08, 0.28, 1) infinite;
+}
+
+.animate-pq-stairs {
+  transform-origin: 215px 169px;
+  animation: pqStairsReveal 10s ease-in-out infinite;
+}
+
+.animate-pq-door-glow {
+  animation: pqDoorGlow 10s ease-in-out infinite;
+}
+
+.animate-pq-t1 {
+  animation: pqTraveler1 10s ease-in-out infinite;
+}
+
+.animate-pq-t2 {
+  animation: pqTraveler2 10s ease-in-out infinite;
+}
+
+.animate-pq-t3 {
+  animation: pqTraveler3 10s ease-in-out infinite;
+}
+
+.animate-pq-walk-bob {
+  animation: pqWalkBob 0.56s ease-in-out infinite;
+}
+
+.animate-pq-walk-bob-slow {
+  animation: pqWalkBob 0.64s ease-in-out infinite;
+}
+
+.animate-pq-leg-a {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: pqLegSwingA 0.56s ease-in-out infinite;
+}
+
+.animate-pq-leg-b {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: pqLegSwingB 0.56s ease-in-out infinite;
+}
+
+.animate-pq-leg-a-slow {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: pqLegSwingA 0.64s ease-in-out infinite;
+}
+
+.animate-pq-leg-b-slow {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: pqLegSwingB 0.64s ease-in-out infinite;
+}
+
+.animate-pq-pin-pulse {
+  animation: pqPinPulse 2.4s ease-out infinite;
+}
+
+@keyframes pqMarqueeLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-pq-marquee {
+  animation: pqMarqueeLeft 38s linear infinite;
+}
+
+.animate-pq-marquee:hover,
+.animate-pq-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+/* === 3D Flip Cards for Section 05 Transport Modes === */
+.pq-flip-perspective {
+  perspective: 1100px;
+}
+
+.pq-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pq-flip-perspective.pq-is-flipped .pq-flip-inner {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pq-flip-perspective:hover .pq-flip-inner,
+  .pq-flip-perspective:focus-within .pq-flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.pq-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.pq-flip-back {
+  transform: rotateY(180deg);
+}
+
+/* === Watercolor Ocean Wave Footer Animations === */
+@keyframes pqOceanWaveSlideA {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes pqOceanWaveSlideB {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes pqWatercolorDrift {
+  0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.85; }
+  50% { transform: translate(18px, -8px) scale(1.06); opacity: 1; }
+}
+
+.animate-pq-ocean-wave-a {
+  animation: pqOceanWaveSlideA 18s linear infinite;
+}
+
+.animate-pq-ocean-wave-b {
+  animation: pqOceanWaveSlideB 24s linear infinite;
+}
+
+.animate-pq-ocean-wave-c {
+  animation: pqOceanWaveSlideA 14s linear infinite;
+}
+
+.animate-pq-watercolor-drift {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pqWatercolorDrift 12s ease-in-out infinite;
+}
+
+.animate-pq-watercolor-drift-rev {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pqWatercolorDrift 15s ease-in-out infinite reverse;
+}
+
+@keyframes pqRippleDriftA {
+  0%, 100% { transform: translateX(-12px); opacity: 0.35; }
+  50% { transform: translateX(14px); opacity: 0.82; }
+}
+
+@keyframes pqRippleDriftB {
+  0%, 100% { transform: translateX(16px); opacity: 0.78; }
+  50% { transform: translateX(-14px); opacity: 0.28; }
+}
+
+.animate-pq-ripple-a {
+  animation: pqRippleDriftA 6.5s ease-in-out infinite;
+}
+
+.animate-pq-ripple-b {
+  animation: pqRippleDriftB 8s ease-in-out infinite;
+}
+
+.animate-pq-ripple-c {
+  animation: pqRippleDriftA 5.4s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pq-plane,
+  .animate-pq-plane-shadow,
+  .animate-pq-gear,
+  .animate-pq-contrail,
+  .animate-pq-stairs,
+  .animate-pq-door-glow,
+  .animate-pq-t1,
+  .animate-pq-t2,
+  .animate-pq-t3,
+  .animate-pq-walk-bob,
+  .animate-pq-walk-bob-slow,
+  .animate-pq-leg-a,
+  .animate-pq-leg-b,
+  .animate-pq-leg-a-slow,
+  .animate-pq-leg-b-slow,
+  .animate-pq-cloud-a,
+  .animate-pq-cloud-b,
+  .animate-pq-sea-breathe,
+  .animate-pq-wave-drift,
+  .animate-pq-pin-pulse,
+  .animate-pq-dash,
+  .animate-pq-marquee,
+  .animate-pq-ocean-wave-a,
+  .animate-pq-ocean-wave-b,
+  .animate-pq-ocean-wave-c,
+  .animate-pq-watercolor-drift,
+  .animate-pq-watercolor-drift-rev,
+  .animate-pq-ripple-a,
+  .animate-pq-ripple-b,
+  .animate-pq-ripple-c {
+    animation: none !important;
+  }
+}
+
+/* Print styles for itinerary export */
+@page {
+  size: A4 portrait;
+  margin: 14mm;
+}
+
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .print-only-full {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

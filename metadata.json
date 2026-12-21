@@ -1,0 +1,6 @@
+{
+  "name": "Khám Phá Đảo Ngọc — Phú Quốc Travel Guide",
+  "description": "Cẩm nang du lịch Phú Quốc tương tác: khám phá điểm đến, kết nối bản đồ giao thông thông minh và tự thiết kế lịch trình cá nhân.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
