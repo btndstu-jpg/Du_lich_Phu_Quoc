@@ -360,7 +360,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       heroTitlePrefix: 'DU LỊCH',
       heroTitleHighlight: 'PHÚ QUỐC',
       heroDesc: (n) =>
-        `Khám phá Phú Quốc thật nhẹ nhàng qua cẩm nang tương tác kết nối ${n} điểm đến nổi bật, các tuyến xe buýt và phương tiện thuận tiện cùng loạt tour minh họa trực quan. Chỉ cần chạm chọn, bạn có thể tự do phác họa hành trình về với đảo Ngọc theo cách rất riêng của mình.`,
+        `Khám phá Phú Quốc qua cẩm nang tương tác kết nối ${n} điểm đến nổi bật, hệ thống phương tiện công cộng và cá nhân cùng hàng loạt tour tham khảo được thiết kế trực quan.`,
       heroSceneAria: 'Hoạt ảnh máy bay hạ cánh xuống Phú Quốc, thả khách di chuyển khám phá đảo Ngọc giữa làn nước biển xanh',
       islandPinLabel: 'ĐẢO NGỌC',
       sec01Title: 'Bản đồ du lịch Phú Quốc',
@@ -735,7 +735,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       heroTitlePrefix: 'EXPLORE',
       heroTitleHighlight: 'PHU QUOC',
       heroDesc: (n) =>
-        `Explore Phu Quoc effortlessly with an interactive guide connecting ${n} standout destinations, convenient bus routes and local transport options, and visual tour itineraries. Simply tap and choose to craft your own Pearl Island journey, just the way you like it.`,
+        `Explore Phu Quoc through an interactive guide connecting ${n} standout destinations, public and private transport options, and a wide range of visually designed sample tours.`,
       heroSceneAria: 'Animated illustration of an aircraft landing in Phu Quoc with travelers heading toward Pearl Island',
       islandPinLabel: 'PEARL ISLAND',
       sec01Title: 'Phu Quoc Interactive Map',
@@ -1109,7 +1109,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       heroTitlePrefix: '畅游',
       heroTitleHighlight: '富国岛',
       heroDesc: (n) =>
-        `轻松畅游富国岛：这本互动手册串联起 ${n} 处代表性景点、便捷的公交线路与各类出行方式，以及直观的图文参考行程。只需轻点选择，便能按自己的节奏随心定制专属的珍珠岛之旅。`,
+        `通过这本互动手册探索富国岛，串联 ${n} 处代表性景点、公共交通与私人出行方式，以及丰富多样、设计直观的参考行程。`,
       heroSceneAria: '飞机降落富国岛与游客前往珍珠岛的动态插画',
       islandPinLabel: '珍珠岛',
       sec01Title: '富国岛互动导览地图',
@@ -1469,7 +1469,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       heroTitlePrefix: 'EXPLORER',
       heroTitleHighlight: 'PHU QUOC',
       heroDesc: (n) =>
-        `Découvrez Phu Quoc en toute légèreté grâce à ce guide interactif réunissant ${n} lieux incontournables, les lignes de bus et moyens de transport pratiques, ainsi que des circuits illustrés. Touchez, choisissez et imaginez votre propre escapade sur l’île des Perles, selon vos envies.`,
+        `Découvrez Phu Quoc grâce à un guide interactif réunissant ${n} sites incontournables, les transports publics et privés, ainsi qu’une large sélection de circuits de référence conçus de manière intuitive.`,
       heroSceneAria: 'Animation d’un avion atterrissant à Phu Quoc et de voyageurs se dirigeant vers l’île des Perles',
       islandPinLabel: 'ÎLE DES PERLES',
       sec01Title: 'Carte interactive de Phu Quoc',
@@ -1842,7 +1842,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       heroTitlePrefix: 'ПУТЕШЕСТВИЕ НА',
       heroTitleHighlight: 'ФУКУОК',
       heroDesc: (n) =>
-        `Откройте для себя Фукуок легко и с удовольствием с помощью интерактивного путеводителя, который объединяет ${n} ярких мест, удобные автобусные маршруты и способы передвижения, а также наглядные туры. Просто нажимайте и выбирайте, чтобы составить собственное путешествие по Жемчужному острову.`,
+        `Откройте для себя Фукуок с помощью интерактивного путеводителя, объединяющего ${n} ярких мест, общественный и индивидуальный транспорт, а также множество наглядно оформленных маршрутов.`,
       heroSceneAria: 'Анимация самолёта, прибывающего на Фукуок, и путешественников у Жемчужного острова',
       islandPinLabel: 'ЖЕМЧУЖНЫЙ ОСТРОВ',
       sec01Title: 'Интерактивная карта Фукуока',
@@ -2202,7 +2202,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       heroTitlePrefix: 'EXPLORA',
       heroTitleHighlight: 'PHU QUOC',
       heroDesc: (n) =>
-        `Descubre Phu Quoc con total soltura gracias a una guía interactiva que reúne ${n} lugares imprescindibles, cómodas rutas de autobús, opciones de transporte local y recorridos ilustrados. Solo toca, elige y diseña tu propia aventura por la Isla de las Perlas a tu manera.`,
+        `Explora Phu Quoc a través de una guía interactiva que conecta ${n} destinos destacados, transporte público y privado, y una amplia selección de tours de referencia diseñados de forma visual.`,
       heroSceneAria: 'Animación de un avión aterrizando en Phu Quoc con viajeros rumbo a la Isla de las Perlas',
       islandPinLabel: 'ISLA DE LAS PERLAS',
       sec01Title: 'Mapa interactivo de Phu Quoc',
@@ -2575,7 +2575,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       heroTitlePrefix: '떠나자',
       heroTitleHighlight: '푸꾸옥',
       heroDesc: (n) =>
-        `${n}개의 대표 명소와 편리한 버스 노선·이동 수단, 직관적인 일러스트 코스를 한데 모은 인터랙티브 가이드로 푸꾸옥을 더욱 가볍게 만나보세요. 원하는 곳을 가볍게 눌러 선택하며 나만의 진주섬 여행 일정을 자유롭게 그려볼 수 있습니다.`,
+        `${n}개의 대표 명소와 대중교통·개인 이동 수단, 직관적으로 설계된 다양한 추천 코스를 한데 연결한 인터랙티브 가이드로 푸꾸옥을 만나보세요.`,
       heroSceneAria: '푸꾸옥에 착륙하는 비행기와 진주섬으로 향하는 여행객 애니메이션',
       islandPinLabel: '진주섬',
       sec01Title: '푸꾸옥 인터랙티브 지도',
