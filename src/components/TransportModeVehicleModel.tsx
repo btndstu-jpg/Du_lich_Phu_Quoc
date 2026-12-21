@@ -1,6 +1,9 @@
 import React, { useId, useMemo, useState } from 'react';
 import { MapPin, Pause, Play } from 'lucide-react';
-import type { TransportationMode } from '@/src/types/travel';
+import type { Language, TransportationMode } from '@/src/types/travel';
+import { useI18n } from '@/src/i18n/context';
+import { formatKm, formatVnd, stripVietnameseDiacritics } from '@/src/i18n/format';
+import { getLocalizedStopCopy } from '@/src/i18n/data/vehicleModel';
 
 interface ModelStop {
   id: string;
@@ -704,11 +707,151 @@ export const VehicleSprite: React.FC<{ group: TransportationMode['group']; color
   }
 };
 
+function getLocalizedVariantMeta(
+  variantId: string,
+  lang: Language,
+  fallbackLabel: string,
+  fallbackTrack: string
+): { label: string; trackLabel: string } {
+  if (lang === 'vi') return { label: fallbackLabel, trackLabel: fallbackTrack };
+  const map: Record<string, Record<Exclude<Language, 'vi'>, { label: string; trackLabel: string }>> = {
+    vinbus_17_19: {
+      en: { label: 'Routes 17 & 19', trackLabel: `${formatVnd(50000, 'en')}/ride · West–North Axis` },
+      zh: { label: '17 & 19 号线', trackLabel: `${formatVnd(50000, 'zh')}/次 · 西线至北岛` },
+      fr: { label: 'Lignes 17 & 19', trackLabel: `${formatVnd(50000, 'fr')}/trajet · Axe Ouest–Nord` },
+      ru: { label: 'Маршруты 17 и 19', trackLabel: `${formatVnd(50000, 'ru')} · Запад–Север` },
+      es: { label: 'Líneas 17 y 19', trackLabel: `${formatVnd(50000, 'es')}/viaje · Eje Oeste–Norte` },
+      ko: { label: '17·19번 노선', trackLabel: `${formatVnd(50000, 'ko')}/회 · 서부~북부` },
+    },
+    vinbus_20: {
+      en: { label: 'Route 20 & Shuttle', trackLabel: `${formatVnd(50000, 'en')}/ride · Free internal shuttle` },
+      zh: { label: '20 号线与景区接驳', trackLabel: `${formatVnd(50000, 'zh')}/次 · 景区内免费` },
+      fr: { label: 'Ligne 20 & Navette', trackLabel: `${formatVnd(50000, 'fr')}/trajet · Navette gratuite` },
+      ru: { label: 'Маршрут 20 и шаттл', trackLabel: `${formatVnd(50000, 'ru')} · Бесплатный шаттл` },
+      es: { label: 'Línea 20 y lanzadera', trackLabel: `${formatVnd(50000, 'es')}/viaje · Lanzadera gratis` },
+      ko: { label: '20번 및 내부 셔틀', trackLabel: `${formatVnd(50000, 'ko')}/회 · 내부 셔틀 무료` },
+    },
+    taxi_all_island: {
+      en: { label: 'Island-wide 24/7', trackLabel: `Xanh SM base ${formatVnd(10000, 'en')} · Door-to-door` },
+      zh: { label: '全岛 24/7 覆盖', trackLabel: `Xanh SM 起步 ${formatVnd(10000, 'zh')} · 门到门` },
+      fr: { label: 'Toute l’île 24h/24', trackLabel: `Xanh SM dès ${formatVnd(10000, 'fr')} · Porte-à-porte` },
+      ru: { label: 'По всему острову 24/7', trackLabel: `Xanh SM от ${formatVnd(10000, 'ru')} · До двери` },
+      es: { label: 'Toda la isla 24/7', trackLabel: `Xanh SM desde ${formatVnd(10000, 'es')} · Puerta a puerta` },
+      ko: { label: '전 지역 24/7', trackLabel: `Xanh SM 기본 ${formatVnd(10000, 'ko')} · 도어 투 도어` },
+    },
+    ecar_complexes: {
+      en: { label: 'North & South Complexes', trackLabel: 'Free Vinpearl shuttle · Town buggy' },
+      zh: { label: '北岛与南岛景区内', trackLabel: '珍珠免费接驳 · 小镇电瓶车' },
+      fr: { label: 'Complexes Nord & Sud', trackLabel: 'Navette Vinpearl gratuite · Buggy' },
+      ru: { label: 'Комплексы Север и Юг', trackLabel: 'Бесплатный шаттл Vinpearl · Багги' },
+      es: { label: 'Complejos Norte y Sur', trackLabel: 'Lanzadera Vinpearl gratis · Buggy' },
+      ko: { label: '북부·남부 단지 내', trackLabel: '빈펄 무료 셔틀 · 타운 버기' },
+    },
+    lrt_phase_1: {
+      en: { label: 'LRT Phase 1 (In progress)', trackLabel: `${formatKm(17.59, 'en', 2)} DT.975 · Trial Oct 2027` },
+      zh: { label: '轻轨 LRT 一期（在建）', trackLabel: `DT.975 沿线 ${formatKm(17.59, 'zh', 2)} · 预计 2027 年 10 月试运行` },
+      fr: { label: 'LRT Phase 1 (En chantier)', trackLabel: `${formatKm(17.59, 'fr', 2)} DT.975 · Essais oct. 2027` },
+      ru: { label: 'ЛРТ Этап 1 (Строится)', trackLabel: `${formatKm(17.59, 'ru', 2)} DT.975 · Запуск 10/2027` },
+      es: { label: 'LRT Fase 1 (En obra)', trackLabel: `${formatKm(17.59, 'es', 2)} DT.975 · Pruebas oct. 2027` },
+      ko: { label: 'LRT 1단계 (공사 중)', trackLabel: `DT.975 ${formatKm(17.59, 'ko', 2)} · 2027년 10월 시운전 예정` },
+    },
+    coach_port_shuttle: {
+      en: { label: 'Port & Tour Shuttles', trackLabel: 'Synced with Bai Vong ferry schedules' },
+      zh: { label: '码头与团队接驳', trackLabel: '衔接白翁港高速船班次' },
+      fr: { label: 'Navettes port & groupes', trackLabel: 'Synchronisé avec le port de Bai Vong' },
+      ru: { label: 'Шаттлы порта и туры', trackLabel: 'По расписанию паромов Байвонг' },
+      es: { label: 'Lanzaderas de puerto y tours', trackLabel: 'Según horarios de ferris en Bai Vong' },
+      ko: { label: '항구·단체 셔틀', trackLabel: '바이봉항 고속선 시간 연동' },
+    },
+    moto_scenic: {
+      en: { label: 'Flexible Self-Drive Loop', trackLabel: 'Duong Dong / Airport delivery · Small village roads' },
+      zh: { label: '机动自由骑行线', trackLabel: '阳东/机场交车 · 渔村支路注意路况' },
+      fr: { label: 'Boucle autonome flexible', trackLabel: 'Livraison Duong Dong / Aéroport' },
+      ru: { label: 'Свободный маршрут', trackLabel: 'Подача в Зыонгдонг / аэропорт' },
+      es: { label: 'Ruta libre flexible', trackLabel: 'Entrega en Duong Dong / Aeropuerto' },
+      ko: { label: '자유 주행 코스', trackLabel: '즈엉동·공항 배달 · 어촌 소로 유의' },
+    },
+    car_highway: {
+      en: { label: 'Cross-Island Paved Axes', trackLabel: 'DT.973 · DT.975 · DT.47 · Self-drive or driver' },
+      zh: { label: '全岛柏油主干道', trackLabel: 'DT.973 · DT.975 · DT.47 · 自驾或配司机' },
+      fr: { label: 'Axes asphaltés principaux', trackLabel: 'DT.973 · DT.975 · DT.47 · Avec/sans chauffeur' },
+      ru: { label: 'Асфальтированные трассы', trackLabel: 'DT.973 · DT.975 · DT.47 · Авто или с водителем' },
+      es: { label: 'Ejes asfaltados principales', trackLabel: 'DT.973 · DT.975 · DT.47 · Con/sin conductor' },
+      ko: { label: '전 지역 포장 간선도로', trackLabel: 'DT.973 · DT.975 · DT.47 · 렌트/기사 포함' },
+    },
+    sea_and_cable: {
+      en: { label: '3-Wire Cable Car & Speedboat', trackLabel: 'Anh Duong ⇄ Hon Thom · An Thoi Port → Islets' },
+      zh: { label: '三索跨海缆车与快艇', trackLabel: '阳光站 ⇄ 香岛 · 安泰港 → 南部群岛' },
+      fr: { label: 'Téléphérique & Hors-bord', trackLabel: 'Anh Duong ⇄ Hon Thom · Port An Thoi → Îlots' },
+      ru: { label: 'Канатная дорога и катера', trackLabel: 'Аньзыонг ⇄ Хонтхом · Антхой → Острова' },
+      es: { label: 'Teleférico y lanchas', trackLabel: 'Anh Duong ⇄ Hon Thom · Puerto An Thoi → Islotes' },
+      ko: { label: '3선 케이블카 & 스피드보트', trackLabel: '아인즈엉역 ⇄ 혼톰 · 안터이항 → 부속섬' },
+    },
+  };
+  return map[variantId]?.[lang] || {
+    label: stripVietnameseDiacritics(fallbackLabel),
+    trackLabel: stripVietnameseDiacritics(fallbackTrack),
+  };
+}
+
+const STOP_BAR_LABELS: Record<Language, { stop: string; viewDest: string; lrtBanner: string; pause: string; play: string }> = {
+  vi: {
+    stop: 'Điểm dừng',
+    viewDest: 'Xem điểm đến →',
+    lrtBanner: 'MÔ PHỎNG TUYẾN · ĐANG XÂY DỰNG (DỰ KIẾN 10/2027)',
+    pause: 'Tạm dừng chuyển động',
+    play: 'Tiếp tục chuyển động',
+  },
+  en: {
+    stop: 'Stop',
+    viewDest: 'View destination →',
+    lrtBanner: 'ROUTE SIMULATION · UNDER CONSTRUCTION (EST. OCT 2027)',
+    pause: 'Pause animation',
+    play: 'Play animation',
+  },
+  zh: {
+    stop: '站点',
+    viewDest: '查看景点 →',
+    lrtBanner: '线路模拟 · 建设中（预计 2027 年 10 月）',
+    pause: '暂停动画',
+    play: '继续动画',
+  },
+  fr: {
+    stop: 'Arrêt',
+    viewDest: 'Voir le site →',
+    lrtBanner: 'SIMULATION · EN CONSTRUCTION (OCT. 2027)',
+    pause: 'Mettre en pause',
+    play: 'Reprendre',
+  },
+  ru: {
+    stop: 'Остановка',
+    viewDest: 'Подробнее →',
+    lrtBanner: 'СИМУЛЯЦИЯ · СТРОИТСЯ (ОКТ. 2027)',
+    pause: 'Пауза',
+    play: 'Воспроизвести',
+  },
+  es: {
+    stop: 'Parada',
+    viewDest: 'Ver destino →',
+    lrtBanner: 'SIMULACIÓN · EN CONSTRUCCIÓN (OCT. 2027)',
+    pause: 'Pausar',
+    play: 'Reanudar',
+  },
+  ko: {
+    stop: '정류장',
+    viewDest: '명소 보기 →',
+    lrtBanner: '노선 시뮬레이션 · 공사 중 (2027년 10월 예정)',
+    pause: '애니메이션 일시정지',
+    play: '재생',
+  },
+};
+
 export const TransportModeVehicleModel: React.FC<TransportModeVehicleModelProps> = ({
   mode,
   compact = true,
   onSelectDestinationId,
 }) => {
+  const { lang } = useI18n();
   const uid = useId().replace(/:/g, '');
   const variants = useMemo(() => getVariantsForGroup(mode.group), [mode.group]);
   const [variantIdx, setVariantIdx] = useState(0);
@@ -717,6 +860,8 @@ export const TransportModeVehicleModel: React.FC<TransportModeVehicleModelProps>
 
   const variant = variants[variantIdx] || variants[0];
   const activeStop = variant.stops[selectedStopIdx] || variant.stops[0];
+  const variantMeta = getLocalizedVariantMeta(variant.id, lang, variant.label, variant.trackLabel);
+  const uiText = STOP_BAR_LABELS[lang];
   const primaryPathId = `path-${uid}-${variant.id}`;
   const cablePathId = `cable-${uid}-${variant.id}`;
 
@@ -729,32 +874,35 @@ export const TransportModeVehicleModel: React.FC<TransportModeVehicleModelProps>
       <div className="px-3.5 py-2 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           {variants.length > 1 ? (
-            variants.map((v, i) => (
-              <button
-                key={v.id}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setVariantIdx(i);
-                  setSelectedStopIdx(0);
-                }}
-                className={`px-2 py-0.5 rounded text-[11px] font-semibold transition-colors cursor-pointer ${
-                  i === variantIdx
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                }`}
-              >
-                {v.label}
-              </button>
-            ))
+            variants.map((v, i) => {
+              const meta = getLocalizedVariantMeta(v.id, lang, v.label, v.trackLabel);
+              return (
+                <button
+                  key={v.id}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setVariantIdx(i);
+                    setSelectedStopIdx(0);
+                  }}
+                  className={`px-2 py-0.5 rounded text-[11px] font-semibold transition-colors cursor-pointer ${
+                    i === variantIdx
+                      ? 'bg-slate-900 text-white'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  {meta.label}
+                </button>
+              );
+            })
           ) : (
-            <span className="text-[11px] font-semibold text-slate-700">{variant.label}</span>
+            <span className="text-[11px] font-semibold text-slate-700">{variantMeta.label}</span>
           )}
         </div>
 
         <div className="flex items-center gap-2">
           <span className="text-[10px] font-mono-data text-slate-500 hidden sm:inline">
-            {variant.trackLabel}
+            {variantMeta.trackLabel}
           </span>
           <button
             type="button"
@@ -762,8 +910,8 @@ export const TransportModeVehicleModel: React.FC<TransportModeVehicleModelProps>
               e.stopPropagation();
               setIsPlaying((p) => !p);
             }}
-            aria-label={isPlaying ? 'Tạm dừng chuyển động' : 'Tiếp tục chuyển động'}
-            title={isPlaying ? 'Tạm dừng mô phỏng' : 'Chạy mô phỏng'}
+            aria-label={isPlaying ? uiText.pause : uiText.play}
+            title={isPlaying ? uiText.pause : uiText.play}
             className="p-1 rounded border border-slate-200 bg-white text-slate-600 hover:text-slate-900 cursor-pointer"
           >
             {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
@@ -884,7 +1032,7 @@ export const TransportModeVehicleModel: React.FC<TransportModeVehicleModelProps>
                 <line x1="26" y1="4" x2="26" y2="18" stroke="#7E22CE" strokeWidth="1" strokeDasharray="2 1" />
               </g>
               <text x="16" y="22" fontSize="9.5" fontWeight="700" fill="#7E22CE">
-                MÔ PHỎNG TUYẾN · ĐANG XÂY DỰNG (DỰ KIẾN 10/2027)
+                {uiText.lrtBanner}
               </text>
             </>
           ) : (
@@ -995,7 +1143,11 @@ export const TransportModeVehicleModel: React.FC<TransportModeVehicleModelProps>
                   fontWeight={isSelected ? '700' : '600'}
                   fill={isSelected ? '#0F172A' : '#475569'}
                 >
-                  {st.shortLabel}
+                  {getLocalizedStopCopy(st.id, lang, {
+                    shortLabel: st.shortLabel,
+                    label: st.label,
+                    note: st.note,
+                  }).shortLabel}
                 </text>
               </g>
             );
@@ -1004,32 +1156,41 @@ export const TransportModeVehicleModel: React.FC<TransportModeVehicleModelProps>
       </div>
 
       {/* Selected Stop / Destination Info Bar */}
-      <div className="px-3.5 py-2.5 bg-white border-t border-slate-200 flex items-start justify-between gap-3 text-xs">
-        <div className="flex items-start gap-2 min-w-0">
-          <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: mode.color }} />
-          <div className="min-w-0">
-            <div className="font-semibold text-slate-900 truncate">
-              Điểm dừng {selectedStopIdx + 1}/{variant.stops.length}: {activeStop.label}
+      {(() => {
+        const stopCopy = getLocalizedStopCopy(activeStop.id, lang, {
+          shortLabel: activeStop.shortLabel,
+          label: activeStop.label,
+          note: activeStop.note,
+        });
+        return (
+          <div className="px-3.5 py-2.5 bg-white border-t border-slate-200 flex items-start justify-between gap-3 text-xs">
+            <div className="flex items-start gap-2 min-w-0">
+              <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: mode.color }} />
+              <div className="min-w-0">
+                <div className="font-semibold text-slate-900 truncate">
+                  {uiText.stop} {selectedStopIdx + 1}/{variant.stops.length}: {stopCopy.label}
+                </div>
+                <div className="text-[11px] text-slate-600 leading-snug mt-0.5">
+                  {stopCopy.note}
+                </div>
+              </div>
             </div>
-            <div className="text-[11px] text-slate-600 leading-snug mt-0.5">
-              {activeStop.note}
-            </div>
-          </div>
-        </div>
 
-        {activeStop.destinationId && onSelectDestinationId && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onSelectDestinationId(activeStop.destinationId!);
-            }}
-            className="text-[11px] font-semibold text-[#E1674C] hover:underline shrink-0 cursor-pointer whitespace-nowrap"
-          >
-            Xem điểm đến →
-          </button>
-        )}
-      </div>
+            {activeStop.destinationId && onSelectDestinationId && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelectDestinationId(activeStop.destinationId!);
+                }}
+                className="text-[11px] font-semibold text-[#E1674C] hover:underline shrink-0 cursor-pointer whitespace-nowrap"
+              >
+                {uiText.viewDest}
+              </button>
+            )}
+          </div>
+        );
+      })()}
     </div>
   );
 };

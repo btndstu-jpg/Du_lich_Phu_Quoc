@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, Bus, Compass, FileText, MapPin, Search, X } from 'lucide-react';
 import type { Article, Destination, Tour, TransitStop, TransportationMode } from '@/src/types/travel';
+import { useI18n } from '@/src/i18n/context';
 
 interface GlobalSearchModalProps {
   open: boolean;
@@ -31,6 +32,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
   onSelectStop,
   onSelectArticle,
 }) => {
+  const { t } = useI18n();
   const [query, setQuery] = useState('');
 
   const results = useMemo(() => {
@@ -97,7 +99,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm địa điểm, tour, tuyến VinBus, bến tàu, sân bay, bài viết..."
+            placeholder={t.search.placeholder}
             className="w-full text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
           />
           {query && (
@@ -106,13 +108,13 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               onClick={() => setQuery('')}
               className="text-xs text-slate-500 hover:text-slate-800 px-2 py-1 cursor-pointer"
             >
-              Xóa
+              {t.search.clear}
             </button>
           )}
           <button
             type="button"
             onClick={onClose}
-            aria-label="Đóng tìm kiếm"
+            aria-label={t.search.closeAria}
             className="p-1.5 rounded-md text-slate-500 hover:bg-slate-100 cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -122,13 +124,13 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
         <div className="max-h-[65vh] overflow-y-auto p-4 space-y-5">
           {totalCount === 0 && (
             <div className="py-10 text-center text-sm text-slate-500">
-              Không tìm thấy kết quả phù hợp với “{query}”. Hãy thử từ khóa khác như Bãi Sao, Grand World, VinBus, hoặc An Thới.
+              {t.search.noResults(query)}
             </div>
           )}
 
           {results.destinations.length > 0 && (
             <div>
-              <div className="text-xs font-semibold text-slate-500 mb-2">Địa điểm du lịch</div>
+              <div className="text-xs font-semibold text-slate-500 mb-2">{t.search.groupDestinations}</div>
               <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden">
                 {results.destinations.map((d) => (
                   <button
@@ -156,7 +158,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
 
           {results.tours.length > 0 && (
             <div>
-              <div className="text-xs font-semibold text-slate-500 mb-2">Tour gợi ý</div>
+              <div className="text-xs font-semibold text-slate-500 mb-2">{t.search.groupTours}</div>
               <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden">
                 {results.tours.map((t) => (
                   <button
@@ -184,7 +186,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
 
           {(results.transportModes.length > 0 || results.stops.length > 0) && (
             <div>
-              <div className="text-xs font-semibold text-slate-500 mb-2">Phương tiện, Bến xe & Điểm dừng</div>
+              <div className="text-xs font-semibold text-slate-500 mb-2">{t.search.groupTransport}</div>
               <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden">
                 {results.transportModes.map((m) => (
                   <button
@@ -232,7 +234,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
 
           {results.articles.length > 0 && (
             <div>
-              <div className="text-xs font-semibold text-slate-500 mb-2">Bài viết & Kinh nghiệm</div>
+              <div className="text-xs font-semibold text-slate-500 mb-2">{t.search.groupArticles}</div>
               <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden">
                 {results.articles.map((a) => (
                   <button

@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Globe, Menu, Search, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Check, ChevronDown, Globe, Menu, Search, X } from 'lucide-react';
 import { dataRepository } from '@/src/services/dataRepository';
 import { storageService } from '@/src/services/storageService';
+import { LanguageProvider, useI18n } from '@/src/i18n/context';
+import { LANGUAGE_OPTIONS } from '@/src/i18n/types';
 import type {
   AppView,
   Article,
   Destination,
-  Language,
   RegionId,
   Tour,
   TransitStop,
@@ -47,26 +48,83 @@ const DEFAULT_DRAFT: UserItinerary = {
 };
 
 export default function App() {
-  const categories = useMemo(() => dataRepository.getCategories(), []);
-  const destinations = useMemo(() => dataRepository.getDestinations(), []);
-  const tours = useMemo(() => dataRepository.getTours(), []);
-  const transportModes = useMemo(() => dataRepository.getTransportationModes(), []);
-  const transitRoutes = useMemo(() => dataRepository.getTransitRoutes(), []);
-  const transitStops = useMemo(() => dataRepository.getTransitStops(), []);
-  const articles = useMemo(() => dataRepository.getArticles(), []);
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
+  );
+}
+
+function AppContent() {
+  const {
+    lang,
+    setLang,
+    option,
+    t,
+    localizeCategories,
+    localizeDestinations,
+    localizeTours,
+    localizeTransportModes,
+    localizeTransitRoutes,
+    localizeTransitStops,
+    localizeArticles,
+  } = useI18n();
+
+  const rawCategories = useMemo(() => dataRepository.getCategories(), []);
+  const rawDestinations = useMemo(() => dataRepository.getDestinations(), []);
+  const rawTours = useMemo(() => dataRepository.getTours(), []);
+  const rawTransportModes = useMemo(() => dataRepository.getTransportationModes(), []);
+  const rawTransitRoutes = useMemo(() => dataRepository.getTransitRoutes(), []);
+  const rawTransitStops = useMemo(() => dataRepository.getTransitStops(), []);
+  const rawArticles = useMemo(() => dataRepository.getArticles(), []);
   const sampleItineraries = useMemo(() => dataRepository.getSampleItineraries(), []);
 
+  const categories = useMemo(() => localizeCategories(rawCategories), [localizeCategories, rawCategories]);
+  const destinations = useMemo(() => localizeDestinations(rawDestinations), [localizeDestinations, rawDestinations]);
+  const tours = useMemo(() => localizeTours(rawTours), [localizeTours, rawTours]);
+  const transportModes = useMemo(() => localizeTransportModes(rawTransportModes), [localizeTransportModes, rawTransportModes]);
+  const transitRoutes = useMemo(() => localizeTransitRoutes(rawTransitRoutes), [localizeTransitRoutes, rawTransitRoutes]);
+  const transitStops = useMemo(() => localizeTransitStops(rawTransitStops), [localizeTransitStops, rawTransitStops]);
+  const articles = useMemo(() => localizeArticles(rawArticles), [localizeArticles, rawArticles]);
+
   const [view, setView] = useState<AppView>('home');
-  const [lang, setLang] = useState<Language>('vi');
   const [regionPreselect, setRegionPreselect] = useState<RegionId | 'all'>('all');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const langMenuRef = useRef<HTMLDivElement>(null);
 
-  const [selectedDestination, setSelectedDestination] = useState<Destination | null>(null);
-  const [selectedTourExternal, setSelectedTourExternal] = useState<Tour | null>(null);
-  const [selectedTransportExternal, setSelectedTransportExternal] = useState<TransportationMode | null>(null);
-  const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
+  const [selectedDestinationId, setSelectedDestinationId] = useState<string | null>(null);
+  const [selectedTourExternalId, setSelectedTourExternalId] = useState<string | null>(null);
+  const [selectedTransportExternalId, setSelectedTransportExternalId] = useState<string | null>(null);
+  const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const selectedDestination = useMemo(
+    () => (selectedDestinationId ? destinations.find((d) => d.id === selectedDestinationId) || null : null),
+    [destinations, selectedDestinationId]
+  );
+  const selectedTourExternal = useMemo(
+    () => (selectedTourExternalId ? tours.find((tr) => tr.id === selectedTourExternalId) || null : null),
+    [tours, selectedTourExternalId]
+  );
+  const selectedTransportExternal = useMemo(
+    () =>
+      selectedTransportExternalId
+        ? transportModes.find((m) => m.id === selectedTransportExternalId) || null
+        : null,
+    [transportModes, selectedTransportExternalId]
+  );
+  const selectedArticle = useMemo(
+    () => (selectedArticleId ? articles.find((a) => a.id === selectedArticleId) || null : null),
+    [articles, selectedArticleId]
+  );
+
+  const setSelectedDestination = (d: Destination | null) => setSelectedDestinationId(d ? d.id : null);
+  const setSelectedTourExternal = (tr: Tour | null) => setSelectedTourExternalId(tr ? tr.id : null);
+  const setSelectedTransportExternal = (m: TransportationMode | null) =>
+    setSelectedTransportExternalId(m ? m.id : null);
+  const setSelectedArticle = (a: Article | null) => setSelectedArticleId(a ? a.id : null);
 
   const [favoriteDestinationIds, setFavoriteDestinationIds] = useState<string[]>(() =>
     storageService.getFavoriteDestinations()
@@ -97,10 +155,10 @@ export default function App() {
         return false;
       });
       if (needsRecalc) {
-        const originStop = transitStops.find((s) => s.id === draft.originStopId);
+        const originStop = rawTransitStops.find((s) => s.id === draft.originStopId);
         return {
           ...draft,
-          stops: recalculateTimelineStops(draft.stops, draft.daysCount, destinations, originStop),
+          stops: recalculateTimelineStops(draft.stops, draft.daysCount, rawDestinations, originStop),
         };
       }
       const needsDurationSnap = draft.stops.some(
@@ -128,17 +186,31 @@ export default function App() {
     }
   }, []);
 
-  // Keyboard shortcut Ctrl/Cmd+K for global search
+  // Keyboard shortcut Ctrl/Cmd+K for global search + Escape to close language dropdown
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setSearchOpen((v) => !v);
+      } else if (e.key === 'Escape') {
+        setLangMenuOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
+
+  // Close language dropdown on outside click
+  useEffect(() => {
+    if (!langMenuOpen) return;
+    const onClickOutside = (e: MouseEvent) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onClickOutside);
+    return () => document.removeEventListener('mousedown', onClickOutside);
+  }, [langMenuOpen]);
 
   const notify = (msg: string) => {
     setToastMessage(msg);
@@ -202,7 +274,7 @@ export default function App() {
 
   const handleDeleteItinerary = (id: string) => {
     setSavedItineraries((prev) => {
-      const next = prev.filter((t) => t.id !== id);
+      const next = prev.filter((tr) => tr.id !== id);
       storageService.setSavedItineraries(next);
       return next;
     });
@@ -210,7 +282,7 @@ export default function App() {
 
   const handleAddToItinerary = (dest: Destination) => {
     if (activeItinerary.stops.some((s) => s.destinationId === dest.id)) {
-      notify(`“${dest.name}” đã có trong lịch trình của bạn.`);
+      notify(t.toast.alreadyInTrip(dest.name));
       return;
     }
     const destMap = Object.fromEntries(destinations.map((d) => [d.id, d]));
@@ -288,8 +360,8 @@ export default function App() {
     handleChangeItinerary(nextTrip);
     notify(
       fitsCleanly
-        ? `Đã thêm “${dest.name}” vào Ngày ${targetDay} của lịch trình.`
-        : `Đã thêm “${dest.name}” vào Ngày ${targetDay} (vượt khung 17:00 — xem mục Lên lịch trình để bỏ bớt điểm hoặc tăng số ngày).`
+        ? t.toast.addedToDay(dest.name, targetDay)
+        : t.toast.addedOverflow(dest.name, targetDay)
     );
   };
 
@@ -318,7 +390,7 @@ export default function App() {
 
     handleChangeItinerary({
       id: `trip_${Date.now()}`,
-      title: `Tùy chỉnh: ${tour.name}`,
+      title: tour.name,
       daysCount: tour.duration_days,
       startDate: activeItinerary.startDate || '2026-12-24',
       originStopId: 'stop_airport',
@@ -331,48 +403,31 @@ export default function App() {
       updatedAt: new Date().toISOString(),
     });
     navigateTo('planner');
-    notify(`Đã nạp mẫu “${tour.name}” vào mục tùy chỉnh hành trình của tôi.`);
+    notify(t.toast.loadedTour(tour.name));
   };
-
-  const navLabels =
-    lang === 'vi'
-      ? {
-          home: 'Trang chủ',
-          destinations: 'Địa điểm',
-          tours: 'Tour',
-          transport: 'Di chuyển',
-          planner: 'Hành trình của tôi',
-        }
-      : {
-          home: 'Home',
-          destinations: 'Destinations',
-          tours: 'Tours',
-          transport: 'Transport',
-          planner: 'My Itinerary',
-        };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFBFD] text-slate-900 selection:bg-[#E1674C]/20">
       {/* Top Bar: Clean 3-Zone Contract */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xs border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
             onClick={() => navigateTo('home')}
             className="font-editorial text-lg md:text-xl font-semibold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Khám Phá Đảo Ngọc
+            {t.brandTitle}
           </button>
 
           {/* Zone 2: Concise single-line navigation links */}
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
             {(
               [
-                ['home', navLabels.home],
-                ['destinations', navLabels.destinations],
-                ['tours', navLabels.tours],
-                ['transport', navLabels.transport],
+                ['home', t.nav.home],
+                ['destinations', t.nav.destinations],
+                ['tours', t.nav.tours],
+                ['transport', t.nav.transport],
               ] as [AppView, string][]
             ).map(([key, label]) => {
               const active = view === key;
@@ -393,44 +448,79 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: Language Switcher + Mobile toggle */}
+          {/* Zone 3: 7-Language Dropdown Switcher + Mobile toggle */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <div
-              className="inline-flex items-center gap-1 p-1 rounded-lg border border-slate-200 bg-slate-50"
-              role="group"
-              aria-label={lang === 'vi' ? 'Chọn ngôn ngữ' : 'Select language'}
-            >
-              <Globe className="w-3.5 h-3.5 text-[#E1674C] ml-1.5 mr-0.5 shrink-0" aria-hidden="true" />
+            <div ref={langMenuRef} className="relative">
               <button
                 type="button"
-                onClick={() => setLang('vi')}
-                aria-pressed={lang === 'vi'}
-                className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                  lang === 'vi'
-                    ? 'bg-[#E1674C] text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                onClick={() => setLangMenuOpen((v) => !v)}
+                aria-haspopup="listbox"
+                aria-expanded={langMenuOpen}
+                aria-label={t.nav.selectLanguage}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  langMenuOpen
+                    ? 'border-[#E1674C] bg-[#FFF5F2] text-slate-900'
+                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white'
                 }`}
               >
-                VI
+                <Globe className="w-3.5 h-3.5 text-[#E1674C] shrink-0" aria-hidden="true" />
+                <span>{option.shortLabel}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-slate-400 transition-transform ${
+                    langMenuOpen ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
               </button>
-              <button
-                type="button"
-                onClick={() => setLang('en')}
-                aria-pressed={lang === 'en'}
-                className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                  lang === 'en'
-                    ? 'bg-[#E1674C] text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                EN
-              </button>
+
+              {langMenuOpen && (
+                <div
+                  role="listbox"
+                  aria-label={t.nav.selectLanguage}
+                  className="absolute right-0 mt-2 w-48 rounded-xl border border-slate-200 bg-white shadow-xl py-1.5 z-50"
+                >
+                  {LANGUAGE_OPTIONS.map((opt) => {
+                    const isSelected = opt.code === lang;
+                    return (
+                      <button
+                        key={opt.code}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        onClick={() => {
+                          setLang(opt.code);
+                          setLangMenuOpen(false);
+                        }}
+                        className={`w-full flex items-center justify-between gap-2 px-3.5 py-2 text-left text-xs transition-colors cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#FFF5F2] text-[#E1674C] font-semibold'
+                            : 'text-slate-700 hover:bg-slate-50 font-medium'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2.5 min-w-0">
+                          <span
+                            className={`inline-flex items-center justify-center w-6 h-5 rounded text-[10px] font-bold tracking-tight shrink-0 ${
+                              isSelected
+                                ? 'bg-[#E1674C] text-white'
+                                : 'bg-slate-100 text-slate-600'
+                            }`}
+                          >
+                            {opt.shortLabel}
+                          </span>
+                          <span className="truncate">{opt.nativeName}</span>
+                        </span>
+                        {isSelected && <Check className="w-3.5 h-3.5 text-[#E1674C] shrink-0" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              aria-label="Mở menu điều hướng"
+              aria-label={t.nav.openMenu}
               className="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -443,10 +533,10 @@ export default function App() {
           <div className="md:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1">
             {(
               [
-                ['home', navLabels.home],
-                ['destinations', navLabels.destinations],
-                ['tours', navLabels.tours],
-                ['transport', navLabels.transport],
+                ['home', t.nav.home],
+                ['destinations', t.nav.destinations],
+                ['tours', t.nav.tours],
+                ['transport', t.nav.transport],
               ] as [AppView, string][]
             ).map(([key, label]) => (
               <button
@@ -469,7 +559,7 @@ export default function App() {
               className="flex items-center gap-2 w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 cursor-pointer"
             >
               <Search className="w-4 h-4" />
-              <span>Tìm kiếm toàn trang</span>
+              <span>{t.nav.searchAll}</span>
             </button>
           </div>
         )}
@@ -494,8 +584,8 @@ export default function App() {
             }}
             onAddToItinerary={handleAddToItinerary}
             onToggleFavoriteDestination={handleToggleFavoriteDestination}
-            onSelectTour={(t) => {
-              setSelectedTourExternal(t);
+            onSelectTour={(tr) => {
+              setSelectedTourExternal(tr);
               navigateTo('tours');
             }}
             onCustomizeTour={handleCustomizeTourInPlanner}
@@ -573,8 +663,8 @@ export default function App() {
         stops={transitStops}
         articles={articles}
         onSelectDestination={(d) => setSelectedDestination(d)}
-        onSelectTour={(t) => {
-          setSelectedTourExternal(t);
+        onSelectTour={(tr) => {
+          setSelectedTourExternal(tr);
           navigateTo('tours');
         }}
         onSelectTransport={(m) => {
@@ -602,8 +692,8 @@ export default function App() {
         onToggleWishlist={handleToggleWishlistDestination}
         onAddToItinerary={handleAddToItinerary}
         onSelectDestination={(d) => setSelectedDestination(d)}
-        onSelectTour={(t) => {
-          setSelectedTourExternal(t);
+        onSelectTour={(tr) => {
+          setSelectedTourExternal(tr);
           navigateTo('tours');
         }}
       />
@@ -623,7 +713,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setSelectedArticle(null)}
-                aria-label="Đóng bài viết"
+                aria-label={t.search.closeArticleAria}
                 className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-slate-900 flex items-center justify-center shadow cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -644,7 +734,7 @@ export default function App() {
               {selectedArticle.related_destination_ids.length > 0 && (
                 <div className="pt-4 border-t border-slate-100">
                   <div className="text-xs font-semibold text-slate-800 mb-2">
-                    Địa điểm được nhắc tới trong bài:
+                    {t.search.articlePlacesHeading}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {selectedArticle.related_destination_ids.map((did) => {

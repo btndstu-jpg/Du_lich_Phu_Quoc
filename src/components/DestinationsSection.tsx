@@ -14,6 +14,8 @@ import {
   X,
 } from 'lucide-react';
 import type { CategoriesDataset, Destination, RegionId } from '@/src/types/travel';
+import { useI18n } from '@/src/i18n/context';
+import { formatStopsCount } from '@/src/i18n/format';
 import { EditorialImage } from './EditorialImage';
 import { PhuQuocMap } from './PhuQuocMap';
 
@@ -27,12 +29,6 @@ interface DestinationsSectionProps {
   initialRegion?: RegionId | 'all';
 }
 
-const POPULARITY_LABEL: Record<Destination['popularity'], string> = {
-  signature: 'Biểu tượng đảo',
-  popular: 'Phổ biến',
-  hidden_gem: 'Ít người biết',
-};
-
 export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
   destinations,
   categories,
@@ -42,6 +38,12 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
   onAddToItinerary,
   initialRegion = 'all',
 }) => {
+  const { lang, t } = useI18n();
+  const POPULARITY_LABEL: Record<Destination['popularity'], string> = {
+    signature: t.destinations.popularitySignature,
+    popular: t.destinations.popularityPopular,
+    hidden_gem: t.destinations.popularityHiddenGem,
+  };
   const [search, setSearch] = useState('');
   const [regionFilter, setRegionFilter] = useState<RegionId | 'all'>(initialRegion);
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
@@ -148,16 +150,16 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
             <p className="text-xs font-semibold tracking-wider text-[#E1674C]">
-              Cẩm nang điểm đến · Đảo Ngọc Phú Quốc
+              {t.destinations.eyebrow}
             </p>
             <h2
               className="font-editorial text-4xl md:text-5xl font-semibold text-slate-900 tracking-tight leading-[1.08]"
               style={{ textWrap: 'balance' }}
             >
-              Khám phá những tọa độ đẹp nhất Phú Quốc
+              {t.destinations.title}
             </h2>
             <p className="text-sm md:text-[15px] text-slate-600 leading-relaxed max-w-xl">
-              Từ bãi biển cát trắng mịn, làng chài yên bình, suối rừng nguyên sinh đến các tổ hợp vui chơi giải trí trên cả 5 vùng đảo.
+              {t.destinations.subtitle}
             </p>
           </div>
 
@@ -167,21 +169,21 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
               <span className="font-mono-data text-2xl font-semibold text-slate-900 tabular-nums">
                 {String(destinations.length).padStart(2, '0')}
               </span>
-              <span className="ml-1.5 text-xs text-slate-500">điểm đến</span>
+              <span className="ml-1.5 text-xs text-slate-500">{t.destinations.statDestinations}</span>
             </div>
             <span className="h-5 w-px bg-slate-200 hidden sm:inline-block" aria-hidden="true" />
             <div>
               <span className="font-mono-data text-2xl font-semibold text-slate-900 tabular-nums">
                 0{categories.regions.length}
               </span>
-              <span className="ml-1.5 text-xs text-slate-500">vùng đảo</span>
+              <span className="ml-1.5 text-xs text-slate-500">{t.destinations.statRegions}</span>
             </div>
             <span className="h-5 w-px bg-slate-200 hidden sm:inline-block" aria-hidden="true" />
             <div>
               <span className="font-mono-data text-2xl font-semibold text-slate-900 tabular-nums">
                 {String(signatureCount).padStart(2, '0')}
               </span>
-              <span className="ml-1.5 text-xs text-slate-500">biểu tượng</span>
+              <span className="ml-1.5 text-xs text-slate-500">{t.destinations.statSignatures}</span>
             </div>
             {favoriteIds.length > 0 && (
               <>
@@ -190,7 +192,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                   <span className="font-mono-data text-2xl font-semibold text-[#E1674C] tabular-nums">
                     {String(favoriteIds.length).padStart(2, '0')}
                   </span>
-                  <span className="ml-1.5 text-xs text-slate-500">đã lưu</span>
+                  <span className="ml-1.5 text-xs text-slate-500">{t.destinations.statSaved}</span>
                 </div>
               </>
             )}
@@ -211,7 +213,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                     : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
-                <span>Toàn đảo</span>
+                <span>{t.destinations.allIsland}</span>
                 <span className="ml-1 font-mono-data text-[11px] text-slate-400">
                   {destinations.length}
                 </span>
@@ -247,9 +249,9 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
             {/* View Mode Switcher */}
             <div className="inline-flex items-center p-0.5 bg-slate-100 rounded-lg border border-slate-200 overflow-x-auto max-w-full shrink-0 self-start lg:self-auto">
               {[
-                { id: 'lookbook', label: 'Bộ sưu tập', icon: Columns2 },
-                { id: 'list', label: 'Danh sách', icon: List },
-                { id: 'map', label: 'Bản đồ', icon: MapIcon },
+                { id: 'lookbook', label: t.destinations.viewLookbook, icon: Columns2 },
+                { id: 'list', label: t.destinations.viewList, icon: List },
+                { id: 'map', label: t.destinations.viewMap, icon: MapIcon },
               ].map((tab) => {
                 const Icon = tab.icon;
                 const active = viewMode === tab.id;
@@ -284,7 +286,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
-                Tất cả loại hình
+                {t.destinations.allCategories}
               </button>
               {categories.destination_categories.map((c) => {
                 const active = categoryFilter === c.id;
@@ -312,14 +314,14 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Tìm tên địa điểm..."
+                  placeholder={t.destinations.searchPlaceholder}
                   className="w-full pl-8 pr-7 py-1.5 text-sm bg-transparent border-b border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 transition-colors"
                 />
                 {search && (
                   <button
                     type="button"
                     onClick={() => setSearch('')}
-                    aria-label="Xóa từ khóa"
+                    aria-label={t.destinations.clearKeyword}
                     className="absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -338,7 +340,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 <span>
-                  Lọc thêm
+                  {t.destinations.moreFilters}
                   {(popularityFilter !== 'all' ? 1 : 0) + (sortDuration !== 'default' ? 1 : 0) > 0
                     ? ` (${
                         (popularityFilter !== 'all' ? 1 : 0) +
@@ -355,16 +357,16 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
             <div className="pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <label className="inline-flex items-center gap-2 text-xs text-slate-600">
-                  <span className="font-medium text-slate-900">Độ phổ biến:</span>
+                  <span className="font-medium text-slate-900">{t.destinations.popularityLabel}</span>
                   <select
                     value={popularityFilter}
                     onChange={(e) => setPopularityFilter(e.target.value)}
                     className="bg-transparent border-b border-slate-300 py-1 pr-2 text-xs text-slate-800 focus:outline-none focus:border-slate-900 cursor-pointer"
                   >
-                    <option value="all">Tất cả</option>
-                    <option value="signature">Biểu tượng đảo</option>
-                    <option value="popular">Phổ biến</option>
-                    <option value="hidden_gem">Ít người biết</option>
+                    <option value="all">{t.destinations.popularityAll}</option>
+                    <option value="signature">{t.destinations.popularitySignature}</option>
+                    <option value="popular">{t.destinations.popularityPopular}</option>
+                    <option value="hidden_gem">{t.destinations.popularityHiddenGem}</option>
                   </select>
                 </label>
 
@@ -379,12 +381,12 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                 >
                   <ArrowUpDown className="w-3.5 h-3.5" />
                   <span>
-                    Thời lượng:{' '}
+                    {t.destinations.durationSortLabel}{' '}
                     {sortDuration === 'default'
-                      ? 'Mặc định'
+                      ? t.destinations.sortDefault
                       : sortDuration === 'asc'
-                      ? 'Ngắn → Dài'
-                      : 'Dài → Ngắn'}
+                      ? t.destinations.sortAsc
+                      : t.destinations.sortDesc}
                   </span>
                 </button>
               </div>
@@ -395,7 +397,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                   onClick={resetAllFilters}
                   className="text-xs font-medium text-[#E1674C] hover:underline self-start md:self-auto cursor-pointer whitespace-nowrap"
                 >
-                  Đặt lại bộ lọc
+                  {t.destinations.resetFilters}
                 </button>
               )}
             </div>
@@ -405,19 +407,17 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
         {/* Subtle results line & map route hint */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 -mt-2">
           <span>
-            Đang hiển thị{' '}
-            <strong className="text-slate-900 font-mono-data tabular-nums">
-              {filtered.length}
-            </strong>{' '}
-            địa điểm
-            {regionFilter !== 'all' ? ` tại ${regionMap[regionFilter]}` : ''}
+            {t.destinations.showingCount(
+              filtered.length,
+              regionFilter !== 'all' ? regionMap[regionFilter] : undefined
+            )}
             {hasActiveFilters && !showAdvancedFilters && (
               <button
                 type="button"
                 onClick={resetAllFilters}
                 className="ml-3 text-[#E1674C] hover:underline font-medium cursor-pointer"
               >
-                Xóa bộ lọc
+                {t.destinations.clearFilters}
               </button>
             )}
           </span>
@@ -426,7 +426,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center gap-1.5 text-slate-600">
                 <Route className="w-3.5 h-3.5 text-[#E1674C]" />
-                Chọn các điểm dưới bản đồ để ước tính khoảng cách ({routeCompareIds.length} điểm)
+                {t.destinations.mapRouteHint(routeCompareIds.length)}
               </span>
               {routeCompareIds.length > 0 && (
                 <button
@@ -434,7 +434,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                   onClick={() => setRouteCompareIds([])}
                   className="text-[#E1674C] hover:underline font-medium cursor-pointer"
                 >
-                  Xóa tuyến
+                  {t.destinations.clearRoute}
                 </button>
               )}
             </div>
@@ -446,17 +446,17 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
       {filtered.length === 0 ? (
         <div className="py-20 text-center space-y-4 border border-dashed border-slate-200 rounded-2xl">
           <p className="font-editorial text-xl text-slate-900">
-            Không tìm thấy địa điểm khớp với bộ lọc hiện tại
+            {t.destinations.emptyTitle}
           </p>
           <p className="text-sm text-slate-500">
-            Thử đổi vùng đảo hoặc bỏ bớt tiêu chí tìm kiếm để xem thêm các điểm đẹp trên đảo.
+            {t.destinations.emptyDesc}
           </p>
           <button
             type="button"
             onClick={resetAllFilters}
             className="px-5 py-2.5 text-xs font-semibold bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
           >
-            Xem tất cả {destinations.length} địa điểm
+            {t.destinations.viewAllBtn(destinations.length)}
           </button>
         </div>
       ) : viewMode === 'lookbook' && activeLookbookDest ? (
@@ -476,8 +476,8 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                   onClick={() => onToggleFavorite(activeLookbookDest.id)}
                   aria-label={
                     favoriteIds.includes(activeLookbookDest.id)
-                      ? 'Bỏ yêu thích'
-                      : 'Lưu yêu thích'
+                      ? t.destinations.removeFavorite
+                      : t.destinations.saveFavorite
                   }
                   className={`absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                     favoriteIds.includes(activeLookbookDest.id)
@@ -504,7 +504,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                         key={`${activeLookbookDest.id}_img_${pIdx}`}
                         type="button"
                         onClick={() => setActivePhotoIdx(pIdx)}
-                        aria-label={`Xem ảnh ${pIdx + 1}`}
+                        aria-label={t.destinations.viewPhoto(pIdx + 1)}
                         className={`relative w-20 h-14 rounded-lg overflow-hidden shrink-0 transition-opacity cursor-pointer ${
                           isCurrent
                             ? 'ring-2 ring-slate-900 opacity-100'
@@ -513,7 +513,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                       >
                         <EditorialImage
                           src={imgUrl}
-                          alt={`${activeLookbookDest.name} ảnh ${pIdx + 1}`}
+                          alt={`${activeLookbookDest.name} ${pIdx + 1}`}
                           className="w-full h-full object-cover"
                         />
                       </button>
@@ -574,24 +574,24 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                 {/* Clean 3-Column Tabular Quick Facts */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t border-slate-200 text-xs">
                   <div>
-                    <div className="text-slate-400 mb-1">Thời lượng gợi ý</div>
+                    <div className="text-slate-400 mb-1">{t.destinations.suggestedDuration}</div>
                     <div className="font-semibold text-slate-900 font-mono-data inline-flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-slate-400" />
                       {activeLookbookDest.visit_duration}
                     </div>
                   </div>
                   <div>
-                    <div className="text-slate-400 mb-1">Giờ mở cửa</div>
+                    <div className="text-slate-400 mb-1">{t.destinations.openingHours}</div>
                     <div className="font-medium text-slate-800 line-clamp-2">
                       {activeLookbookDest.opening_hours}
                     </div>
                   </div>
                   <div>
-                    <div className="text-slate-400 mb-1">Vé tham khảo</div>
+                    <div className="text-slate-400 mb-1">{t.destinations.referenceTicket}</div>
                     <div className="font-medium text-slate-800 inline-flex items-start gap-1.5">
                       <Ticket className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
                       <span className="line-clamp-2">
-                        {activeLookbookDest.ticket_price || 'Miễn phí / Tùy trải nghiệm'}
+                        {activeLookbookDest.ticket_price || t.destinations.freeOrByExperience}
                       </span>
                     </div>
                   </div>
@@ -604,7 +604,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                     onClick={() => onSelectDestination(activeLookbookDest)}
                     className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <span>Xem hồ sơ chi tiết</span>
+                    <span>{t.destinations.viewProfile}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -704,7 +704,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
           <div className="pt-4 border-t border-slate-200 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-xs font-semibold text-slate-800">
-                Chọn 2+ địa điểm để vẽ đường nối &amp; ước tính khoảng cách di chuyển:
+                {t.destinations.mapSelect2Plus}
               </div>
               {routeCompareIds.length > 0 && (
                 <button
@@ -712,7 +712,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                   onClick={() => setRouteCompareIds([])}
                   className="text-xs font-medium text-[#E1674C] hover:underline cursor-pointer"
                 >
-                  Xóa chọn ({routeCompareIds.length}/6 điểm)
+                  {t.destinations.clearSelection(routeCompareIds.length)}
                 </button>
               )}
             </div>
@@ -732,7 +732,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                       <span>{region.name}</span>
                     </span>
                     <span className="font-mono-data text-[11px] text-slate-400">
-                      {items.length} điểm
+                      {formatStopsCount(items.length, lang)}
                     </span>
                   </div>
 
@@ -816,7 +816,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => onToggleFavorite(dest.id)}
-                      aria-label={isFav ? 'Bỏ yêu thích' : 'Lưu yêu thích'}
+                      aria-label={isFav ? t.destinations.removeFavorite : t.destinations.saveFavorite}
                       className={`p-2 rounded-full border transition-colors cursor-pointer ${
                         isFav
                           ? 'bg-[#E1674C]/10 border-[#E1674C] text-[#E1674C]'
@@ -830,7 +830,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                       onClick={() => onSelectDestination(dest)}
                       className="px-3.5 py-2 text-xs font-semibold bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
                     >
-                      Chi tiết
+                      {t.destinations.detailsShort}
                     </button>
                   </div>
                 </div>

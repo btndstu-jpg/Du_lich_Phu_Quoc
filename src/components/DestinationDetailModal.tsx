@@ -18,6 +18,14 @@ import type {
   TransitStop,
   TransportationMode,
 } from '@/src/types/travel';
+import { useI18n } from '@/src/i18n/context';
+import {
+  formatKm,
+  localizeRecBadge,
+  localizeRecGuidance,
+  localizeRecModeName,
+  localizeShortCostLabel,
+} from '@/src/i18n/format';
 import { findNearbyDestinations, recommendTransit } from '@/src/utils/geo';
 import { EditorialImage } from './EditorialImage';
 
@@ -56,6 +64,8 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
   onSelectDestination,
   onSelectTour,
 }) => {
+  const { lang, t } = useI18n();
+
   const nearbyList = useMemo(() => {
     if (!destination) return [];
     return findNearbyDestinations(destination, allDestinations, 4);
@@ -65,7 +75,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
     if (!destination) return [];
     return recommendTransit(
       {
-        name: 'Sân bay Quốc tế Phú Quốc',
+        name: t.destinationModal.airportOrigin,
         lat: 10.1716,
         lon: 103.9912,
         stopId: 'stop_airport',
@@ -74,7 +84,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
       transitStops,
       transitRoutes
     );
-  }, [destination, transitStops, transitRoutes]);
+  }, [destination, transitStops, transitRoutes, t.destinationModal.airportOrigin]);
 
   if (!destination) return null;
 
@@ -103,7 +113,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Đóng chi tiết địa điểm"
+            aria-label={t.destinationModal.closeAria}
             className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/95 text-slate-900 flex items-center justify-center shadow-sm hover:bg-white cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -111,7 +121,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
 
           <div className="absolute bottom-5 left-6 right-6 text-white">
             <div className="text-xs font-medium text-white/85 mb-1.5">
-              {regionName} · {categoryName} · Thời gian gợi ý: {destination.visit_duration}
+              {regionName} · {categoryName} · {t.destinationModal.recommendedTime}: {destination.visit_duration}
             </div>
             <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">{destination.name}</h2>
           </div>
@@ -130,7 +140,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
               }`}
             >
               <Heart className="w-3.5 h-3.5" fill={isFavorite ? 'currentColor' : 'none'} />
-              <span>{isFavorite ? 'Đã thích' : 'Lưu yêu thích'}</span>
+              <span>{isFavorite ? t.destinationModal.liked : t.destinationModal.saveFavorite}</span>
             </button>
             <button
               type="button"
@@ -142,7 +152,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" fill={isWishlisted ? 'currentColor' : 'none'} />
-              <span>{isWishlisted ? 'Muốn ghé thăm' : 'Đánh dấu muốn đi'}</span>
+              <span>{isWishlisted ? t.destinationModal.wishlisted : t.destinationModal.addWishlist}</span>
             </button>
           </div>
         </div>
@@ -152,7 +162,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
           {/* Description & Key Facts */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2 space-y-4">
-              <h3 className="text-lg font-semibold text-slate-900">Giới thiệu & Trải nghiệm nổi bật</h3>
+              <h3 className="text-lg font-semibold text-slate-900">{t.destinationModal.introHeading}</h3>
               <p className="text-sm leading-relaxed text-slate-700">{destination.description}</p>
 
               <ul className="space-y-2 pt-2">
@@ -172,7 +182,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-[#24A4D3] hover:underline"
                   >
-                    Xem video giới thiệu <ExternalLink className="w-3.5 h-3.5" />
+                    {t.destinationModal.watchVideo} <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
               )}
@@ -182,7 +192,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#E1674C] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-slate-900">Địa chỉ & Tọa độ</div>
+                  <div className="font-semibold text-slate-900">{t.destinationModal.addressAndCoords}</div>
                   <div className="text-slate-600 mt-0.5">{destination.address}</div>
                   {destination.latitude && destination.longitude && (
                     <div className="font-mono-data text-[11px] text-slate-500 mt-1">
@@ -194,17 +204,17 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
               <div className="flex items-start gap-2.5 pt-2.5 border-t border-slate-200">
                 <Clock className="w-4 h-4 text-[#24A4D3] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-slate-900">Giờ mở cửa & Thời lượng</div>
-                  <div className="text-slate-600 mt-0.5">{destination.opening_hours || 'Thông tin đang cập nhật'}</div>
-                  <div className="text-slate-500 mt-0.5">Gợi ý tham quan: {destination.visit_duration}</div>
+                  <div className="font-semibold text-slate-900">{t.destinationModal.hoursAndDuration}</div>
+                  <div className="text-slate-600 mt-0.5">{destination.opening_hours || t.destinationModal.updating}</div>
+                  <div className="text-slate-500 mt-0.5">{t.destinationModal.suggestedVisit}: {destination.visit_duration}</div>
                 </div>
               </div>
               <div className="flex items-start gap-2.5 pt-2.5 border-t border-slate-200">
                 <Ticket className="w-4 h-4 text-[#42AE85] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-slate-900">Giá vé tham khảo</div>
+                  <div className="font-semibold text-slate-900">{t.destinationModal.ticketReference}</div>
                   <div className="text-slate-600 mt-0.5">
-                    {destination.ticket_price || 'Thông tin đang cập nhật'}
+                    {destination.ticket_price || t.destinationModal.updating}
                   </div>
                 </div>
               </div>
@@ -216,7 +226,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
             <div className="flex items-center justify-between gap-4">
               <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
                 <Bus className="w-4 h-4 text-[#24A4D3]" />
-                <span>Phương tiện di chuyển phù hợp (tham khảo từ Sân bay Phú Quốc)</span>
+                <span>{t.destinationModal.transportHeading}</span>
               </h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -226,20 +236,24 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
                   className="p-3.5 rounded-lg border border-slate-200 bg-white space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-slate-900">{item.modeName}</span>
-                    <span className="text-[11px] font-medium text-slate-500">{item.badge}</span>
+                    <span className="text-sm font-semibold text-slate-900">
+                      {localizeRecModeName(item, lang)}
+                    </span>
+                    <span className="text-[11px] font-medium text-slate-500">
+                      {localizeRecBadge(item.badge, lang)}
+                    </span>
                   </div>
-                  <div className="text-xs text-slate-600">{item.guidance}</div>
+                  <div className="text-xs text-slate-600">{localizeRecGuidance(item, lang)}</div>
                   <div className="text-[11px] text-slate-500 font-mono-data">
-                    {item.distanceKm ? `~${item.distanceKm} km · ` : ''}
-                    {item.costEstimate}
+                    {item.distanceKm ? `~${formatKm(item.distanceKm, lang)} · ` : ''}
+                    {localizeShortCostLabel(item.shortCostLabel || item.costEstimate, lang)}
                   </div>
                 </div>
               ))}
             </div>
             {matchingTransports.length > 0 && (
               <div className="text-xs text-slate-500">
-                Phương tiện tiếp cận khác: {matchingTransports.map((m) => m.name).join(' · ')}
+                {t.destinationModal.otherAccessModes} {matchingTransports.map((m) => m.name).join(' · ')}
               </div>
             )}
           </div>
@@ -249,7 +263,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
             <div className="pt-6 border-t border-slate-200 space-y-3">
               <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
                 <Compass className="w-4 h-4 text-[#42AE85]" />
-                <span>Các địa điểm du lịch gần đó (Nearby Discovery)</span>
+                <span>{t.destinationModal.nearbyHeading}</span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {nearbyList.map(({ destination: near, distanceKm }) => (
@@ -265,7 +279,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
                     <div className="min-w-0">
                       <div className="text-sm font-medium text-slate-900 truncate">{near.name}</div>
                       <div className="text-xs text-slate-500 font-mono-data mt-0.5">
-                        Cách khoảng {distanceKm} km · {near.visit_duration}
+                        {t.destinationModal.distanceAway(formatKm(distanceKm, lang))} · {near.visit_duration}
                       </div>
                     </div>
                   </button>
@@ -277,20 +291,20 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
           {/* Related Tours */}
           {relatedTours.length > 0 && (
             <div className="pt-6 border-t border-slate-200 space-y-3">
-              <h3 className="text-base font-semibold text-slate-900">Tour có ghé qua địa điểm này</h3>
+              <h3 className="text-base font-semibold text-slate-900">{t.destinationModal.relatedToursHeading}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {relatedTours.map((t) => (
+                {relatedTours.map((tr) => (
                   <button
-                    key={t.id}
+                    key={tr.id}
                     type="button"
                     onClick={() => {
                       onClose();
-                      onSelectTour(t);
+                      onSelectTour(tr);
                     }}
                     className="p-3.5 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-left transition-colors cursor-pointer"
                   >
-                    <div className="text-xs text-[#24A4D3] font-medium">{t.duration_label}</div>
-                    <div className="text-sm font-semibold text-slate-900 mt-0.5">{t.name}</div>
+                    <div className="text-xs text-[#24A4D3] font-medium">{tr.duration_label}</div>
+                    <div className="text-sm font-semibold text-slate-900 mt-0.5">{tr.name}</div>
                   </button>
                 ))}
               </div>
@@ -300,7 +314,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
           {/* Sources */}
           <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
             <div>
-              Nguồn tư liệu:{' '}
+              {t.destinationModal.sourcesLabel}{' '}
               {destination.source_urls.map((u, i) => (
                 <React.Fragment key={u}>
                   {i > 0 && ' · '}
@@ -310,7 +324,7 @@ export const DestinationDetailModal: React.FC<DestinationDetailModalProps> = ({
                 </React.Fragment>
               ))}
             </div>
-            <div>Cập nhật: {destination.updated_at}</div>
+            <div>{t.destinationModal.updatedLabel} {destination.updated_at}</div>
           </div>
         </div>
       </div>

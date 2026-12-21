@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import { useI18n } from '@/src/i18n/context';
 
 const RIPPLE_LINES: {
   d: string;
@@ -35,6 +36,7 @@ const RIPPLE_LINES: {
 
 export const OceanWaveFooter: React.FC = () => {
   const uid = useId().replace(/:/g, '');
+  const { t } = useI18n();
 
   return (
     <footer className="relative mt-2 no-print overflow-hidden bg-[#FAFBFD]">
@@ -184,17 +186,17 @@ export const OceanWaveFooter: React.FC = () => {
         }}
       />
 
-      {/* Centered Display Typography: Khám Phá Đảo Ngọc */}
+      {/* Centered Display Typography */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 sm:pt-14 sm:pb-12 flex flex-col items-center justify-center text-center select-none">
         <div
           className="font-editorial uppercase leading-[1.12] tracking-[0.04em] bg-gradient-to-b from-[#083F63] via-[#0369A1] to-[#0E7490] bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(255,255,255,0.65)]"
           style={{ fontSize: 'clamp(2.4rem, 7.2vw, 5.5rem)' }}
         >
-          Khám Phá <span className="text-[#E1674C]">Đảo Ngọc</span>
+          {t.footer.line1} <span className="text-[#E1674C]">{t.footer.line2}</span>
         </div>
         <div className="mt-2.5 flex items-center gap-3 text-[11px] font-semibold tracking-[0.28em] uppercase text-[#0C4A6E]/75">
           <span className="w-8 h-px bg-[#0284C7]/45" />
-          <span>Phú Quốc</span>
+          <span>{t.footer.sub}</span>
           <span className="w-8 h-px bg-[#0284C7]/45" />
         </div>
       </div>

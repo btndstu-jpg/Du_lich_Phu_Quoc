@@ -1,4 +1,5 @@
 import React from 'react';
+import { useI18n } from '@/src/i18n/context';
 
 /**
  * Transparent-background animated vector scene featuring an authentic
@@ -10,13 +11,14 @@ import React from 'react';
 export const AirportArrivalScene: React.FC<{ className?: string }> = ({
   className = '',
 }) => {
+  const { t } = useI18n();
   return (
     <div className={`relative w-full bg-transparent select-none ${className}`}>
       <svg
         viewBox="0 14 540 208"
         className="w-full h-auto block overflow-visible bg-transparent"
         role="img"
-        aria-label="Hoạt ảnh máy bay Sun PhuQuoc Airways hạ cánh xuống Phú Quốc, thả khách di chuyển khám phá đảo Ngọc giữa làn nước biển xanh"
+        aria-label={t.home.heroSceneAria}
       >
         <defs>
           {/* Authentic Sun PhuQuoc Airways Flame Scarlet & Golden Sunrise Livery */}
@@ -232,7 +234,7 @@ export const AirportArrivalScene: React.FC<{ className?: string }> = ({
             fill="#0C4A6E"
             style={{ paintOrder: 'stroke', stroke: 'rgba(255,255,255,0.85)', strokeWidth: 3 }}
           >
-            ĐẢO NGỌC
+            {t.home.islandPinLabel}
           </text>
         </g>
 

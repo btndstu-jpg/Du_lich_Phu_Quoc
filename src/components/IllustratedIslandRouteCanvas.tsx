@@ -10,6 +10,8 @@ import {
   PQ_ZONE_LABELS,
   projectPqGeo,
 } from '@/src/utils/phuQuocGeoShapes';
+import { useI18n } from '@/src/i18n/context';
+import { stripVietnameseDiacritics } from '@/src/i18n/format';
 
 export interface RouteCanvasStop {
   id: string;
@@ -136,6 +138,7 @@ export const IllustratedIslandRouteCanvas: React.FC<IllustratedIslandRouteCanvas
   distanceBadge,
   className = '',
 }) => {
+  const { lang, t } = useI18n();
   const uid = useId().replace(/:/g, '');
 
   const mainlandPath = useMemo(() => geoCoordsToPath(PHU_QUOC_MAINLAND_GEO, true), []);
@@ -336,8 +339,8 @@ export const IllustratedIslandRouteCanvas: React.FC<IllustratedIslandRouteCanvas
         role="img"
         aria-label={
           mode === 'compare' && fromPoint && toPoint
-            ? `Bản đồ tuyến đường minh họa từ ${fromPoint.shortLabel} đến ${toPoint.shortLabel} trên đảo Phú Quốc`
-            : 'Bản đồ minh họa toàn tuyến hành trình trên đảo Phú Quốc'
+            ? `${t.map.simulateRoute(2)}: ${fromPoint.shortLabel} → ${toPoint.shortLabel}`
+            : t.infographic.fullRoute
         }
       >
         <defs>
@@ -464,7 +467,7 @@ export const IllustratedIslandRouteCanvas: React.FC<IllustratedIslandRouteCanvas
                 fillOpacity="0.72"
                 style={{ paintOrder: 'stroke', stroke: '#D9EFF7', strokeWidth: 4 }}
               >
-                Hòn Thơm
+                {t.map.islandNames['Hòn Thơm'] || 'Hon Thom'}
               </text>
             )}
           </g>
@@ -475,9 +478,10 @@ export const IllustratedIslandRouteCanvas: React.FC<IllustratedIslandRouteCanvas
           <g fontSize="13" fontWeight="600" fill="#0C4A6E" fillOpacity="0.38" letterSpacing="1.5">
             {PQ_ZONE_LABELS.map((zl) => {
               const [zx, zy] = projectPqGeo(zl.lat, zl.lon);
+              const labelText = lang === 'vi' ? zl.label : stripVietnameseDiacritics(zl.label);
               return (
                 <text key={zl.label} x={zx} y={zy} textAnchor={zl.align || 'middle'}>
-                  {zl.label.toUpperCase()}
+                  {labelText.toUpperCase()}
                 </text>
               );
             })}

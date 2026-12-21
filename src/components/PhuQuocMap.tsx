@@ -23,6 +23,8 @@ import type {
   TransitStop,
 } from '@/src/types/travel';
 import { estimateRoadDistanceKm } from '@/src/utils/geo';
+import { useI18n } from '@/src/i18n/context';
+import { formatDayLabel, formatKm, formatStopsCount } from '@/src/i18n/format';
 import { EditorialImage } from './EditorialImage';
 
 const SVG_W = 760;
@@ -419,6 +421,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
   onSelectTransitStop,
   onSelectTransitRoute,
 }) => {
+  const { lang, t } = useI18n();
   const svgContainerRef = useRef<HTMLDivElement | null>(null);
   const svgUid = useId().replace(/:/g, '');
 
@@ -649,17 +652,17 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-white border-b border-slate-200">
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-800">
             <Layers className="w-4 h-4 text-[#E1674C]" />
-            <span>Lớp bản đồ (Map Layers):</span>
+            <span>{t.map.layersTitle}</span>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             {[
-              { key: 'destinations', label: 'Địa điểm du lịch', icon: MapPin, color: '#E1674C' },
-              { key: 'busRoutes', label: 'Tuyến VinBus & Cáp treo', icon: RouteIcon, color: '#24A4D3' },
-              { key: 'busStops', label: 'Điểm dừng xe buýt', icon: Bus, color: '#42AE85' },
-              { key: 'airportsPorts', label: 'Sân bay & Bến tàu', icon: Plane, color: '#0F172A' },
-              { key: 'taxiHubs', label: 'Điểm kết nối Taxi/Xe điện', icon: Compass, color: '#E1674C' },
-              { key: 'lrtLine', label: 'LRT (Đang xây dựng)', icon: TrainFront, color: '#AB69CE' },
-              { key: 'plannedLines', label: 'Tuyến quy hoạch', icon: Ship, color: '#64748B' },
+              { key: 'destinations', label: t.map.layerDestinations, icon: MapPin, color: '#E1674C' },
+              { key: 'busRoutes', label: t.map.layerBusRoutes, icon: RouteIcon, color: '#24A4D3' },
+              { key: 'busStops', label: t.map.layerBusStops, icon: Bus, color: '#42AE85' },
+              { key: 'airportsPorts', label: t.map.layerAirportsPorts, icon: Plane, color: '#0F172A' },
+              { key: 'taxiHubs', label: t.map.layerTaxiHubs, icon: Compass, color: '#E1674C' },
+              { key: 'lrtLine', label: t.map.layerLrt, icon: TrainFront, color: '#AB69CE' },
+              { key: 'plannedLines', label: t.map.layerPlanned, icon: Ship, color: '#64748B' },
             ].map((item) => {
               const active = layers[item.key as keyof typeof layers];
               const Icon = item.icon;
@@ -693,13 +696,13 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
         <div className="flex items-center gap-1.5 px-3 sm:px-4 py-2.5 bg-white border-b border-slate-200 overflow-x-auto">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 whitespace-nowrap shrink-0 mr-1">
             <RouteIcon className="w-3.5 h-3.5 text-[#E1674C]" />
-            <span>Giao thông công cộng:</span>
+            <span>{t.map.publicTransitTitle}</span>
           </span>
           {[
-            { key: 'busRoutes', label: 'VinBus & Cáp treo', icon: Bus, color: '#42AE85' },
-            { key: 'busStops', label: 'Trạm buýt', icon: MapPin, color: '#24A4D3' },
-            { key: 'lrtLine', label: 'LRT (Đang xây)', icon: TrainFront, color: '#AB69CE' },
-            { key: 'plannedLines', label: 'Quy hoạch', icon: Ship, color: '#64748B' },
+            { key: 'busRoutes', label: t.map.transitBusCable, icon: Bus, color: '#42AE85' },
+            { key: 'busStops', label: t.map.transitStops, icon: MapPin, color: '#24A4D3' },
+            { key: 'lrtLine', label: t.map.transitLrt, icon: TrainFront, color: '#AB69CE' },
+            { key: 'plannedLines', label: t.map.transitPlanned, icon: Ship, color: '#64748B' },
           ].map((item) => {
             const active = layers[item.key as keyof typeof layers];
             const Icon = item.icon;
@@ -900,7 +903,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                           if (enableRichRegionTooltips) {
                             openRegionHover(reg.id);
                           } else {
-                            setHoveredLabel(`Vùng ${rIdx + 1}: ${reg.name} — ${reg.subtitle}`);
+                            setHoveredLabel(t.map.regionPrefix(rIdx + 1, reg.name, reg.subtitle));
                           }
                         }}
                         onMouseLeave={() => {
@@ -993,7 +996,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                         openRegionHover('an_thoi');
                       } else {
                         setHoveredLabel(
-                          `Vùng ${anIdx + 1}: ${anThoiReg.name} — ${anThoiReg.subtitle}`
+                          t.map.regionPrefix(anIdx + 1, anThoiReg.name, anThoiReg.subtitle)
                         );
                       }
                     }}
@@ -1120,7 +1123,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                         : undefined
                     }
                   >
-                    {isl.name}
+                    {t.map.islandNames[isl.name] || isl.name}
                   </text>
                 </g>
               );
@@ -1149,7 +1152,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                   y={projectGeo(10.355, 103.97)[1]}
                   textAnchor="middle"
                 >
-                  VQG PHÚ QUỐC
+                  {t.map.mapLabelPark}
                 </text>
               )}
               {!showRegionPins && (
@@ -1158,12 +1161,12 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                   y={projectGeo(10.215, 103.92)[1]}
                   textAnchor="end"
                 >
-                  DƯƠNG ĐÔNG
+                  {t.map.mapLabelDuongDong}
                 </text>
               )}
               {!showRegionPins && (
                 <text x={projectGeo(10.185, 104.065)[0]} y={projectGeo(10.185, 104.065)[1]}>
-                  VỊNH HÀM NINH
+                  {t.map.mapLabelHamNinh}
                 </text>
               )}
               {!showRegionPins && (
@@ -1172,7 +1175,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                   y={projectGeo(10.11, 103.945)[1]}
                   textAnchor="end"
                 >
-                  BÃI TRƯỜNG
+                  {t.map.mapLabelLongBeach}
                 </text>
               )}
               {!showRegionPins && (
@@ -1181,7 +1184,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                   y={projectGeo(9.94, 103.96)[1]}
                   textAnchor="end"
                 >
-                  QUẦN ĐẢO AN THỚI
+                  {t.map.mapLabelAnThoi}
                 </text>
               )}
             </g>
@@ -1221,7 +1224,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                       if (enableRichRegionTooltips) {
                         openRegionHover(reg.id);
                       } else {
-                        setHoveredLabel(`Vùng ${rIdx + 1}: ${reg.name} — ${reg.subtitle}`);
+                        setHoveredLabel(t.map.regionPrefix(rIdx + 1, reg.name, reg.subtitle));
                       }
                     }}
                     onMouseLeave={() => {
@@ -1416,8 +1419,8 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                         }}
                         onMouseEnter={() =>
                           setHoveredLabel(
-                            `Ngày ${dayGroup.dayNum} · ${idx + 1}. ${x.dest.name} (${x.item.startTime})${
-                              legDist != null ? ` · ~${legDist} km` : ''
+                            `${formatDayLabel(dayGroup.dayNum, lang, false)} · ${idx + 1}. ${x.dest.name} (${x.item.startTime})${
+                              legDist != null ? ` · ~${formatKm(legDist, lang)}` : ''
                             }${x.item.transportFromPrev ? ` · ${x.item.transportFromPrev}` : ''}`
                           )
                         }
@@ -1612,7 +1615,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
           <button
             type="button"
             onClick={() => handleZoomBy(0.35)}
-            aria-label="Phóng to bản đồ"
+            aria-label={t.map.zoomIn}
             className="w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center text-slate-700 hover:bg-slate-50 active:bg-slate-100 border-b border-slate-200 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
@@ -1620,7 +1623,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
           <button
             type="button"
             onClick={() => handleZoomBy(-0.35)}
-            aria-label="Thu nhỏ bản đồ"
+            aria-label={t.map.zoomOut}
             className="w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center text-slate-700 hover:bg-slate-50 active:bg-slate-100 border-b border-slate-200 cursor-pointer"
           >
             <Minus className="w-4 h-4" />
@@ -1628,7 +1631,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
           <button
             type="button"
             onClick={resetView}
-            aria-label="Đặt lại góc nhìn"
+            aria-label={t.map.resetView}
             className="w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center text-slate-700 hover:bg-slate-50 active:bg-slate-100 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -1646,10 +1649,10 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
         {enableRichRegionTooltips && !hoveredRegionId && !mobileRegionId && !popupDest && (
           <>
             <div className="hidden sm:block pointer-events-none absolute left-4 bottom-4 z-10 px-3 py-1.5 rounded-lg bg-white/92 backdrop-blur-xs border border-slate-200 shadow-xs text-[11px] font-medium text-slate-700">
-              Rê chuột qua từng vùng trên bản đồ để xem thông tin chi tiết
+              {t.map.hintDesktop}
             </div>
             <div className="sm:hidden pointer-events-none absolute left-3 bottom-3 max-w-[calc(100%-64px)] z-10 px-3 py-1.5 rounded-lg bg-white/92 backdrop-blur-xs border border-slate-200 shadow-xs text-[11px] font-medium text-slate-700">
-              Chạm vào từng vùng đảo để xem chi tiết
+              {t.map.hintMobile}
             </div>
           </>
         )}
@@ -1696,7 +1699,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                       style={{ backgroundColor: reg.color }}
                     />
                     <span>
-                      0{regIndex + 1} · {regDests.length} điểm đến · {regRoutes.length} tuyến
+                      {t.map.regionMeta(`0${regIndex + 1}`, regDests.length, regRoutes.length)}
                     </span>
                   </div>
                   <div className="absolute bottom-2 left-3.5 right-3.5 text-white">
@@ -1716,7 +1719,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-slate-800">
                           <Bus className="w-3 h-3 text-[#42AE85]" />
-                          <span>Tuyến đi qua vùng này</span>
+                          <span>{t.map.routesThrough}</span>
                         </span>
                         {onNavigateTransport && (
                           <button
@@ -1724,7 +1727,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                             onClick={onNavigateTransport}
                             className="inline-flex items-center gap-0.5 text-[10.5px] font-semibold text-[#E1674C] hover:underline cursor-pointer"
                           >
-                            <span>Mục Di chuyển</span>
+                            <span>{t.map.transportLink}</span>
                             <ArrowRight className="w-2.5 h-2.5" />
                           </button>
                         )}
@@ -1798,7 +1801,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                       onClick={() => onSelectRegion?.('all')}
                       className="text-[11px] font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
                     >
-                      ← Toàn đảo
+                      {t.map.wholeIsland}
                     </button>
                   ) : (
                     <button
@@ -1806,7 +1809,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                       onClick={() => onSelectRegion?.(reg.id)}
                       className="text-[11px] font-semibold text-slate-800 hover:text-[#E1674C] cursor-pointer"
                     >
-                      Phóng to vùng
+                      {t.map.zoomRegion}
                     </button>
                   )}
                   <div className="flex items-center gap-3">
@@ -1816,7 +1819,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                         onClick={onNavigateTransport}
                         className="text-[11px] font-semibold text-slate-700 hover:text-[#E1674C] cursor-pointer"
                       >
-                        Di chuyển
+                        {t.nav.transport}
                       </button>
                     )}
                     {onViewRegionDestinations && (
@@ -1825,7 +1828,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                         onClick={() => onViewRegionDestinations(reg.id)}
                         className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#E1674C] hover:underline cursor-pointer"
                       >
-                        <span>Xem {reg.name}</span>
+                        <span>{reg.name}</span>
                         <ArrowRight className="w-3 h-3" />
                       </button>
                     )}
@@ -1839,10 +1842,10 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
         {mode === 'explore' && routeCompareIds.length >= 2 && (
           <div className="absolute top-3 left-3 z-10 bg-white/95 border border-slate-200 rounded-lg px-3.5 py-2.5 shadow-sm max-w-[calc(100%-80px)] sm:max-w-xs">
             <div className="text-xs font-semibold text-slate-900">
-              Mô phỏng tuyến {routeCompareIds.length} điểm đã chọn
+              {t.map.simulateRoute(routeCompareIds.length)}
             </div>
             <div className="text-xs text-[#E1674C] font-semibold mt-0.5 font-mono-data">
-              Ước tính quãng đường: ~{compareDistanceKm} km
+              {t.map.estDistance(formatKm(compareDistanceKm, lang))}
             </div>
           </div>
         )}
@@ -1855,7 +1858,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
               <button
                 type="button"
                 onClick={() => setPopupDest(null)}
-                aria-label="Đóng popup"
+                aria-label={t.map.closePopup}
                 className="hidden sm:flex absolute top-2 right-2 w-7 h-7 rounded-full bg-white/95 text-slate-800 items-center justify-center shadow cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
@@ -1869,7 +1872,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                 <button
                   type="button"
                   onClick={() => setPopupDest(null)}
-                  aria-label="Đóng popup"
+                  aria-label={t.map.closePopup}
                   className="sm:hidden -mt-1 -mr-1 w-8 h-8 rounded-full text-slate-500 hover:bg-slate-100 flex items-center justify-center shrink-0 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
@@ -1887,7 +1890,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                   onClick={() => onSelectDestination?.(popupDest)}
                   className="w-full min-h-[38px] sm:min-h-0 py-1.5 px-3 text-xs font-semibold rounded-md bg-slate-900 text-white hover:bg-slate-800 cursor-pointer"
                 >
-                  Xem chi tiết
+                  {t.map.viewDetail}
                 </button>
               </div>
             </div>
@@ -1901,8 +1904,8 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
               <div>
                 <div className="text-[11px] font-medium text-slate-500">
                   {activeStopInfo.operational_status === 'operating'
-                    ? 'Trạm / Đầu mối đang hoạt động'
-                    : 'Hạng mục đang xây dựng · Dự kiến 2027'}
+                    ? t.map.stopOperating
+                    : t.map.stopConstruction}
                 </div>
                 <h4 className="text-sm font-semibold text-slate-900 mt-0.5">{activeStopInfo.name}</h4>
               </div>
@@ -1911,13 +1914,13 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                 onClick={() => setActiveStopInfo(null)}
                 className="text-xs text-slate-400 hover:text-slate-700 px-1.5 py-0.5 cursor-pointer"
               >
-                Đóng
+                {t.nav.close}
               </button>
             </div>
             <p className="text-xs text-slate-600 mt-2 leading-relaxed">{activeStopInfo.notes}</p>
             {activeStopInfo.route_ids.length > 0 && (
               <div className="mt-3 pt-2.5 border-t border-slate-100">
-                <div className="text-[11px] font-medium text-slate-500 mb-1">Tuyến đi qua:</div>
+                <div className="text-[11px] font-medium text-slate-500 mb-1">{t.map.routesPassing}</div>
                 <div className="flex flex-wrap gap-1.5">
                   {activeStopInfo.route_ids.map((rid) => {
                     const r = transitRoutes.find((item) => item.id === rid);
@@ -1938,7 +1941,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
             )}
             {activeStopInfo.accessible_destination_ids.length > 0 && (
               <div className="mt-2.5 pt-2.5 border-t border-slate-100">
-                <div className="text-[11px] font-medium text-slate-500 mb-1">Điểm đến tiếp cận gần trạm:</div>
+                <div className="text-[11px] font-medium text-slate-500 mb-1">{t.map.nearbyStopsDest}</div>
                 <div className="flex flex-wrap gap-1.5">
                   {activeStopInfo.accessible_destination_ids.map((did) => {
                     const d = destinations.find((item) => item.id === did);
@@ -1970,15 +1973,15 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                 onClick={() => setHighlightedRouteId(null)}
                 className="text-xs text-slate-500 hover:text-slate-900 shrink-0 cursor-pointer"
               >
-                Bỏ chọn
+                {t.map.deselect}
               </button>
             </div>
             <div className="text-xs text-slate-600 mt-1">
               {activeRoute.operational_status === 'operating'
-                ? `Đang vận hành · Giá tham khảo: ${activeRoute.fare || 'Đang cập nhật'}`
+                ? t.map.routeOperating(activeRoute.fare || t.map.updating)
                 : activeRoute.operational_status === 'under_construction'
-                ? 'ĐANG XÂY DỰNG · Chưa vận hành thương mại'
-                : 'TUYẾN QUY HOẠCH · Chưa vận hành'}
+                ? t.map.routeConstruction
+                : t.map.routePlanned}
             </div>
             <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">{activeRoute.description}</p>
           </div>
@@ -2013,7 +2016,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                 <button
                   type="button"
                   onClick={() => setMobileRegionId(null)}
-                  aria-label="Đóng thông tin vùng"
+                  aria-label={t.map.closePopup}
                   className="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-white/95 text-slate-800 flex items-center justify-center shadow cursor-pointer"
                 >
                   <X className="w-4 h-4" />
@@ -2024,7 +2027,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                     style={{ backgroundColor: reg.color }}
                   />
                   <span>
-                    0{regIndex + 1} · {regDests.length} điểm đến
+                    {t.map.regionMeta(`0${regIndex + 1}`, regDests.length)}
                   </span>
                 </div>
                 <div className="absolute bottom-2 left-3.5 right-12 text-white">
@@ -2047,7 +2050,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-800">
                           <Bus className="w-3.5 h-3.5 text-[#42AE85]" />
-                          <span>Tuyến giao thông đi qua</span>
+                          <span>{t.map.routesThrough}</span>
                         </span>
                         {onNavigateTransport && (
                           <button
@@ -2055,7 +2058,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                             onClick={onNavigateTransport}
                             className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#E1674C] cursor-pointer"
                           >
-                            <span>Mục Di chuyển</span>
+                            <span>{t.map.transportLink}</span>
                             <ArrowRight className="w-3 h-3" />
                           </button>
                         )}
@@ -2129,7 +2132,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                     onClick={() => onSelectRegion?.('all')}
                     className="min-h-[38px] px-2 text-xs font-medium text-slate-600 cursor-pointer"
                   >
-                    ← Toàn đảo
+                    {t.map.wholeIsland}
                   </button>
                 ) : (
                   <button
@@ -2137,7 +2140,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                     onClick={() => onSelectRegion?.(reg.id)}
                     className="min-h-[38px] px-2 text-xs font-semibold text-slate-800 cursor-pointer"
                   >
-                    Phóng to vùng
+                    {t.map.zoomRegion}
                   </button>
                 )}
                 {onViewRegionDestinations && (
@@ -2146,7 +2149,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                     onClick={() => onViewRegionDestinations(reg.id)}
                     className="min-h-[38px] inline-flex items-center gap-1 px-3 rounded-md bg-[#E1674C] text-white text-xs font-semibold cursor-pointer"
                   >
-                    <span>Xem {reg.name}</span>
+                    <span>{reg.name}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 )}
@@ -2161,15 +2164,15 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
           <div className="flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-5 h-0.5 bg-[#42AE85] inline-block" />
-              Tuyến đang vận hành (VinBus 17/19/20, Cáp treo)
+              {t.map.legendOperating}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-5 border-t-2 border-dashed border-[#AB69CE] inline-block" />
-              LRT Đang xây dựng (Dự kiến 2027)
+              {t.map.legendConstruction}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-5 border-t-2 border-dotted border-slate-500 inline-block" />
-              Tuyến quy hoạch tương lai
+              {t.map.legendPlanned}
             </span>
           </div>
         ) : mode === 'planner' ? (
@@ -2181,12 +2184,12 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
                   style={{ backgroundColor: dg.color }}
                 />
                 <span className="font-medium text-slate-800">
-                  Ngày {String(dg.dayNum).padStart(2, '0')} ({dg.items.length} điểm)
+                  {formatDayLabel(dg.dayNum, lang)} ({formatStopsCount(dg.items.length, lang)})
                 </span>
               </span>
             ))}
             <span className="text-[11px] text-slate-500">
-              · Chấm chuyển động hiển thị chiều di chuyển
+              {t.map.motionNote}
             </span>
           </div>
         ) : (
@@ -2201,7 +2204,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
               <>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-4 h-0.5 bg-[#42AE85] inline-block" />
-                  <span>VinBus / Cáp treo</span>
+                  <span>{t.map.transitBusCable}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-4 border-t-2 border-dashed border-[#AB69CE] inline-block" />
@@ -2212,7 +2215,7 @@ export const PhuQuocMap: React.FC<PhuQuocMapProps> = ({
           </div>
         )}
         <span className="text-[11px] text-slate-500">
-          Kéo để di chuyển bản đồ · Click vào điểm để xem chi tiết
+          {t.map.dragHint}
         </span>
       </div>
     </div>

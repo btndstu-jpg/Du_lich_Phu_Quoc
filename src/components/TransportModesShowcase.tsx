@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, RotateCw } from 'lucide-react';
 import type { TransportationMode } from '@/src/types/travel';
+import { useI18n } from '@/src/i18n/context';
 import { VehicleSprite } from './TransportModeVehicleModel';
 
 interface TransportModesShowcaseProps {
@@ -10,28 +11,6 @@ interface TransportModesShowcaseProps {
   actionLabel?: string;
 }
 
-const SHORT_LABELS: Record<TransportationMode['group'], string> = {
-  bus: 'Xe buýt điện VinBus',
-  taxi: 'Taxi & Xanh SM',
-  electric_car: 'Xe điện & Shuttle',
-  lrt: 'Đường sắt nhẹ LRT',
-  coach: 'Xe khách & Trung chuyển',
-  motorbike: 'Xe máy tự lái',
-  self_drive_car: 'Ô-tô & Tài xế riêng',
-  boat_ferry: 'Tàu, Cano & Cáp treo',
-};
-
-const BRIEF_BACK_INFO: Record<TransportationMode['group'], string> = {
-  bus: '3 tuyến ngoại khu & nội khu miễn phí.',
-  taxi: 'Phủ sóng toàn đảo 24/7, đón tận nơi.',
-  electric_car: 'Dạo nội khu Grand World & Sunset Town.',
-  lrt: 'Trục Sân bay – APEC, đang thi công.',
-  coach: 'Trung chuyển Cảng Bãi Vòng & xe đoàn.',
-  motorbike: 'Cơ động khám phá mọi bãi biển nhỏ.',
-  self_drive_car: 'Thoải mái, che nắng mưa cho gia đình.',
-  boat_ferry: 'Cano đảo An Thới & cáp treo Hòn Thơm.',
-};
-
 const SPRITE_OFFSETS: Partial<Record<TransportationMode['group'], string>> = {
   lrt: 'translate(0, 4)',
   boat_ferry: 'translate(2, 1)',
@@ -40,9 +19,11 @@ const SPRITE_OFFSETS: Partial<Record<TransportationMode['group'], string>> = {
 export const TransportModesShowcase: React.FC<TransportModesShowcaseProps> = ({
   transportModes,
   onSelectTransportMode,
-  actionLabel = 'Xem mục Di chuyển',
+  actionLabel,
 }) => {
+  const { t } = useI18n();
   const [flippedId, setFlippedId] = useState<string | null>(null);
+  const resolvedActionLabel = actionLabel || t.home.sec04ViewTransport;
 
   if (!transportModes.length) return null;
 
@@ -51,14 +32,14 @@ export const TransportModesShowcase: React.FC<TransportModesShowcaseProps> = ({
       {transportModes.map((mode) => {
         const operating = mode.operational_status === 'operating';
         const isFlipped = flippedId === mode.id;
-        const shortLabel = SHORT_LABELS[mode.group] || mode.name;
+        const shortLabel = t.transport.shortGroupLabels[mode.group] || mode.name;
 
         return (
           <div
             key={mode.id}
             role="button"
             tabIndex={0}
-            aria-label={`${shortLabel} — chạm hoặc rê chuột để xem tóm tắt`}
+            aria-label={t.home.flipCardAria(shortLabel)}
             aria-expanded={isFlipped}
             onClick={() => setFlippedId((prev) => (prev === mode.id ? null : mode.id))}
             onKeyDown={(e) => {
@@ -114,7 +95,7 @@ export const TransportModesShowcase: React.FC<TransportModesShowcaseProps> = ({
                         style={{ backgroundColor: operating ? '#2d8563' : '#AB69CE' }}
                       />
                       <span className={operating ? 'text-[#2d8563]' : 'text-[#AB69CE]'}>
-                        {operating ? 'Đang hoạt động' : 'Dự kiến 2027'}
+                        {operating ? t.home.operating : t.home.expected2027}
                       </span>
                     </div>
                   </div>
@@ -137,14 +118,14 @@ export const TransportModesShowcase: React.FC<TransportModesShowcaseProps> = ({
                       style={{ backgroundColor: mode.color }}
                     />
                     <span className="text-[10.5px] font-medium text-slate-500 truncate flex-1">
-                      {operating ? 'Đang khai thác' : 'Đang thi công'}
+                      {operating ? t.home.inService : t.home.underConstruction}
                     </span>
                   </div>
                   <div className="text-[13.5px] sm:text-[15px] font-semibold text-slate-900 leading-snug line-clamp-1">
                     {shortLabel}
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
-                    {BRIEF_BACK_INFO[mode.group] || mode.summary}
+                    {t.transport.briefGroupInfo[mode.group] || mode.summary}
                   </p>
                 </div>
 
@@ -156,7 +137,7 @@ export const TransportModesShowcase: React.FC<TransportModesShowcaseProps> = ({
                   }}
                   className="inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-[#E1674C] transition-colors cursor-pointer"
                 >
-                  <span>{actionLabel}</span>
+                  <span>{resolvedActionLabel}</span>
                   <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                 </button>
               </div>

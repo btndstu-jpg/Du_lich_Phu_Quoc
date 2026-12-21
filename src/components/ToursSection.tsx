@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Anchor,
   ArrowRight,
@@ -17,6 +17,13 @@ import type {
   TransitRoute,
   TransitStop,
 } from '@/src/types/travel';
+import { useI18n } from '@/src/i18n/context';
+import {
+  formatDayShort,
+  formatKm,
+  formatStopsCount,
+  localizePaceLabel,
+} from '@/src/i18n/format';
 import { estimateRoadDistanceKm } from '@/src/utils/geo';
 import { EditorialImage } from './EditorialImage';
 import {
@@ -67,6 +74,14 @@ function shortTourStopName(name: string): string {
     .replace('Khu du lịch Suối Tranh', 'Suối Tranh')
     .replace('Nhà thùng nước mắm truyền thống Phú Quốc', 'Nhà thùng')
     .replace('Chợ đêm Phú Quốc', 'Chợ đêm')
+    .replace('Phu Quoc Prison Historical Site', 'PQ Prison')
+    .replace('Sunset Town & Kiss Bridge', 'Sunset Town')
+    .replace('Traditional Fish Sauce Barrel House', 'Fish Sauce')
+    .replace('Phu Quoc Night Market', 'Night Market')
+    .replace('Phu Quoc Pepper Farm', 'Pepper Farm')
+    .replace('Rach Vem Fishing Village', 'Rach Vem')
+    .replace('Ham Ninh Fishing Village', 'Ham Ninh')
+    .replace('Vinpearl Safari Phu Quoc', 'Safari PQ')
     .trim();
 }
 
@@ -178,12 +193,17 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
   selectedTourFromExternal,
   onClearExternalTour,
 }) => {
+  const { lang, t } = useI18n();
   const [durationFilter, setDurationFilter] = useState<'all' | '1' | '2' | '3' | '4'>('all');
   const [regionFilter, setRegionFilter] = useState<string>('all');
   const [experienceFilter, setExperienceFilter] = useState<string>('all');
   const [activeTour, setActiveTour] = useState<Tour | null>(null);
   const [cardActiveDayByTour, setCardActiveDayByTour] = useState<Record<string, number | null>>({});
   const [hoveredNodeByTour, setHoveredNodeByTour] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    setExperienceFilter('all');
+  }, [lang]);
 
   const effectiveTour = selectedTourFromExternal || activeTour;
 
@@ -244,10 +264,10 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
               className="font-editorial text-4xl md:text-5xl font-semibold text-slate-900 tracking-tight leading-[1.12]"
               style={{ textWrap: 'balance' }}
             >
-              Hành trình khám phá đảo Ngọc
+              {t.tours.title}
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed max-w-xl">
-              Khám phá lộ trình mẫu phân màu theo từng ngày, phương tiện di chuyển thực tế, tỷ lệ vùng đảo và mở infographic toàn tuyến sinh động cho từng hành trình.
+              {t.tours.subtitle}
             </p>
           </div>
         </div>
@@ -257,10 +277,10 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
           <select
             value={regionFilter}
             onChange={(e) => setRegionFilter(e.target.value)}
-            aria-label="Lọc theo khu vực"
+            aria-label={t.tours.filterRegionAria}
             className="bg-transparent border-b border-slate-300 py-1.5 pr-3 text-xs font-medium text-slate-800 focus:outline-none focus:border-slate-900 cursor-pointer"
           >
-            <option value="all">Mọi khu vực</option>
+            <option value="all">{t.tours.allRegions}</option>
             {categories.regions.map((r) => (
               <option key={r.id} value={r.id}>
                 {r.name}
@@ -271,10 +291,10 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
           <select
             value={experienceFilter}
             onChange={(e) => setExperienceFilter(e.target.value)}
-            aria-label="Lọc theo trải nghiệm"
+            aria-label={t.tours.filterExperienceAria}
             className="bg-transparent border-b border-slate-300 py-1.5 pr-3 text-xs font-medium text-slate-800 focus:outline-none focus:border-slate-900 cursor-pointer"
           >
-            <option value="all">Mọi trải nghiệm</option>
+            <option value="all">{t.tours.allExperiences}</option>
             {allExperiences.map((exp) => (
               <option key={exp} value={exp}>
                 {exp}
@@ -287,14 +307,14 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
             onChange={(e) =>
               setDurationFilter(e.target.value as 'all' | '1' | '2' | '3' | '4')
             }
-            aria-label="Lọc theo thời lượng"
+            aria-label={t.tours.filterDurationAria}
             className="bg-transparent border-b border-slate-300 py-1.5 pr-3 text-xs font-medium text-slate-800 focus:outline-none focus:border-slate-900 cursor-pointer"
           >
-            <option value="all">Mọi thời lượng</option>
-            <option value="1">Trong ngày</option>
-            <option value="2">2 ngày 1 đêm</option>
-            <option value="3">3 ngày 2 đêm</option>
-            <option value="4">4 ngày 3 đêm</option>
+            <option value="all">{t.tours.allDurations}</option>
+            <option value="1">{t.tours.durationDay}</option>
+            <option value="2">{t.tours.duration2d1n}</option>
+            <option value="3">{t.tours.duration3d2n}</option>
+            <option value="4">{t.tours.duration4d3n}</option>
           </select>
         </div>
       </header>
@@ -304,13 +324,13 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
         <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-6 py-14 text-center space-y-2.5">
           <h3 className="font-editorial text-xl text-slate-900">
             {durationFilter === '2'
-              ? 'Lịch trình 2 ngày 1 đêm đang được bổ sung'
-              : 'Không tìm thấy tour phù hợp bộ lọc hiện tại'}
+              ? t.tours.empty2d1nTitle
+              : t.tours.emptyGenericTitle}
           </h3>
           <p className="text-sm text-slate-600 max-w-md mx-auto">
             {durationFilter === '2'
-              ? 'Dữ liệu cho gói tour 2 ngày 1 đêm sẽ sớm được cập nhật. Bạn có thể tham khảo trước các tour Trong ngày, 3 ngày 2 đêm hoặc 4 ngày 3 đêm.'
-              : 'Hãy thử đổi khu vực, trải nghiệm hoặc thời lượng để xem các hành trình khác.'}
+              ? t.tours.empty2d1nDesc
+              : t.tours.emptyGenericDesc}
           </p>
           <div className="pt-2">
             <button
@@ -322,7 +342,7 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
               }}
               className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#E1674C] text-white hover:bg-[#c9543a] transition-colors cursor-pointer"
             >
-              <span>Xem tất cả tour</span>
+              <span>{t.tours.viewAllTours}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -370,7 +390,7 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
                           e.stopPropagation();
                           onToggleFavoriteTour(tour.id);
                         }}
-                        aria-label="Lưu tour yêu thích"
+                        aria-label={t.tours.saveFavoriteTour}
                         className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                           isFav
                             ? 'bg-[#E1674C] text-white'
@@ -424,7 +444,7 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
                               : 'bg-white/85 text-slate-800 hover:bg-white'
                           }`}
                         >
-                          Toàn tuyến
+                          {t.tours.fullRoute}
                         </button>
                         {tour.itinerary.map((day) => {
                           const dColor = getTourDayColor(day.day);
@@ -450,14 +470,14 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
                                 className="w-1.5 h-1.5 rounded-full"
                                 style={{ backgroundColor: isDayActive ? '#FFFFFF' : dColor }}
                               />
-                              <span>N{day.day}</span>
+                              <span>{formatDayShort(day.day, lang)}</span>
                             </button>
                           );
                         })}
                       </div>
                     ) : (
                       <div className="pointer-events-none absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-md bg-slate-950/65 text-white text-[10px] font-mono-data font-semibold backdrop-blur-xs">
-                        Toàn tuyến ~{stats.totalDistanceKm} km
+                        {t.tours.fullRoute} ~{formatKm(stats.totalDistanceKm, lang, 0)}
                       </div>
                     )}
                   </div>
@@ -468,20 +488,20 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
                   {/* 3 Visual KPI Stat Cells */}
                   <div className="grid grid-cols-3 divide-x divide-slate-200 rounded-xl bg-slate-50 border border-slate-200/80 py-2.5">
                     <div className="px-3 text-center">
-                      <div className="text-[10.5px] text-slate-500">Tổng tuyến</div>
+                      <div className="text-[10.5px] text-slate-500">{t.tours.totalDistanceLabel}</div>
                       <div className="font-mono-data text-base font-semibold text-slate-900 tabular-nums mt-0.5">
-                        ~{stats.totalDistanceKm} km
+                        ~{formatKm(stats.totalDistanceKm, lang, 0)}
                       </div>
                     </div>
                     <div className="px-3 text-center">
-                      <div className="text-[10.5px] text-slate-500">Điểm dừng</div>
+                      <div className="text-[10.5px] text-slate-500">{t.tours.stopsLabel}</div>
                       <div className="font-mono-data text-base font-semibold text-[#E1674C] tabular-nums mt-0.5">
-                        {stats.orderedDestinations.length} điểm
+                        {formatStopsCount(stats.orderedDestinations.length, lang)}
                       </div>
                     </div>
                     <div className="px-3 text-center flex flex-col items-center">
-                      <div className="text-[10.5px] text-slate-500">Nhịp độ</div>
-                      <div className="mt-1 flex items-center gap-1" aria-label={stats.paceLabel}>
+                      <div className="text-[10.5px] text-slate-500">{t.tours.paceLabel}</div>
+                      <div className="mt-1 flex items-center gap-1" aria-label={localizePaceLabel(stats.paceLevel, lang)}>
                         {[1, 2, 3].map((lvl) => (
                           <span
                             key={lvl}
@@ -492,7 +512,7 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
                         ))}
                       </div>
                       <div className="text-[10.5px] font-semibold text-slate-700 mt-0.5">
-                        {stats.paceLabel}
+                        {localizePaceLabel(stats.paceLevel, lang)}
                       </div>
                     </div>
                   </div>
@@ -504,7 +524,7 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
                         <div
                           key={rs.regionId}
                           style={{ width: `${rs.pct}%`, backgroundColor: rs.color }}
-                          title={`${rs.name}: ${rs.count} điểm (${rs.pct}%)`}
+                          title={`${rs.name}: ${formatStopsCount(rs.count, lang)} (${rs.pct}%)`}
                           className="h-full first:rounded-l-full last:rounded-r-full transition-all"
                         />
                       ))}
@@ -532,10 +552,10 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="font-semibold text-slate-800 inline-flex items-center gap-1.5">
                         <Route className="w-3.5 h-3.5 text-[#E1674C]" />
-                        Chạm mốc để định vị trên bản đồ
+                        {t.tours.tapToLocate}
                       </span>
                       <span className="font-mono-data text-slate-400">
-                        ~{stats.stopsPerDayAvg} điểm/ngày
+                        {t.tours.stopsPerDay(String(stats.stopsPerDayAvg))}
                       </span>
                     </div>
 
@@ -624,7 +644,7 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
                           onClick={() => onSelectDestination(activeNode)}
                           className="text-[11px] font-semibold text-[#E1674C] hover:underline shrink-0 whitespace-nowrap cursor-pointer"
                         >
-                          Xem điểm →
+                          {t.tours.viewStop}
                         </button>
                       </div>
                     )}
@@ -652,7 +672,7 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
                   onClick={() => openTourDetail(tour)}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 hover:text-[#E1674C] transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <span>Mở Infographic toàn tuyến</span>
+                  <span>{t.tours.openFullInfographic}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>

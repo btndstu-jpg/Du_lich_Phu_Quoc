@@ -212,4 +212,4 @@ export interface UserItinerary {
 }
 
 export type AppView = 'home' | 'destinations' | 'tours' | 'transport' | 'planner';
-export type Language = 'vi' | 'en';
+export type Language = 'vi' | 'en' | 'zh' | 'fr' | 'ru' | 'es' | 'ko';

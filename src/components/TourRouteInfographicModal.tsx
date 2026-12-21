@@ -24,6 +24,21 @@ import type {
   TransitRoute,
   TransitStop,
 } from '@/src/types/travel';
+import { useI18n } from '@/src/i18n/context';
+import {
+  formatDayLabel,
+  formatDayShort,
+  formatDays,
+  formatHours,
+  formatKm,
+  formatMinutes,
+  formatMinutesShort,
+  formatStopsCount,
+  localizePaceLabel,
+  localizeRecModeName,
+  localizeRecRouteName,
+  localizeShortCostLabel,
+} from '@/src/i18n/format';
 import {
   estimateRoadDistanceKm,
   recommendTransit,
@@ -84,6 +99,14 @@ function shortStopLabel(name: string): string {
     .replace('Khu du lịch Suối Tranh', 'Suối Tranh')
     .replace('Nhà thùng nước mắm truyền thống Phú Quốc', 'Nhà thùng')
     .replace('Chợ đêm Phú Quốc', 'Chợ đêm')
+    .replace('Phu Quoc Prison Historical Site', 'PQ Prison')
+    .replace('Sunset Town & Kiss Bridge', 'Sunset Town')
+    .replace('Traditional Fish Sauce Barrel House', 'Fish Sauce')
+    .replace('Phu Quoc Night Market', 'Night Market')
+    .replace('Phu Quoc Pepper Farm', 'Pepper Farm')
+    .replace('Rach Vem Fishing Village', 'Rach Vem')
+    .replace('Ham Ninh Fishing Village', 'Ham Ninh')
+    .replace('Vinpearl Safari Phu Quoc', 'Safari PQ')
     .trim();
 }
 
@@ -105,12 +128,6 @@ function LegIcon({ mode, className }: { mode: 'cable' | 'sea' | 'road'; classNam
   if (mode === 'cable') return <CableCar className={className} />;
   if (mode === 'sea') return <Anchor className={className} />;
   return <Car className={className} />;
-}
-
-function legModeLabel(mode: 'cable' | 'sea' | 'road'): string {
-  if (mode === 'cable') return 'Cáp treo';
-  if (mode === 'sea') return 'Cano / Tàu';
-  return 'Đường bộ';
 }
 
 function parseModeIcon(label: string) {
@@ -210,6 +227,7 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
   onClose,
   onSelectDestination,
 }) => {
+  const { lang, t } = useI18n();
   const [ribbonDayFilter, setRibbonDayFilter] = useState<number | null>(null);
   const [activeDayTab, setActiveDayTab] = useState<number>(tour.itinerary[0]?.day || 1);
   const [selectedStopKey, setSelectedStopKey] = useState<string>('');
@@ -412,7 +430,7 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={`Infographic toàn tuyến: ${tour.name}`}
+      aria-label={`${t.infographic.title}: ${tour.name}`}
     >
       <div
         className="w-full max-w-6xl max-h-[93vh] bg-[#FAFBFD] rounded-2xl shadow-2xl overflow-y-auto border border-slate-200"
@@ -421,7 +439,7 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
         {/* Minimal Sticky Top Navigation Bar */}
         <div className="sticky top-0 z-30 flex items-center justify-between gap-4 px-5 sm:px-7 py-3 bg-white/95 backdrop-blur-xs border-b border-slate-200/80">
           <div className="min-w-0 flex items-center gap-2.5 text-xs text-slate-600">
-            <span className="font-semibold text-[#E1674C] shrink-0">Infographic toàn tuyến</span>
+            <span className="font-semibold text-[#E1674C] shrink-0">{t.infographic.title}</span>
             <span aria-hidden="true" className="text-slate-300">·</span>
             <span className="truncate font-medium text-slate-900">{tour.name}</span>
           </div>
@@ -429,7 +447,7 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
             <button
               type="button"
               onClick={onToggleFavorite}
-              aria-label={isFavorite ? 'Bỏ lưu tour yêu thích' : 'Lưu tour yêu thích'}
+              aria-label={isFavorite ? t.infographic.unsaveTour : t.infographic.saveTour}
               className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
                 isFavorite
                   ? 'bg-[#E1674C] border-[#E1674C] text-white'
@@ -441,7 +459,7 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Đóng"
+              aria-label={t.nav.close}
               className="w-9 h-9 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
@@ -485,12 +503,15 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                 <div className="lg:col-span-4 flex lg:justify-end">
                   <div className="inline-flex items-center gap-3.5 text-white/90">
                     <div className="text-right">
-                      <div className="text-[11px] text-sky-200/85">Mã hành trình</div>
+                      <div className="text-[11px] text-sky-200/85">{t.infographic.tourCode}</div>
                       <div className="font-editorial text-xl tracking-wider text-white">
                         PQ · {String(tour.duration_days).padStart(2, '0')}D
                       </div>
                       <div className="text-[11px] text-white/75 tabular-nums">
-                        {allRibbonStops.length} điểm dừng · ~{totalEstHours} giờ chơi
+                        {t.infographic.tourCodeSummary(
+                          formatStopsCount(allRibbonStops.length, lang),
+                          formatHours(totalEstHours, lang)
+                        )}
                       </div>
                     </div>
                     <div className="w-12 h-12 rounded-full border border-white/30 bg-white/10 backdrop-blur-xs flex items-center justify-center shrink-0">
@@ -513,12 +534,12 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
               <div className="flex items-start gap-3">
                 <Clock className="w-4 h-4 text-[#E1674C] mt-1 shrink-0" />
                 <div>
-                  <div className="text-[11px] text-slate-500">Thời lượng hành trình</div>
+                  <div className="text-[11px] text-slate-500">{t.infographic.durationKpi}</div>
                   <div className="font-editorial text-2xl text-slate-900 tabular-nums mt-0.5 leading-none">
-                    {tour.duration_days} ngày
+                    {formatDays(tour.duration_days, lang)}
                   </div>
                   <div className="text-[11px] text-slate-500 mt-1 tabular-nums">
-                    ~{totalEstHours} giờ tham quan
+                    ~{formatHours(totalEstHours, lang)}
                   </div>
                 </div>
               </div>
@@ -526,12 +547,14 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
               <div className="flex items-start gap-3 lg:pl-5">
                 <Route className="w-4 h-4 text-[#24A4D3] mt-1 shrink-0" />
                 <div>
-                  <div className="text-[11px] text-slate-500">Tổng cự ly di chuyển</div>
+                  <div className="text-[11px] text-slate-500">{t.infographic.totalDistanceKpi}</div>
                   <div className="font-editorial text-2xl text-slate-900 tabular-nums mt-0.5 leading-none">
-                    ~{stats.totalDistanceKm} km
+                    ~{formatKm(stats.totalDistanceKm, lang, 0)}
                   </div>
                   <div className="text-[11px] text-slate-500 mt-1 tabular-nums">
-                    TB ~{Math.round(stats.totalDistanceKm / Math.max(1, tour.duration_days))} km/ngày
+                    {t.infographic.avgPerDay(
+                      formatKm(Math.round(stats.totalDistanceKm / Math.max(1, tour.duration_days)), lang, 0)
+                    )}
                   </div>
                 </div>
               </div>
@@ -539,12 +562,12 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
               <div className="flex items-start gap-3 lg:pl-5">
                 <MapPin className="w-4 h-4 text-[#42AE85] mt-1 shrink-0" />
                 <div>
-                  <div className="text-[11px] text-slate-500">Tổng mốc dừng chân</div>
+                  <div className="text-[11px] text-slate-500">{t.infographic.totalStopsKpi}</div>
                   <div className="font-editorial text-2xl text-slate-900 tabular-nums mt-0.5 leading-none">
-                    {allRibbonStops.length} điểm
+                    {formatStopsCount(allRibbonStops.length, lang)}
                   </div>
                   <div className="text-[11px] text-slate-500 mt-1 tabular-nums">
-                    ~{stats.stopsPerDayAvg} điểm mỗi ngày
+                    {t.infographic.stopsEachDay(String(stats.stopsPerDayAvg))}
                   </div>
                 </div>
               </div>
@@ -552,9 +575,9 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
               <div className="flex items-start gap-3 lg:pl-5">
                 <Sparkles className="w-4 h-4 text-amber-500 mt-1 shrink-0" />
                 <div>
-                  <div className="text-[11px] text-slate-500">Nhịp độ trải nghiệm</div>
+                  <div className="text-[11px] text-slate-500">{t.infographic.paceKpi}</div>
                   <div className="font-editorial text-2xl text-slate-900 mt-0.5 leading-none">
-                    {stats.paceLabel}
+                    {localizePaceLabel(stats.paceLevel, lang)}
                   </div>
                   <div className="flex items-center gap-1 mt-1.5" aria-hidden="true">
                     {[1, 2, 3].map((lvl) => (
@@ -588,7 +611,7 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
 
                 {tour.transport_modes.length > 0 && (
                   <div className="pt-3 border-t border-slate-200/70 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-600">
-                    <span className="text-slate-400">Phương tiện chính:</span>
+                    <span className="text-slate-400">{t.infographic.mainModes}</span>
                     {tour.transport_modes.map((tm) => {
                       const ModeGlyph = parseModeIcon(tm);
                       return (
@@ -611,10 +634,10 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="space-y-1">
                 <h3 className="font-editorial text-2xl sm:text-3xl text-slate-900 tracking-wide">
-                  Dải sóng hành trình toàn tuyến
+                  {t.infographic.ribbonTitle}
                 </h3>
                 <p className="text-xs text-slate-600">
-                  Sơ đồ tuyến theo thứ tự trải nghiệm — chạm từng mốc để xem nhanh điểm dừng và cự ly kết nối.
+                  {t.infographic.ribbonSubtitle}
                 </p>
               </div>
 
@@ -632,7 +655,7 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    Toàn tuyến
+                    {t.infographic.fullRoute}
                   </button>
                   {tour.itinerary.map((d) => {
                     const dc = getTourDayColor(d.day);
@@ -655,7 +678,7 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                           className="w-1.5 h-1.5 rounded-full"
                           style={{ backgroundColor: active ? '#FFFFFF' : dc }}
                         />
-                        <span>N{d.day}</span>
+                        <span>{formatDayShort(d.day, lang)}</span>
                       </button>
                     );
                   })}
@@ -668,7 +691,7 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                    <span>{isPlaying ? 'Tạm dừng' : 'Chạy tuyến'}</span>
+                    <span>{isPlaying ? t.infographic.pause : t.infographic.playRoute}</span>
                   </button>
                 )}
               </div>
@@ -763,7 +786,7 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                         style={{ left: `${midX}px`, top: `${midY}px` }}
                       >
                         <LegIcon mode={stop.legMode} className="w-2.5 h-2.5 text-slate-500" />
-                        <span className="tabular-nums font-medium">{stop.legKmFromPrev} km</span>
+                        <span className="tabular-nums font-medium">{formatKm(stop.legKmFromPrev, lang)}</span>
                       </div>
                     );
                   })}
@@ -829,7 +852,7 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                             {stop.shortLabel}
                           </div>
                           <div className="text-[10px] text-slate-500 tabular-nums mt-0.5">
-                            N{stop.day} · {stop.dest.visit_duration}
+                            {formatDayShort(stop.day, lang)} · {stop.dest.visit_duration}
                           </div>
                         </div>
                       </button>
@@ -855,7 +878,10 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                           className="font-semibold"
                           style={{ color: activeRibbonStop.color }}
                         >
-                          Ngày 0{activeRibbonStop.day} · Mốc {String(activeRibbonStop.globalOrder).padStart(2, '0')}
+                          {t.infographic.stopTag(
+                            activeRibbonStop.day,
+                            String(activeRibbonStop.globalOrder).padStart(2, '0')
+                          )}
                         </span>
                         <span aria-hidden="true">·</span>
                         <span>{regionMetaMap[activeRibbonStop.dest.region]?.name}</span>
@@ -873,7 +899,10 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                       {activeRibbonStop.prevDest && activeRibbonStop.legSuggestions.length > 0 && (
                         <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-600">
                           <span className="text-slate-400">
-                            Từ {shortStopLabel(activeRibbonStop.prevDest.name)} ({activeRibbonStop.legKmFromPrev} km):
+                            {t.infographic.fromPrev(
+                              shortStopLabel(activeRibbonStop.prevDest.name),
+                              formatKm(activeRibbonStop.legKmFromPrev, lang)
+                            )}
                           </span>
                           {activeRibbonStop.legSuggestions.slice(0, 2).map((rec) => (
                             <span
@@ -881,9 +910,9 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                               className="inline-flex items-center gap-1 font-medium text-slate-800"
                             >
                               <SuggestionIcon item={rec} className="w-3 h-3 text-slate-500" />
-                              <span>{shortModeName(rec.modeName)}</span>
+                              <span>{shortModeName(localizeRecModeName(rec, lang))}</span>
                               <span className="text-slate-400 font-normal tabular-nums">
-                                ~{rec.estimatedMinutes}p · {rec.shortCostLabel}
+                                ~{formatMinutesShort(rec.estimatedMinutes, lang)} · {localizeShortCostLabel(rec.shortCostLabel, lang)}
                               </span>
                             </span>
                           ))}
@@ -900,19 +929,19 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                     {legBreakdown.road > 0 && (
                       <span className="inline-flex items-center gap-1">
                         <span className="w-4 border-t-2 border-slate-500" />
-                        Đường bộ
+                        {t.infographic.modeRoad}
                       </span>
                     )}
                     {legBreakdown.sea > 0 && (
                       <span className="inline-flex items-center gap-1">
                         <span className="w-4 border-t-2 border-dashed border-[#24A4D3]" />
-                        Cano / Tàu
+                        {t.infographic.modeSea}
                       </span>
                     )}
                     {legBreakdown.cable > 0 && (
                       <span className="inline-flex items-center gap-1">
                         <span className="w-4 border-t-2 border-dotted border-[#E1674C]" />
-                        Cáp treo
+                        {t.infographic.modeCable}
                       </span>
                     )}
                   </div>
@@ -926,7 +955,7 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                       }}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E1674C] hover:text-[#c9543a] transition-colors cursor-pointer whitespace-nowrap"
                     >
-                      <span>Xem chi tiết điểm đến</span>
+                      <span>{t.infographic.viewDestinationDetail}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   )}
@@ -939,7 +968,7 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
           <section className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
               <h3 className="font-editorial text-2xl sm:text-3xl text-slate-900 tracking-wide">
-                Kịch bản từng ngày
+                {t.infographic.dayByDayTitle}
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {tour.itinerary.map((day) => {
@@ -962,9 +991,9 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                         className="w-1.5 h-1.5 rounded-full"
                         style={{ backgroundColor: active ? '#FFFFFF' : dc }}
                       />
-                      <span>Ngày 0{day.day}</span>
+                      <span>{formatDayLabel(day.day, lang)}</span>
                       <span className={`tabular-nums text-[11px] ${active ? 'text-white/80' : 'text-slate-500'}`}>
-                        {day.stops.length} điểm{dKm > 0 ? ` · ~${dKm}km` : ''}
+                        {formatStopsCount(day.stops.length, lang)}{dKm > 0 ? ` · ~${formatKm(dKm, lang, 0)}` : ''}
                       </span>
                     </button>
                   );
@@ -977,14 +1006,14 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                 <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-slate-100">
                   <div>
                     <div className="text-xs font-semibold" style={{ color: activeDayColor }}>
-                      Ngày {String(activeDayPlan.day).padStart(2, '0')}
+                      {formatDayLabel(activeDayPlan.day, lang)}
                     </div>
                     <h4 className="font-editorial text-2xl text-slate-900 mt-0.5">
                       {activeDayPlan.title}
                     </h4>
                   </div>
                   <div className="text-xs text-slate-500 tabular-nums">
-                    {activeDayPlan.stops.length} điểm dừng · ~{stats.dayDistances[activeDayPlan.day] || 0} km
+                    {formatStopsCount(activeDayPlan.stops.length, lang)} · ~{formatKm(stats.dayDistances[activeDayPlan.day] || 0, lang)}
                   </div>
                 </div>
 
@@ -1025,15 +1054,23 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                               <div className="inline-flex items-center gap-2 text-slate-700 font-medium">
                                 <LegIcon mode={legMode} className="w-3.5 h-3.5 text-slate-500" />
                                 <span>
-                                  Chặng {sIdx} → {sIdx + 1}: {legModeLabel(legMode)}
+                                  {t.infographic.legLabel(
+                                    sIdx,
+                                    sIdx + 1,
+                                    legMode === 'cable'
+                                      ? t.infographic.modeCable
+                                      : legMode === 'sea'
+                                      ? t.infographic.modeSea
+                                      : t.infographic.modeRoad
+                                  )}
                                 </span>
                                 <span aria-hidden="true" className="text-slate-300">·</span>
                                 <span className="tabular-nums font-semibold text-slate-900">
-                                  ~{legKm.toFixed(1)} km
+                                  ~{formatKm(legKm, lang)}
                                 </span>
                               </div>
                               <span className="text-[11px] text-slate-500">
-                                Gợi ý phương tiện di chuyển
+                                {t.infographic.legTransportHeading}
                               </span>
                             </div>
 
@@ -1050,19 +1087,21 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                                       </span>
                                       <span
                                         className="text-xs font-semibold text-slate-900 truncate"
-                                        title={rec.modeName}
+                                        title={localizeRecModeName(rec, lang)}
                                       >
-                                        {shortModeName(rec.modeName)}
+                                        {shortModeName(localizeRecModeName(rec, lang))}
                                       </span>
                                     </div>
                                     <div className="text-[11px] text-slate-600 tabular-nums">
-                                      <strong className="text-slate-900">~{rec.estimatedMinutes} phút</strong>
+                                      <strong className="text-slate-900">~{formatMinutes(rec.estimatedMinutes, lang)}</strong>
                                       <span aria-hidden="true"> · </span>
-                                      <span>{rec.shortCostLabel}</span>
+                                      <span>{localizeShortCostLabel(rec.shortCostLabel, lang)}</span>
                                     </div>
                                     {rec.routeNames.length > 0 && (
                                       <div className="text-[10.5px] text-slate-500 truncate">
-                                        {rec.group === 'bus' ? `Tuyến ${rec.routeNames.join(', ')}` : rec.routeNames[0]}
+                                        {rec.group === 'bus'
+                                          ? t.infographic.routePrefix(rec.routeNames.join(', '))
+                                          : localizeRecRouteName(rec.routeNames[0], lang)}
                                       </div>
                                     )}
                                   </div>
@@ -1115,7 +1154,7 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                               </p>
                             </div>
                             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E1674C] group-hover:gap-2 transition-all">
-                              <span>Xem thông tin địa điểm</span>
+                              <span>{t.infographic.viewPlaceInfo}</span>
                               <ArrowRight className="w-3.5 h-3.5" />
                             </div>
                           </div>
@@ -1129,7 +1168,7 @@ export const TourRouteInfographicModal: React.FC<TourRouteInfographicModalProps>
                 <div className="rounded-xl bg-[#F4F8FB] border border-sky-100 px-4 py-3.5 flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed">
                   <Bus className="w-4 h-4 text-[#24A4D3] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-slate-900">Lưu ý di chuyển: </strong>
+                    <strong className="text-slate-900">{t.infographic.transportNoteLabel} </strong>
                     {activeDayPlan.transport_note}
                   </div>
                 </div>

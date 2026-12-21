@@ -12,6 +12,8 @@ import type {
   TransitStop,
   TransportationMode,
 } from '@/src/types/travel';
+import { useI18n } from '@/src/i18n/context';
+import { formatKm, formatStopsCount } from '@/src/i18n/format';
 import { estimateRoadDistanceKm } from '@/src/utils/geo';
 import { DestinationMarqueeShowcase } from './DestinationMarqueeShowcase';
 import { EditorialImage } from './EditorialImage';
@@ -56,9 +58,8 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
   onAddToItinerary,
   onToggleFavoriteDestination,
   onSelectTour,
-  onCustomizeTour,
-  onOpenSearch,
 }) => {
+  const { lang, t } = useI18n();
   const [tourTab, setTourTab] = useState<'all' | '1' | '2n3d' | '3' | '4'>('all');
   const [mapRegionFilter, setMapRegionFilter] = useState<RegionId | 'all'>('all');
   const mapSectionRef = useRef<HTMLElement | null>(null);
@@ -97,10 +98,10 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
     if (tourTab === 'all') return tours.slice(0, 4);
     if (tourTab === '2n3d') {
       return tours.filter(
-        (t) => t.duration_label.toUpperCase().includes('2N3') || t.duration_days === 2
+        (tr) => tr.duration_label.toUpperCase().includes('2N3') || tr.duration_days === 2
       );
     }
-    return tours.filter((t) => t.duration_days === Number(tourTab));
+    return tours.filter((tr) => tr.duration_days === Number(tourTab));
   }, [tours, tourTab]);
 
   return (
@@ -110,21 +111,21 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-8">
           <div className="space-y-4 max-w-2xl">
             <div className="text-xs font-semibold tracking-wider text-[#E1674C]">
-              CẨM NANG KHÁM PHÁ ĐẢO NGỌC
+              {t.home.heroEyebrow}
             </div>
 
             <h1
               className="text-4xl sm:text-5xl lg:text-[3.75rem] font-normal text-slate-900 leading-[1.18] tracking-wide uppercase"
               style={{ textWrap: 'balance' }}
             >
-              DU LỊCH{' '}
+              {t.home.heroTitlePrefix}{' '}
               <span className="text-[#E1674C]">
-                PHÚ QUỐC
+                {t.home.heroTitleHighlight}
               </span>
             </h1>
 
             <p className="text-sm md:text-[15px] text-slate-600 leading-relaxed max-w-xl">
-              Cẩm nang du lịch tương tác kết nối {destinations.length} điểm đến nổi bật, mạng lưới xe buýt VinBus và các tour Infographic trực quan để bạn dễ dàng tùy chỉnh hành trình của riêng mình.
+              {t.home.heroDesc(destinations.length)}
             </p>
           </div>
 
@@ -141,10 +142,10 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
             01
           </div>
           <h2 className="text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight mt-1.5">
-            Bản đồ du lịch Phú Quốc
+            {t.home.sec01Title}
           </h2>
           <p className="text-sm text-slate-600 mt-1.5 max-w-2xl">
-            Năm vùng đảo và các tuyến giao thông công cộng được tích hợp trực tiếp trên bản đồ. Rê chuột (hoặc chạm trên điện thoại) vào từng vùng hoặc tuyến xe để xem chi tiết.
+            {t.home.sec01Desc}
           </p>
         </div>
 
@@ -180,7 +181,7 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
               02
             </div>
             <h2 className="text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight mt-1.5">
-              Địa điểm không nên bỏ lỡ
+              {t.home.sec02Title}
             </h2>
           </div>
           <button
@@ -188,7 +189,7 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
             onClick={() => onNavigate('destinations')}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-[#E1674C] cursor-pointer whitespace-nowrap"
           >
-            <span>Xem toàn bộ {destinations.length} địa điểm</span>
+            <span>{t.home.sec02ViewAll(destinations.length)}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -212,17 +213,17 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
               03
             </div>
             <h2 className="text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight mt-1.5">
-              Lịch trình tham khảo
+              {t.home.sec03Title}
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 rounded-lg border border-slate-200 self-start">
             {[
-              { id: 'all', label: 'Nổi bật' },
-              { id: '1', label: 'Trong ngày' },
-              { id: '2n3d', label: '2N3Đ' },
-              { id: '3', label: '3N2Đ' },
-              { id: '4', label: '4N3Đ' },
+              { id: 'all', label: t.home.tabFeatured },
+              { id: '1', label: t.home.tabDay },
+              { id: '2n3d', label: t.home.tab2n3d },
+              { id: '3', label: t.home.tab3d2n },
+              { id: '4', label: t.home.tab4d3n },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -241,10 +242,10 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
         {filteredTours.length === 0 && (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-6 py-12 text-center space-y-2.5">
             <h3 className="font-editorial text-xl text-slate-900">
-              Lịch trình {tourTab === '2n3d' ? '2N3Đ' : ''} đang được bổ sung
+              {t.home.emptyTourTitle(tourTab === '2n3d' ? t.home.tab2n3d : '')}
             </h3>
             <p className="text-sm text-slate-600 max-w-md mx-auto">
-              Dữ liệu cho gói tour này sẽ sớm được cập nhật. Bạn có thể tham khảo trước các lịch trình Trong ngày, 3N2Đ hoặc 4N3Đ.
+              {t.home.emptyTourDesc}
             </p>
             <div className="pt-2">
               <button
@@ -252,7 +253,7 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
                 onClick={() => setTourTab('all')}
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#E1674C] text-white hover:bg-[#c9543a] transition-colors cursor-pointer"
               >
-                <span>Xem lịch trình nổi bật</span>
+                <span>{t.home.viewFeaturedTours}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -367,21 +368,21 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
                     {/* Mini KPI Infographic Bar */}
                     <div className="grid grid-cols-3 gap-2 text-center bg-slate-50 rounded-xl border border-slate-200/80 py-2">
                       <div>
-                        <div className="text-[10px] text-slate-500">Quãng đường</div>
+                        <div className="text-[10px] text-slate-500">{t.home.kpiDistance}</div>
                         <div className="font-mono-data text-xs font-semibold text-slate-900">
-                          ~{Math.round(distKm)} km
+                          ~{formatKm(Math.round(distKm), lang)}
                         </div>
                       </div>
                       <div className="border-x border-slate-200">
-                        <div className="text-[10px] text-slate-500">Điểm dừng</div>
+                        <div className="text-[10px] text-slate-500">{t.home.kpiStops}</div>
                         <div className="font-mono-data text-xs font-semibold text-[#E1674C]">
-                          {stops.length} điểm
+                          {formatStopsCount(stops.length, lang)}
                         </div>
                       </div>
                       <div>
-                        <div className="text-[10px] text-slate-500">Vùng đảo</div>
+                        <div className="text-[10px] text-slate-500">{t.home.kpiRegions}</div>
                         <div className="font-mono-data text-xs font-semibold text-slate-900">
-                          {regShares.length} vùng
+                          {t.home.regionsUnit(regShares.length)}
                         </div>
                       </div>
                     </div>
@@ -418,7 +419,7 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
                     onClick={() => onSelectTour(tour)}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 hover:text-[#E1674C] cursor-pointer"
                   >
-                    <span>Mở Infographic tuyến</span>
+                    <span>{t.home.openTourInfographic}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -436,7 +437,7 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
               04
             </div>
             <h2 className="text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight mt-1.5">
-              Các cách di chuyển
+              {t.home.sec04Title}
             </h2>
           </div>
           <button
@@ -444,7 +445,7 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
             onClick={() => onNavigate('transport')}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-[#E1674C] cursor-pointer whitespace-nowrap"
           >
-            <span>Xem mục Di chuyển</span>
+            <span>{t.home.sec04ViewTransport}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -453,6 +454,7 @@ export const HomeEditorialPage: React.FC<HomeEditorialPageProps> = ({
           transportModes={transportModes}
           onNavigateTransport={() => onNavigate('transport')}
           onSelectTransportMode={onSelectTransportMode}
+          actionLabel={t.home.sec04ViewTransport}
         />
       </section>
     </div>

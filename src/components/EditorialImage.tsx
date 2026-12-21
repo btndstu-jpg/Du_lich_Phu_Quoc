@@ -1,12 +1,35 @@
 import React, { useState } from 'react';
 import { Compass } from 'lucide-react';
+import { useI18n } from '@/src/i18n/context';
+import type { Language } from '@/src/types/travel';
 
-export function getOfficialPhotoCredit(src?: string): string | null {
+const PHOTO_PREFIX: Record<Language, string> = {
+  vi: 'Ảnh',
+  en: 'Photo',
+  zh: '图',
+  fr: 'Photo',
+  ru: 'Фото',
+  es: 'Foto',
+  ko: '사진',
+};
+
+const NHANDAN_NAME: Record<Language, string> = {
+  vi: 'Báo Nhân Dân',
+  en: 'Nhan Dan Newspaper',
+  zh: '人民报',
+  fr: 'Journal Nhan Dan',
+  ru: 'Газета Нянзан',
+  es: 'Diario Nhan Dan',
+  ko: '년전신문',
+};
+
+export function getOfficialPhotoCredit(src?: string, lang: Language = 'vi'): string | null {
   if (!src) return null;
-  if (src.includes('nhandan-')) return 'Ảnh: Báo Nhân Dân';
-  if (src.includes('ttxvn-')) return 'Ảnh: TTXVN / VietnamPlus';
-  if (src.includes('sun-')) return 'Ảnh: Sun Group / Sun World';
-  if (src.includes('vin-')) return 'Ảnh: VinWonders / Vingroup';
+  const p = PHOTO_PREFIX[lang];
+  if (src.includes('nhandan-')) return `${p}: ${NHANDAN_NAME[lang]}`;
+  if (src.includes('ttxvn-')) return `${p}: ${lang === 'vi' ? 'TTXVN / VietnamPlus' : 'VNA / VietnamPlus'}`;
+  if (src.includes('sun-')) return `${p}: Sun Group / Sun World`;
+  if (src.includes('vin-')) return `${p}: VinWonders / Vingroup`;
   return null;
 }
 
@@ -27,8 +50,9 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
   caption,
   showCredit = false,
 }) => {
+  const { lang } = useI18n();
   const [failed, setFailed] = useState(false);
-  const credit = showCredit ? getOfficialPhotoCredit(src) : null;
+  const credit = showCredit ? getOfficialPhotoCredit(src, lang) : null;
 
   return (
     <figure className="relative overflow-hidden bg-slate-100 w-full h-full">

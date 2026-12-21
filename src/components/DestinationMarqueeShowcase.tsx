@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Clock, Heart, MapPin, Pause, Play, Ticket } from 'lucide-react';
 import type { CategoryMeta, Destination, RegionMeta } from '@/src/types/travel';
+import { useI18n } from '@/src/i18n/context';
 import { EditorialImage } from './EditorialImage';
 
 interface DestinationMarqueeShowcaseProps {
@@ -26,6 +27,7 @@ export const DestinationMarqueeShowcase: React.FC<DestinationMarqueeShowcaseProp
   onSelectDestination,
   onToggleFavoriteDestination,
 }) => {
+  const { t } = useI18n();
   const [selectedId, setSelectedId] = useState<string>(destinations[0]?.id ?? '');
   const [isPaused, setIsPaused] = useState(false);
 
@@ -75,7 +77,7 @@ export const DestinationMarqueeShowcase: React.FC<DestinationMarqueeShowcaseProp
                 e.stopPropagation();
                 onToggleFavoriteDestination(activeDest.id);
               }}
-              aria-label="Yêu thích"
+              aria-label={isFav ? t.home.unfavorite : t.home.favorite}
               className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center shadow-sm cursor-pointer transition-colors ${
                 isFav ? 'bg-[#E1674C] text-white' : 'bg-white/95 text-slate-700 hover:bg-white'
               }`}
@@ -121,7 +123,7 @@ export const DestinationMarqueeShowcase: React.FC<DestinationMarqueeShowcaseProp
               </div>
               <div className="flex items-start gap-2 rounded-lg bg-slate-50 border border-slate-100 px-3 py-2 text-[11.5px] text-slate-600">
                 <Ticket className="w-3.5 h-3.5 text-[#24A4D3] shrink-0 mt-0.5" />
-                <span className="line-clamp-1">{activeDest.ticket_price || 'Miễn phí / Tùy hạng mục'}</span>
+                <span className="line-clamp-1">{activeDest.ticket_price || t.home.freeOrVaries}</span>
               </div>
             </div>
           </div>
@@ -135,7 +137,7 @@ export const DestinationMarqueeShowcase: React.FC<DestinationMarqueeShowcaseProp
             className="w-full sm:w-auto min-h-[40px] px-4 inline-flex items-center justify-center gap-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <MapPin className="w-3.5 h-3.5" />
-            <span>Xem chi tiết điểm đến</span>
+            <span>{t.home.viewDestinationDetail}</span>
           </button>
         </div>
       </article>
@@ -144,16 +146,16 @@ export const DestinationMarqueeShowcase: React.FC<DestinationMarqueeShowcaseProp
       <div className="lg:col-span-7 flex flex-col justify-center min-w-0">
         <div className="flex items-center justify-between gap-3 mb-3 px-0.5">
           <span className="text-xs text-slate-500">
-            Chạm vào ảnh dọc để hiển thị ảnh ngang & thông tin bên trái
+            {t.home.marqueeHint}
           </span>
           <button
             type="button"
             onClick={() => setIsPaused((p) => !p)}
-            aria-label={isPaused ? 'Tiếp tục chạy ảnh' : 'Tạm dừng chạy ảnh'}
+            aria-label={isPaused ? t.home.resumeSlideshow : t.home.pauseSlideshow}
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-medium text-slate-700 hover:bg-slate-50 cursor-pointer shrink-0"
           >
             {isPaused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
-            <span>{isPaused ? 'Chạy tiếp' : 'Tạm dừng'}</span>
+            <span>{isPaused ? t.home.resume : t.home.pause}</span>
           </button>
         </div>
 
@@ -206,7 +208,7 @@ export const DestinationMarqueeShowcase: React.FC<DestinationMarqueeShowcaseProp
 
                   {isSelected && (
                     <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-[#E1674C] text-white text-[10px] font-semibold">
-                      Đang xem
+                      {t.home.viewingBadge}
                     </div>
                   )}
 
